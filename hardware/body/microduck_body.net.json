@@ -638,8 +638,8 @@
   },
   {
    "ref": "J8",
-   "value": "HEAD GH-12",
-   "fp": "Connector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical",
+   "value": "HEAD GH-10",
+   "fp": "Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical",
    "uuid": "c612bedd-fe84-50e4-80b8-8b10b13b1ae5",
    "nets": {
     "1": "V5",
@@ -652,8 +652,6 @@
     "8": "DATA_L",
     "9": "DATA_R",
     "10": "DATA_H",
-    "11": null,
-    "12": null,
     "MP": "GND"
    },
    "pinnames": {
@@ -667,8 +665,6 @@
     "8": "Pin_8",
     "9": "Pin_9",
     "10": "Pin_10",
-    "11": "Pin_11",
-    "12": "Pin_12",
     "MP": "MountPin"
    },
    "dnp": false,

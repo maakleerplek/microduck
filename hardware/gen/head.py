@@ -16,27 +16,27 @@ GPIO = {
     7: 'R_TX', 15: 'R_RX', 16: 'R_DIR',
     17: 'H_TX', 18: 'H_RX', 8: 'H_DIR',
     # module pins 15-26 (short edge opposite the antenna)
-    9: 'B_SDA', 10: 'B_SCL', 11: 'B_IMU_INT', 12: 'SERVO_EN_M', 13: 'FAULT_N', 14: 'TOF_INT',
+    9: 'B_SDA', 10: 'B_SCL', 11: 'B_IMU_INT', 12: None, 13: None, 14: 'TOF_INT',
     21: 'LED_DIN_M', 47: 'I2S_DOUT', 48: 'I2S_DIN_M',
     # module pins 27-40 (other long edge)
     38: 'H_SDA', 39: 'H_SCL', 40: 'HIMU_INT', 41: 'I2S_BCLK', 42: 'I2S_WS',
-    1: 'IO1_TP', 2: 'IO2_TP',
+    1: None, 2: None,
     0: 'BOOT', 46: 'STAT_LED', 3: None, 45: None, 35: None, 36: None, 37: None,
 }
 
-# 12-pin JST GH link to the body board (1:1 cable). Same table in body.py.
+# 10-pin JST GH link to the body board (1:1 cable). Same table in body.py.
 LINK = {1: 'V5', 2: 'V5', 3: 'GND', 4: 'GND', 5: 'B_SDA', 6: 'B_SCL', 7: 'B_IMU_INT',
-        8: 'DATA_L', 9: 'DATA_R', 10: 'DATA_H', 11: 'SERVO_EN', 12: 'FAULT_N'}
+        8: 'DATA_L', 9: 'DATA_R', 10: 'DATA_H'}
 
 
 def build():
-    d = Design('microduck_head', 'MicroDuck head PCB (master) - ESP32-S3, servo-bus transceivers, head sensors', rev='B')
+    d = Design('microduck_head', 'MicroDuck head PCB (master) - ESP32-S3, servo-bus transceivers, head sensors', rev='C')
 
-    d.block('link', '1. Body link (JST GH 12-pin, locking) and supply: 5 V from the body or USB, local 3.3 V')
+    d.block('link', '1. Body link (JST GH 10-pin, locking) and supply: 5 V from the body or USB, local 3.3 V')
     pins = dict(LINK)
     pins['MP'] = 'GND'
-    d.add('J1', 'Connector_Generic_MountingPin:Conn_01x12_MountingPin', 'BODY GH-12', pins,
-          'Connector_JST:JST_GH_SM12B-GHS-TB_1x12-1MP_P1.25mm_Horizontal')
+    d.add('J1', 'Connector_Generic_MountingPin:Conn_01x10_MountingPin', 'BODY GH-10', pins,
+          'Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical')
     d.add('D1', 'Device:D_Schottky', 'B5819W', {'A': 'V5', 'K': 'V5_SYS'}, SOD123)
     d.add('D2', 'Device:D_Schottky', 'B5819W', {'A': 'VBUS', 'K': 'V5_SYS'}, SOD123)
     d.add('U2', 'Regulator_Linear:AP2112K-3.3', 'AP2112K-3.3TRG1', {'VIN': 'V5_SYS', 'EN': 'V5_SYS', 'GND': 'GND', 'VOUT': '+3V3'},
@@ -49,8 +49,6 @@ def build():
     d.R('R1', '2.2k', 'B_SDA', '+3V3')
     d.R('R2', '2.2k', 'B_SCL', '+3V3')
     d.R('R3', '100k', 'B_IMU_INT', 'GND')
-    d.R('R4', '1k', 'SERVO_EN_M', 'SERVO_EN', note='series protection; the pull-down that keeps servo power off is on the body board')
-    d.R('R5', '10k', 'FAULT_N', '+3V3')
 
     d.block('mcu', '2. ESP32-S3-WROOM-1-N16R8, native USB-C, boot/reset')
     pins = {'EN': 'CHIP_EN', '3V3': '+3V3', 'GND': 'GND', 'TXD0': 'DBG_TX', 'RXD0': 'DBG_RX',
@@ -76,8 +74,6 @@ def build():
     d.C('C13', '10u 25V', 'VBUS', fp=C0805)
     d.add('TP1', 'Connector:TestPoint', 'TX0', {1: 'DBG_TX'}, TP)
     d.add('TP2', 'Connector:TestPoint', 'RX0', {1: 'DBG_RX'}, TP)
-    d.add('TP3', 'Connector:TestPoint', 'IO1', {1: 'IO1_TP'}, TP)
-    d.add('TP4', 'Connector:TestPoint', 'IO2', {1: 'IO2_TP'}, TP)
 
     d.block('bus', '3. Servo buses L / R / HEAD: 74LVC2G241 half-duplex (DIR high = transmit); data lines go to the body over J1 (ESD diodes are on the body board; enable the internal pull-up on each RX pin)')
     for i, b in enumerate('LRH'):
@@ -90,7 +86,7 @@ def build():
         d.R('R%d' % (n + 10), '10k', 'DATA_' + b, '+3V3')
         d.R('R%d' % (n + 30), '10k', b + '_DIR', 'GND')
 
-    d.block('imu', '4. Head IMU LSM6DSV16X (I2C 0x6A on the head bus), optional ToF VL53L1X (0x29), Qwiic')
+    d.block('imu', '4. Head IMU LSM6DSV16X (I2C 0x6A on the head bus), optional ToF VL53L1X (0x29)')
     d.add('U5', 'Sensor_Motion:LSM6DSL', 'LSM6DSV16XTR',
           {'SDO/SA0': 'GND', 'SDX': 'GND', 'SCX': 'GND', 'SDA': 'H_SDA', 'SCL': 'H_SCL', 'CS': '+3V3',
            'VDDIO': '+3V3', 'VDD': '+3V3', 'GND': 'GND', 'INT1': 'HIMU_INT', 'INT2': None}, lcsc='C5267406')
@@ -105,10 +101,6 @@ def build():
     d.C('C23', '4.7u', '+3V3')
     d.R('R22', '10k', 'TOF_XSHUT', '+3V3')
     d.R('R23', '10k', 'TOF_INT', '+3V3')
-    d.add('TP5', 'Connector:TestPoint', 'XSHUT', {1: 'TOF_XSHUT'}, TP)
-    d.add('J3', 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', 'QWIIC',
-          {1: 'GND', 2: '+3V3', 3: 'H_SDA', 4: 'H_SCL', 'MP': 'GND'},
-          'Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal')
 
     d.block('audio', '5. Optional audio and eye LEDs: I2S mic ICS-43434, I2S amp MAX98357A, 2 x SK6812MINI')
     d.add('U7', 'Sensor_Audio:ICS-43434', 'ICS-43434',

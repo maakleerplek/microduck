@@ -22,14 +22,17 @@ def build():
     P = b.put
     P('H1', 2.5, 2.5); P('H2', W - 2.5, 2.5); P('H3', 2.5, H - 2.5); P('H4', W - 2.5, H - 2.5)
     # leg connectors, side entry on the long edges
-    P('J21', -0.1, 11.0, 270, anchor='l')          # robot right leg (board left)
-    P('J11', W + 0.1, 11.0, 90, anchor='r')        # robot left leg (board right)
+    # the mating side faces the board edge: pins inboard, plug enters from the side
+    P('J21', -0.1, 11.0, 90, anchor='l')           # robot right leg (board left)
+    P('J11', W + 0.1, 11.0, 270, anchor='r')       # robot left leg (board right)
     # centre: tall top-entry connectors
-    P('J8', 17.0, 9.7, 90)                         # head link
-    P('J31', 24.0, 9.0, 90, anchor='c')            # head servo chain
+    # head link and head servo chain: pin rows horizontal, in the centre. Their cables leave forward between the hip
+    # servos and go up through the opening in the trunk base, so a flat cable bends without a twist.
+    P('J8', 21.0, 6.0, 0)                          # head link
+    P('J31', 21.0, 13.2, 0, anchor='c')            # head servo chain
     # torso IMU with its decoupling, between the head connector and the left leg connector
-    P('U5', 30.2, 8.5)
-    P('C56', 30.2, 5.4); P('C57', 30.2, 11.6)
+    P('U5', 30.3, 12.5)
+    P('C56', 30.3, 9.9); P('C57', 30.3, 15.1)
     # battery section, lower left
     P('Q1', 11.0, 24.8, 270); P('Q2', 15.3, 24.8, 270)
     P('J1', 8.4, 29.9, 0, anchor='o')
@@ -37,14 +40,14 @@ def build():
     P('C1', 23.0, 29.2, 0); P('C3', 32.0, 29.2, 0)
     P('D1', 22.6, 24.6, 0)
     # logic supply, right side
-    b.pack(['U3', 'L50', 'C50', 'C51', 'C52', 'C53'], 27.2, 16.8, 41.6, 26.6, gap=0.4)
+    b.pack(['U3', 'L50', 'C50', 'C51', 'C52', 'C53'], 27.2, 18.5, 41.6, 27.0, gap=0.4)
     P('U4', 23.4, 18.0); P('C54', 22.1, 21.4); P('C55', 25.2, 21.4)
-    P('D3', 30.2, 14.4)
+    P('D3', 30.3, 17.3)
     # connector decoupling on the front
-    P('C20', 11.5, 11.0, 90); P('C10', 34.9, 4.2); P('C30', 24.0, 2.2)
+    P('C20', 10.4, 11.0, 90); P('C10', 34.9, 4.2); P('C30', 13.5, 13.2, 90)
     # ================= back side: small parts only =================
     # only inside the window where both battery supports are flat behind the board
-    b.pack(['R1', 'R2', 'R7', 'D40', 'D41', 'D42', 'TP1', 'TP2', 'TP3', 'TP4'], 16.5, 14.2, 27.0, 24.6, side='B', rot=90, gap=0.5)
+    b.pack(['R1', 'R2', 'R7', 'D40', 'D41', 'D42', 'TP1', 'TP2', 'TP3', 'TP4'], 16.5, 15.4, 27.0, 25.6, side='B', rot=90, gap=0.5)
     return b
 
 

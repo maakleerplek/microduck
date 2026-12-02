@@ -4,8 +4,8 @@
  "parts": [
   {
    "ref": "J1",
-   "value": "BODY GH-12",
-   "fp": "Connector_JST:JST_GH_SM12B-GHS-TB_1x12-1MP_P1.25mm_Horizontal",
+   "value": "BODY GH-10",
+   "fp": "Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical",
    "uuid": "79093d8a-f311-58cb-8d29-65f9f7accc46",
    "nets": {
     "1": "V5",
@@ -18,8 +18,6 @@
     "8": "DATA_L",
     "9": "DATA_R",
     "10": "DATA_H",
-    "11": "SERVO_EN",
-    "12": "FAULT_N",
     "MP": "GND"
    },
    "pinnames": {
@@ -33,8 +31,6 @@
     "8": "Pin_8",
     "9": "Pin_9",
     "10": "Pin_10",
-    "11": "Pin_11",
-    "12": "Pin_12",
     "MP": "MountPin"
    },
    "dnp": false,
@@ -229,42 +225,6 @@
    "block": "link"
   },
   {
-   "ref": "R4",
-   "value": "1k",
-   "fp": "Resistor_SMD:R_0603_1608Metric",
-   "uuid": "178af180-c0d6-51d9-98a7-5f7f846db9a4",
-   "nets": {
-    "1": "SERVO_EN_M",
-    "2": "SERVO_EN"
-   },
-   "pinnames": {
-    "1": "~",
-    "2": "~"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "series protection; the pull-down that keeps servo power off is on the body board",
-   "block": "link"
-  },
-  {
-   "ref": "R5",
-   "value": "10k",
-   "fp": "Resistor_SMD:R_0603_1608Metric",
-   "uuid": "9e60c13a-4723-52bf-bc3d-162bde6bbf26",
-   "nets": {
-    "1": "FAULT_N",
-    "2": "+3V3"
-   },
-   "pinnames": {
-    "1": "~",
-    "2": "~"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
-  },
-  {
    "ref": "U1",
    "value": "ESP32-S3-WROOM-1-N16R8",
    "fp": "RF_Module:ESP32-S3-WROOM-1",
@@ -291,8 +251,8 @@
     "17": "B_SDA",
     "18": "B_SCL",
     "19": "B_IMU_INT",
-    "20": "SERVO_EN_M",
-    "21": "FAULT_N",
+    "20": null,
+    "21": null,
     "22": "TOF_INT",
     "23": "LED_DIN_M",
     "24": "I2S_DOUT",
@@ -302,8 +262,8 @@
     "33": "HIMU_INT",
     "34": "I2S_BCLK",
     "35": "I2S_WS",
-    "39": "IO1_TP",
-    "38": "IO2_TP",
+    "39": null,
+    "38": null,
     "27": "BOOT",
     "16": "STAT_LED",
     "15": null,
@@ -655,38 +615,6 @@
    "uuid": "6dd0b6a5-e4f5-5623-b95a-ea327eaf28f6",
    "nets": {
     "1": "DBG_RX"
-   },
-   "pinnames": {
-    "1": "1"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
-  },
-  {
-   "ref": "TP3",
-   "value": "IO1",
-   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
-   "uuid": "d91140a5-9fac-5f5d-91b4-023adc88428c",
-   "nets": {
-    "1": "IO1_TP"
-   },
-   "pinnames": {
-    "1": "1"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
-  },
-  {
-   "ref": "TP4",
-   "value": "IO2",
-   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
-   "uuid": "763e23e1-f7c0-5b25-a2a7-5d0be8570093",
-   "nets": {
-    "1": "IO2_TP"
    },
    "pinnames": {
     "1": "1"
@@ -1220,46 +1148,6 @@
    "pinnames": {
     "1": "~",
     "2": "~"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
-  },
-  {
-   "ref": "TP5",
-   "value": "XSHUT",
-   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
-   "uuid": "e2ac5311-4359-5fe2-af04-9c22ab136ccc",
-   "nets": {
-    "1": "TOF_XSHUT"
-   },
-   "pinnames": {
-    "1": "1"
-   },
-   "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
-  },
-  {
-   "ref": "J3",
-   "value": "QWIIC",
-   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
-   "uuid": "23361858-16f2-5ed9-ac15-50b4da66dfa7",
-   "nets": {
-    "1": "GND",
-    "2": "+3V3",
-    "3": "H_SDA",
-    "4": "H_SCL",
-    "MP": "GND"
-   },
-   "pinnames": {
-    "1": "Pin_1",
-    "2": "Pin_2",
-    "3": "Pin_3",
-    "4": "Pin_4",
-    "MP": "MountPin"
    },
    "dnp": false,
    "lcsc": "",

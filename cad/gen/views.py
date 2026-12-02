@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fit
 v = sys.argv[1]
 B, SC = fit.B, fit.SC
-OUT = os.path.join(fit.HERE, '..', '..', 'docs', 'img')
+OUT = os.path.join(fit.B, 'views')
+os.makedirs(OUT, exist_ok=True)
 REPLACED = {'radxa_zero_3w_simplified', 'zero clamp', 'camera_8m_219_simplified', 'uc01_simple', 'max98357a_module_simplified',
             'tof_vl53l8cx_board_simplified', 'mic_ics43434_round_simplified', 'imu_lsm6dsv16x_module_simplified',
             'power_board_simplified',

@@ -56,7 +56,7 @@ def build():
     d.C('C54', '1u', '+3V3')
     d.C('C55', '1u', 'V5')
 
-    d.block('imu', '4. Torso IMU LSM6DSV16X (I2C 0x6A) and link to the head board (JST GH 12-pin, locking)')
+    d.block('imu', '4. Torso IMU LSM6DSV16X (I2C 0x6A) and link to the head board (JST GH 10-pin, locking)')
     d.add('U5', 'Sensor_Motion:LSM6DSL', 'LSM6DSV16XTR',
           {'SDO/SA0': 'GND', 'SDX': 'GND', 'SCX': 'GND', 'SDA': 'B_SDA', 'SCL': 'B_SCL', 'CS': '+3V3',
            'VDDIO': '+3V3', 'VDD': '+3V3', 'GND': 'GND', 'INT1': 'B_IMU_INT', 'INT2': None}, lcsc='C5267406')
@@ -64,9 +64,8 @@ def build():
     d.C('C57', '100n', '+3V3')
     pins = dict(LINK)
     pins['MP'] = 'GND'
-    pins[11] = pins[12] = None        # SERVO_EN and FAULT_N of the head board are not used on this board
-    d.add('J8', 'Connector_Generic_MountingPin:Conn_01x12_MountingPin', 'HEAD GH-12', pins,
-          'Connector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical')
+    d.add('J8', 'Connector_Generic_MountingPin:Conn_01x10_MountingPin', 'HEAD GH-10', pins,
+          'Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical')
 
     d.block('tp', '5. Test points and mounting')
     for i, n in enumerate(['VBAT', 'V5', '+3V3', 'GND']):

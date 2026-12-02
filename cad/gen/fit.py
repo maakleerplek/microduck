@@ -42,7 +42,7 @@ BODY_Z_TOP = -6.5               # world Z of the board's top edge: just under th
 BODY_HOLES = [(2.5, 2.5), (39.5, 2.5), (2.5, 29.5), (39.5, 29.5)]     # board coords: x right, y down
 INSERT_D, INSERT_L = 3.2, 3.8
 # board-coordinate rectangles (x0, y0, x1, y1) around through-hole pins: leg connectors and the head servo connector
-PIN_POCKETS = [(0.2, 6.5, 4.6, 15.5), (37.4, 6.5, 41.8, 15.5), (21.8, 4.5, 26.2, 13.5)]
+PIN_POCKETS = [(5.0, 6.3, 9.4, 15.7), (32.7, 6.3, 37.1, 15.7), (16.3, 10.8, 25.7, 15.2)]
 # ---- head board -------------------------------------------------------------------------------------
 HEAD_W, HEAD_H = 65.0, 30.0
 

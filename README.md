@@ -6,24 +6,26 @@ Custom electronics for a [MicroDuck](https://github.com/pollen-robotics/microduc
 
 | HD-1910 variant | XL330 variant (original) |
 |---|---|
-| ![MicroDuck with HD-1910 servos and the two boards](docs/img/robot_hd1910.png) | ![Original MicroDuck with the two boards](docs/img/robot_xl330.png) |
+| ![MicroDuck with HD-1910 servos](docs/img/render_hd1910_hero.jpg) | ![Original MicroDuck with XL330 servos](docs/img/render_xl330_hero.jpg) |
+| ![HD-1910 variant with see-through shells: head board behind the face, body board under the trunk](docs/img/render_hd1910_xray.jpg) | ![XL330 variant with see-through shells](docs/img/render_xl330_xray.jpg) |
 
 ## The two boards
 
 | | Head board (master) | Body board (power) |
 |---|---|---|
-| | ![Head board](docs/img/head_3d.png) | ![Body board](docs/img/body_3d.png) |
+| | ![Head board](docs/img/render_board_head.jpg) | ![Body board](docs/img/render_board_body.jpg) |
 | Size | 65 × 30 mm, Pi Zero outline and holes | 42 × 32 mm, 1.0 mm thick |
 | Where | In the head, in place of the original computer | On the battery support, between the hips |
 | What | ESP32-S3, USB-C, three half-duplex servo-bus transceivers, head IMU; optional ToF, microphone, speaker amp, eye LEDs | Battery switch and protection, servo connectors on battery voltage, 5 V logic supply, torso IMU |
 
-One locking 12-pin cable through the neck connects them. As on the original MicroDuck, the servos run straight from the 2S battery (6.4–8.4 V); for XL330 servos that is above the manufacturer's 6.0 V rating.
+One locking 10-pin cable through the neck connects them. As on the original MicroDuck, the servos run straight from the 2S battery (6.4–8.4 V); for XL330 servos that is above the manufacturer's 6.0 V rating.
 
 | Head board in the head | Body board under the trunk |
 |---|---|
-| ![Head board behind the face](docs/img/head_pcb_in_hd1910.png) | ![Body board on the battery support](docs/img/body_pcb_in_hd1910.png) |
+| ![Head board behind the face, HD-1910 variant](docs/img/render_hd1910_head.jpg) | ![Body board on the battery support, HD-1910 variant, legs left out](docs/img/render_hd1910_body.jpg) |
+| ![Head board behind the face, XL330 variant](docs/img/render_xl330_head.jpg) | ![Body board on the battery support, XL330 variant, legs left out](docs/img/render_xl330_body.jpg) |
 
-The only printed part that changes is the battery support (four screw bosses and three pin pockets on its front, for the body board). The outside of the robot stays as it is.
+The pictures are Blender renders of the CAD models, not photographs; colours are a choice of the render. The only printed part that changes is the battery support (four screw bosses and three pin pockets on its front, for the body board). The outside of the robot stays as it is.
 
 ## Contents
 

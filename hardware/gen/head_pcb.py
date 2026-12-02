@@ -17,10 +17,11 @@ def build():
     P('U1', 12.9, 15.0, 90, anchor='o')            # antenna towards the left short edge
     P('H1', 3.5, 3.5); P('H2', 61.5, 3.5); P('H3', 3.5, 26.5); P('H4', 61.5, 26.5)
     # connectors on the edges
-    P('J1', 46.0, -0.2, 180, anchor='t')           # body link, top long edge
+    # body link: top-entry connector on the BACK of the board, pin row horizontal. The cable comes up the neck into
+    # the cavity behind the board, so it plugs in from behind without a twist (pin 1 on the same side as on the body board).
+    P('J1', 44.0, 14.5, 0, side='B')
     P('J2', 36.0, 30.6, 0, anchor='b')             # USB-C, bottom long edge next to the module's USB pins
     P('J4', 65.3, 11.0, 90, anchor='r')            # speaker
-    P('J3', 65.3, 18.8, 90, anchor='r')            # Qwiic
     # strips beside the module
     b.pack(['U40', 'U41', 'U42'], 8.0, 25.4, 26.0, 29.7, rot=0, gap=1.2)
     b.pack(['SW1', 'SW2', 'D10', 'R11'], 7.6, 0.4, 26.0, 4.6, gap=0.6, rots={'D10': 90, 'R11': 90})
@@ -37,8 +38,8 @@ def build():
     # ================= bottom side: passives =================
     b.pack(['C40', 'R40', 'R50', 'R70', 'C41', 'R41', 'R51', 'R71', 'C42', 'R42', 'R52', 'R72'],
            7.0, 21.9, 30.4, 29.7, side='B', rot=90, gap=0.9)
-    b.pack(['R10', 'C12', 'C10', 'C11', 'TP1', 'TP2', 'TP3', 'TP4'], 7.0, 0.4, 27.0, 7.6, side='B', rot=90, gap=0.7)
-    b.pack(['R1', 'R2', 'R3', 'R4', 'R5', 'D3', 'R20', 'R21', 'R22', 'R23', 'C22', 'C23', 'TP5', 'C30', 'R30'],
+    b.pack(['R10', 'C12', 'C10', 'C11', 'TP1', 'TP2'], 7.0, 0.4, 27.0, 7.6, side='B', rot=90, gap=0.7)
+    b.pack(['R1', 'R2', 'R3', 'D3', 'R20', 'R21', 'R22', 'R23', 'C22', 'C23', 'C30', 'R30'],
            34.6, 0.6, 58.0, 8.4, side='B', rot=90, gap=0.7)
     b.pack(['R12', 'R13', 'R32', 'C33', 'C34', 'C20', 'C21', 'C31', 'C32', 'R31'], 42.5, 20.4, 58.0, 29.4, side='B', rot=90, gap=0.7)
     return b

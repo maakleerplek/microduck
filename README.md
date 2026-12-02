@@ -38,7 +38,10 @@ The only printed part that changes is the battery support (two side rails and fo
 
 ## Licences
 
+- PCB designs and documents: **CERN-OHL-P v2**.
+- Scripts in `hardware/gen` and `cad/gen`: **MIT**.
 - The modified battery supports in `cad/xl330` and `cad/hd1910` are derived from CAD by Pollen Robotics and by AleksWolf (kryakva) and are licensed **CC BY-NC-SA 4.0**; see [cad/README.md](cad/README.md).
-- No licence has been chosen yet for the PCB designs, scripts and documents in this repository.
+
+Details are in [LICENSE.md](LICENSE.md).
 
 MicroDuck is a design by Pollen Robotics. This project is independent and not endorsed by them.

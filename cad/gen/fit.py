@@ -9,7 +9,7 @@ usage: fit.py xl330|hd1910 [--no-head]
 Trunk frame: +X forward, +Y left, +Z up, origin at the trunk base, millimetres.
 
 What it does
-  body : adds four M2 insert bosses and three pin pockets to the front face of the battery support and places
+  body : adds four M2 insert bosses and four pin pockets to the front face of the battery support and places
          the body board (42 x 32 mm, inside the 43 mm wide plate) on it, between the hips.
   head : places the head board where the original computer board sits (same 65 x 30 mm outline and holes).
 Outputs go to cad/<variant>/, intermediates to cad/build/.
@@ -41,8 +41,8 @@ BODY_W, BODY_H, BODY_T = 42.0, 32.0, 1.0
 BODY_Z_TOP = -6.5               # world Z of the board's top edge: just under the shelf that carries the trunk base
 BODY_HOLES = [(2.5, 2.5), (39.5, 2.5), (2.5, 29.5), (39.5, 29.5)]     # board coords: x right, y down
 INSERT_D, INSERT_L = 3.2, 3.8
-# board-coordinate rectangles (x0, y0, x1, y1) around through-hole pins: leg connectors and the head servo connector
-PIN_POCKETS = [(5.0, 6.3, 9.4, 15.7), (32.7, 6.3, 37.1, 15.7), (16.3, 10.8, 25.7, 15.2)]
+# board-coordinate rectangles (x0, y0, x1, y1) around through-hole pins: leg connectors, head servo connector, battery pads
+PIN_POCKETS = [(5.0, 6.3, 9.4, 15.7), (32.7, 6.3, 37.1, 15.7), (17.3, 10.8, 26.7, 15.2), (5.4, 0.6, 13.4, 3.8)]
 # ---- head board -------------------------------------------------------------------------------------
 HEAD_W, HEAD_H = 65.0, 30.0
 

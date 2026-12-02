@@ -1,5 +1,5 @@
 Qty,References,Value,Footprint,LCSC,DNP,Note
-1,J1,BATTERY 2S (pad 1 = +),SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm,,,leads from the battery contact board
+1,J1,BATTERY 2S (pad 1 = +),SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,,,0.5 mm2 leads from the battery contact board above
 2,Q1 Q2,DMP3013SFV,Diodes_PowerDI3333-8,,,main switch FET; reverse-polarity FET; alt AON7407
 1,R1,100k,R_0603_1608Metric,,,
 1,R2,10k,R_0603_1608Metric,,,

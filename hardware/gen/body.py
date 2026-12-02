@@ -20,7 +20,7 @@ def build():
 
     d.block('bat', '1. Battery input (2S, 6.4-8.4 V): wire pads, reverse-polarity + main switch (back-to-back P-FET), bulk capacitors')
     d.add('J1', 'Connector_Generic:Conn_01x02', 'BATTERY 2S (pad 1 = +)', {1: 'VBAT_IN', 2: 'GND'},
-          'Connector_Wire:SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm', note='leads from the battery contact board')
+          'Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm', note='0.5 mm2 leads from the battery contact board above')
     d.add('Q1', PFET, 'DMP3013SFV', {'D': 'VBAT_IN', 'S': 'VBAT_MID', 'G': 'PWR_GATE'}, note='reverse-polarity FET; alt AON7407')
     d.add('Q2', PFET, 'DMP3013SFV', {'D': 'VBAT', 'S': 'VBAT_MID', 'G': 'PWR_GATE'}, note='main switch FET')
     d.R('R1', '100k', 'PWR_GATE', 'VBAT_MID')

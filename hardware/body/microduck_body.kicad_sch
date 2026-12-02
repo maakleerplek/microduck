@@ -3419,7 +3419,7 @@
         (justify left)
       )
     )
-    (property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm"
+    (property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm"
       (at 39.37 35.56 0)
       (effects
         (font
@@ -3446,7 +3446,7 @@
         (hide yes)
       )
     )
-    (property "Note" "leads from the battery contact board"
+    (property "Note" "0.5 mm2 leads from the battery contact board above"
       (at 39.37 35.56 0)
       (effects
         (font

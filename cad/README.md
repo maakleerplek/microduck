@@ -43,7 +43,7 @@ The two `power_support_pcb` parts are derived from other people's CAD and are li
 - `xl330/`: derived from the MicroDuck `power_support` by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl) (meshes CC BY-NC-SA 4.0), via the STEP conversion by [tianjin66](https://github.com/tianjin66/microduck-step-3d-models-ai-stl) (CC BY-NC-SA 4.0).
 - `hd1910/`: derived from the `power_support` of [kryakva](https://github.com/AleksWolf/kryakva) by AleksWolf (CAD CC BY-NC-SA 4.0).
 
-Changes made: four insert bosses and three pin pockets added on the front face.
+Changes made: four insert bosses and four pin pockets added on the front face.
 
 The full robot assemblies are not redistributed here. To re-run the scripts, fetch them yourself:
 

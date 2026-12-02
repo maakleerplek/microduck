@@ -28,14 +28,14 @@ def build():
     # centre: tall top-entry connectors
     # head link and head servo chain: pin rows horizontal, in the centre. Their cables leave forward between the hip
     # servos and go up through the opening in the trunk base, so a flat cable bends without a twist.
-    P('J8', 21.0, 6.0, 0)                          # head link
-    P('J31', 21.0, 13.2, 0, anchor='c')            # head servo chain
+    P('J8', 22.0, 6.0, 0)                          # head link
+    P('J31', 22.0, 13.2, 0, anchor='c')            # head servo chain
     # torso IMU with its decoupling, between the head connector and the left leg connector
     P('U5', 30.3, 12.5)
     P('C56', 30.3, 9.9); P('C57', 30.3, 15.1)
     # battery section, lower left
     P('Q1', 11.0, 24.8, 270); P('Q2', 15.3, 24.8, 270)
-    P('J1', 8.4, 29.9, 0, anchor='o')
+    P('J1', 11.55, 2.2, 180, anchor='o')            # battery pads at the top edge: the contact board is above the board
     P('J2', -0.1, 20.5, 270, anchor='l')
     P('C1', 23.0, 29.2, 0); P('C3', 32.0, 29.2, 0)
     P('D1', 22.6, 24.6, 0)
@@ -55,8 +55,9 @@ def battery_path(b):
     """Hand-laid battery path: wire pad -> Q1 -> Q2 -> battery plane (In2 and the back)."""
     p = b.pad_xy
     j, q1d = p('J1', 1), p('Q1', 5)
-    # J1 is through-hole: run up the back of the board, then through vias into Q1's drain pad
-    b.track('VBAT_IN', [j, (6.6, j[1] - 1.8), (6.6, q1d[1]), (q1d[0] - 0.6, q1d[1])], 1.5, 'B')
+    # J1 is through-hole at the top edge: run down the back of the board, then through vias into Q1's drain pad
+    x = q1d[0] - 0.6
+    b.track('VBAT_IN', [j, (x, j[1] + abs(j[0] - x)), (x, q1d[1])], 1.5, 'B')
     for dy in (-0.7, 0.7):
         b.via('VBAT_IN', q1d[0] - 0.6, q1d[1] + dy, 0.7, 0.35)
     b.track('VBAT_IN', [(q1d[0] - 0.6, q1d[1] - 0.7), (q1d[0] - 0.6, q1d[1] + 0.7)], 1.0, 'B')
@@ -81,7 +82,8 @@ def post_route(pcb):
     b = Board.wrap(pcb, W, H)
     # the battery plane again on the back, so a signal crossing the inner plane cannot cut it in two
     b.rect('VBAT', 'B', 0.4, 0.4, W - 0.4, H - 0.4, prio=2, solid=True)
-    n = b.stitch_checked('GND', [(x + 0.5 * (int(y) % 2), y) for y in [2.0 + 3.0 * k for k in range(10)] for x in [3.0 + 3.0 * i for i in range(13)]], maxn=40)
+    n = b.stitch_checked('GND', [(x + 0.5 * (int(y) % 2), y) for y in [2.0 + 3.0 * k for k in range(10)] for x in [3.0 + 3.0 * i for i in range(13)]
+                                   if not (y < 4.5 and 4.0 < x < 14.0)], maxn=40)      # keep clear of the battery wire pads
     print('post_route: %d ground stitching vias' % n)
     for t in [t for t in pcb.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetLength() < FromMM(0.02)]:
         pcb.Remove(t)                                     # zero-length leftovers of the session import

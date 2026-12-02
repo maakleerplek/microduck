@@ -22,7 +22,7 @@ SCENE = json.load(open(os.path.join(BL, 'scene.json')))
 REPLACED = {'radxa_zero_3w_simplified', 'zero clamp', 'camera_8m_219_simplified', 'uc01_simple', 'max98357a_module_simplified',
             'tof_vl53l8cx_board_simplified', 'mic_ics43434_round_simplified', 'imu_lsm6dsv16x_module_simplified',
             'power_board_simplified', 'pcb__raspberry_pi_zero_2_w', 'elec_rpi_robot_hat_pcb', 'lens', 'm12_lens_holder',
-            'banana_pcb_locker', 'power_support'}
+            'power_support'}      # the battery contact board (banana_pcb_locker) stays
 
 
 # ---------------------------------------------------------------- materials

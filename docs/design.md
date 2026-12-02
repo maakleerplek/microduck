@@ -92,7 +92,7 @@ The table mirrors the `GPIO` dictionary in `hardware/gen/head.py`, which is the 
 
 | Function | Implementation |
 |---|---|
-| Battery input | Two wire pads for the leads from the battery contact board. 2S, 6.4–8.4 V |
+| Battery input | Two wire pads (0.5 mm²) at the top edge, for the leads from the battery contact board above. 2S, 6.4–8.4 V |
 | Reverse polarity and main switch | Back-to-back P-FETs; switch on a 2-pin JST SH (closed = on) |
 | Servo supply | The switched battery voltage, unregulated, on an inner plane and the back of the board. 2 × 100 µF bulk capacitors, 10 µF at each connector, a 10 V TVS |
 | Logic supply | AP63205 5 V / 2 A for the head board; AP2112K-3.3 for the IMU |
@@ -140,7 +140,7 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 **The one printed part that changes** is the battery support. The board is narrower than its 43 mm plate, so the outline of the support stays as it is. The modified support has, on its front face:
 
 - four bosses with holes for M2 heat-set inserts (Ø3.2 × 3.8 mm) at the board's corner holes;
-- three pockets for the through-hole pins on the back of the board.
+- four pockets for the through-hole pins and solder joints on the back of the board.
 
 **Collision check (HD-1910 variant, exact solids):** the body board and all its parts clear the battery support, trunk base, shells, battery and hip parts. The head board clears the face, jaw and shells except for a 1.5 mm³ overlap with one rib of the top head shell at the board's top edge; trim that rib by about 1 mm.
 
@@ -153,12 +153,12 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 | Check (KiCad 9.0.4) | Head | Body |
 |---|---|---|
 | ERC | 0 errors, 3 warnings | 0 errors, 2 warnings |
-| DRC violations | 0 | 4 warnings |
+| DRC violations | 0 | 2 warnings |
 | Unconnected pads | 0 | 0 |
 | Schematic ↔ PCB parity | 0 issues | 0 issues |
 
 - ERC warnings are pin-type notes (IMU strap pins tied to ground, amplifier pad tied to ground).
-- The four body DRC warnings are short track ends that stop inside a pad or via (hand-laid battery track, autorouter stubs); the connections themselves are complete.
+- The two body DRC warnings are short track ends that stop inside a pad or via (hand-laid battery track, autorouter stubs); the connections themselves are complete.
 - Silkscreen checks and library-footprint comparison are switched off; silkscreen has not been tidied.
 
 Not done: no simulation, no thermal or signal-integrity analysis, nothing built or measured.
@@ -177,7 +177,7 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 6. **Neck cable signals.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. I²C through a moving neck is the weakest point; if it proves unreliable, a differential buffer pair is the fallback.
 7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
 8. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
-9. **Battery wiring.** The battery contact board of the donor robot (banana pins on top of the battery support) is still needed and is not shown in the renders. The leads from it to the body board are not designed; the pads are at the bottom-left of the board, about 8 cm from the contacts. How the HD-1910 clone contacts its battery was not examined.
+9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed. The two leads from it to the pads at the top edge of the body board are not designed: their path past the top of the support has not been checked. How the HD-1910 clone contacts its battery was not examined; its own power board is left out of the model.
 10. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
 
 ## 8. Regenerating

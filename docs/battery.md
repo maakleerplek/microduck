@@ -31,7 +31,7 @@ If it cuts out, the fallback is the SmallRig 4331, the only pack with a publishe
 
 ## Connection
 
-The original design reaches the battery's two recessed contacts with 2.5 mm banana pins on a small PCB that sits on top of the battery support. That board is still needed: solder two leads from it to the battery pads (J1) of our body board. The pads are at the bottom-left of the body board and the contact board is at the top of the support, so the leads are about 8 cm long; use at least 0.5 mm² wire.
+The original design reaches the battery's two recessed contacts with 2.5 mm banana pins on a small PCB that sits on top of the battery support. That board is still needed: solder two leads from it to the battery pads (J1) of our body board. The pads are at the top edge of the body board, below the contact board, so the leads are a few centimetres long; the pads take 0.5 mm² wire.
 
 Ready-made NP-F adapter plates exist (SmallRig 3018, B091TRMFYT, €34.90, 94 × 18.7 × 45.9 mm) but they are larger than the battery, end in barrel connectors that are marginal for 6–8 A, and none was found with bare wire leads.
 

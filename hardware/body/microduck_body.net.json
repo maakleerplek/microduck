@@ -5,7 +5,7 @@
   {
    "ref": "J1",
    "value": "BATTERY 2S (pad 1 = +)",
-   "fp": "Connector_Wire:SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm",
+   "fp": "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm",
    "uuid": "0d819d55-9f3f-541c-975f-241386eb6c2f",
    "nets": {
     "1": "VBAT_IN",
@@ -17,7 +17,7 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "leads from the battery contact board",
+   "note": "0.5 mm2 leads from the battery contact board above",
    "block": "bat"
   },
   {

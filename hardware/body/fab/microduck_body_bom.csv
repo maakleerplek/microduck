@@ -1,0 +1,31 @@
+Qty,References,Value,Footprint,LCSC,DNP,Note
+1,J1,BATTERY 2S (pad 1 = +),SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm,,,leads from the battery contact board
+2,Q1 Q2,DMP3013SFV,Diodes_PowerDI3333-8,,,main switch FET; reverse-polarity FET; alt AON7407
+2,R1 R6,100k,R_0603_1608Metric,,,
+1,R2,10k,R_0603_1608Metric,,,
+1,J2,PWR SWITCH (closed=on),JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,,,
+1,D1,SMAJ10CA,D_SMA,,,
+1,C1,"100u 16V polymer, max 3.1 mm high",CP_EIA-7343-31_Kemet-D,,,
+1,R5,5m 1% 2W,R_2512_6332Metric,,,
+1,U2,INA226AIDGSR,VSSOP-10_3x3mm_P0.5mm,C49851,,I2C 0x40: battery voltage and current
+7,C2 C10 C20 C30 C51 C56 C57,100n,C_0603_1608Metric,,,
+3,U10 U20 U30,TPS565208DDCR,SOT-23-6,,,
+3,L10 L20 L30,3.3u 6A max 3 mm high,L_Changjiang_FXL0630,,,
+3,R10 R20 R30,54.9k 1%,R_0603_1608Metric,,,
+3,R11 R21 R31,10.0k 1%,R_0603_1608Metric,,,
+7,C11 C12 C21 C22 C31 C32 C50,10u 25V,C_0805_2012Metric,,,
+11,C13 C14 C15 C23 C24 C25 C33 C34 C35 C52 C53,22u 10V,C_0805_2012Metric,,,
+1,J5,SERVO KILL (closed=armed),JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,,,
+1,D2,BAT54WS,D_SOD-323,,,
+1,R7,1k,R_0603_1608Metric,,,
+1,D3,RED,LED_0603_1608Metric,,,
+1,J11,SERVO LEFT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,,
+3,D40 D41 D42,ESD5Z5.0T1G,D_SOD-523,,,
+1,J21,SERVO RIGHT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,,
+1,J31,SERVO HEAD,JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical,,,
+1,U3,AP63205WU-7,TSOT-23-6,,,EN left open = enabled (internal pull-up)
+1,L50,4.7u 2A,L_Changjiang_FNR4030S,,,
+1,U4,AP2112K-3.3TRG1,SOT-23-5,C51118,,
+2,C54 C55,1u,C_0603_1608Metric,,,
+1,U5,LSM6DSV16XTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,C5267406,,
+1,J8,HEAD GH-12,JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical,,,

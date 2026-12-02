@@ -1,0 +1,16 @@
+# local, machine-specific
+local.json
+.DS_Store
+__pycache__/
+*.kicad_prl
+fp-info-cache
+# routing intermediates
+*.dsn
+*.ses
+*.routed_raw.*
+# CAD working files and third-party sources (not redistributed)
+cad/build/
+cad/upstream/
+# superseded first concept
+hardware/archive_body_master/
+cad/archive_tailpack/

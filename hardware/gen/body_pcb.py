@@ -33,6 +33,11 @@ def build():
     # torso IMU with its decoupling, between the head connector and the left leg connector
     P('U5', 30.3, 12.5)
     P('C56', 30.3, 9.9); P('C57', 30.3, 15.1)
+    # link isolation (docs/link.md): IMU interrupt inverter between the leg connector and the battery pads,
+    # I2C buffer and its resistors in the free corner below the switch connector
+    P('U62', 11.4, 5.6); P('C62', 11.4, 8.0)
+    P('U60', 7.0, 26.85, 90)
+    P('R60', 1.55, 24.1); P('R61', 3.65, 24.1); P('R62', 1.55, 25.3); P('C60', 3.65, 25.3)
     # battery section, lower left
     P('Q1', 11.0, 24.8, 270); P('Q2', 15.3, 24.8, 270)
     P('J1', 11.55, 2.2, 180, anchor='o')            # battery pads at the top edge: the contact board is above the board
@@ -48,6 +53,7 @@ def build():
     # ================= back side: small parts only =================
     # only inside the window where both battery supports are flat behind the board
     b.pack(['R1', 'R2', 'R7', 'D40', 'D41', 'D42', 'TP1', 'TP2', 'TP3', 'TP4'], 16.5, 15.4, 27.0, 25.6, side='B', rot=90, gap=0.5)
+    P('U61', 21.0, 23.7, 0, side='B'); P('R63', 23.8, 23.6, 90, side='B'); P('C61', 25.0, 23.6, 90, side='B')   # link enable
     return b
 
 

@@ -46,9 +46,11 @@ def build():
           'Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D')
     d.C('C3', '22u', '+3V3', fp=C0805)
     d.add('D3', 'Diode:ESD5Zxx', 'ESD5Z5.0T1G', {'K': 'V5', 'A': 'GND'})
+    # Body I2C: head-side pull-ups only. The body board isolates its IMU behind a TCA4307 that is high-impedance while
+    # the body is unpowered, so these never feed an unpowered chip (docs/link.md).
     d.R('R1', '2.2k', 'B_SDA', '+3V3')
     d.R('R2', '2.2k', 'B_SCL', '+3V3')
-    d.R('R3', '100k', 'B_IMU_INT', 'GND')
+    d.R('R3', '10k', 'B_IMU_INT', '+3V3', note='torso IMU interrupt is active LOW on the cable (open-drain 74LVC1G06 on the body)')
 
     d.block('mcu', '2. ESP32-S3-WROOM-1-N16R8, native USB-C, boot/reset')
     pins = {'EN': 'CHIP_EN', '3V3': '+3V3', 'GND': 'GND', 'TXD0': 'DBG_TX', 'RXD0': 'DBG_RX',

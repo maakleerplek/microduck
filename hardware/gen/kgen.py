@@ -7,6 +7,7 @@ from sx import parse, dump, find, first, Q
 
 KSHARE = '/Applications/KiCad/KiCad.app/Contents/SharedSupport/'
 _libcache = {}
+LOCAL_LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib')
 NS = uuid.UUID('6d696372-6f64-7563-6b00-000000000001')
 
 
@@ -18,7 +19,8 @@ def load_symbol(lib, name):
     """Return flattened (no 'extends') symbol s-expr named 'lib:name'."""
     t = _libcache.get(lib)
     if t is None:
-        t = _libcache[lib] = parse(open(KSHARE + 'symbols/' + lib + '.kicad_sym').read())
+        local = os.path.join(LOCAL_LIB, lib + '.kicad_sym')        # project symbols KiCad does not ship (lib/)
+        t = _libcache[lib] = parse(open(local if os.path.exists(local) else KSHARE + 'symbols/' + lib + '.kicad_sym').read())
     syms = {s[1]: s for s in find(t, 'symbol')}
     s = syms[name]
     ext = first(s, 'extends')
@@ -237,6 +239,13 @@ class Design:
         sch.append(['sheet_instances', ['path', Q('/'), ['page', Q('1')]]])
         sch.append(['embedded_fonts', 'no'])
         open(path, 'w').write(dump(sch) + '\n')
+        local = sorted({p.lib for p in self.parts if os.path.exists(os.path.join(LOCAL_LIB, p.lib + '.kicad_sym'))})
+        if local:  # project library table, so KiCad finds the symbols from hardware/gen/lib
+            rel = os.path.relpath(LOCAL_LIB, os.path.dirname(os.path.abspath(path)))
+            open(os.path.join(os.path.dirname(path), 'sym-lib-table'), 'w').write(
+                '(sym_lib_table\n  (version 7)\n' + ''.join(
+                    '  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s/%s.kicad_sym")(options "")(descr "MicroDuck project symbols"))\n'
+                    % (l, rel, l) for l in local) + ')\n')
         self.root_uuid = root
         return cy + rowh
 

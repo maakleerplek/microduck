@@ -177,7 +177,7 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 6. **Neck cable signals.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. I²C through a moving neck is the weakest point; if it proves unreliable, a differential buffer pair is the fallback.
 7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
 8. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
-9. **Battery wiring.** The leads from the battery contact board to the body board are not designed; the pads are at the bottom-left of the board.
+9. **Battery wiring.** The battery contact board of the donor robot (banana pins on top of the battery support) is still needed and is not shown in the renders. The leads from it to the body board are not designed; the pads are at the bottom-left of the board, about 8 cm from the contacts. How the HD-1910 clone contacts its battery was not examined.
 10. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
 
 ## 8. Regenerating

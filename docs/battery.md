@@ -5,7 +5,7 @@ Listings were opened on amazon.de on 1 December 2026 without logging in; prices 
 ## What the robot needs
 
 - **Form factor:** Sony NP-F550 / NP-F570 size (2S Li-ion, 7.2–7.4 V nominal, about 71 × 38 × 20.6 mm). The thicker NP-F750/770 and NP-F970 do not fit the battery bay.
-- **Current:** 2–3 A typical, 6–8 A peaks for about a second (15 servos behind a 5 V BEC). This is the weak point of NP-F packs: their protection board decides the limit, and almost no seller publishes it.
+- **Current:** 2–3 A typical, 6–8 A peaks for about a second (15 servos straight on the battery). This is the weak point of NP-F packs: their protection board decides the limit, and almost no seller publishes it.
 - **Capacity:** at least 2000 mAh for 30 minutes.
 
 ## Recommendation
@@ -31,7 +31,7 @@ If it cuts out, the fallback is the SmallRig 4331, the only pack with a publishe
 
 ## Connection
 
-The original design reaches the battery's two recessed contacts with 2.5 mm banana pins on a small PCB, and that still works with our body board (wire the pins to its XT30).
+The original design reaches the battery's two recessed contacts with 2.5 mm banana pins on a small PCB that sits on top of the battery support. That board is still needed: solder two leads from it to the battery pads (J1) of our body board. The pads are at the bottom-left of the body board and the contact board is at the top of the support, so the leads are about 8 cm long; use at least 0.5 mm² wire.
 
 Ready-made NP-F adapter plates exist (SmallRig 3018, B091TRMFYT, €34.90, 94 × 18.7 × 45.9 mm) but they are larger than the battery, end in barrel connectors that are marginal for 6–8 A, and none was found with bare wire leads.
 

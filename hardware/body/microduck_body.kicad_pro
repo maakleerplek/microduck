@@ -317,34 +317,6 @@
       },
       {
         "netclass": "Mid",
-        "pattern": "/VIN_PWR"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/VS_L"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/VS_R"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/VS_H"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/SW_L"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/SW_R"
-      },
-      {
-        "netclass": "Mid",
-        "pattern": "/SW_H"
-      },
-      {
-        "netclass": "Mid",
         "pattern": "/V5"
       },
       {

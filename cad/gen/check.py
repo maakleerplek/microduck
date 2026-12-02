@@ -19,7 +19,8 @@ def inside(n, lo, hi, m=0.5):
 sub = {n: bodies[n] for n in bodies if n.endswith('_PCB')}
 print({k: [[round(x, 1) for x in p] for p in v2] for k, v2 in sub.items()})
 robot0 = json.load(open(os.path.join(B, 'kryakva_eval.json')))['bodies'] if v == 'hd1910' else []
-robot = {b['name'] for b in robot0} if robot0 else {n for n in bodies if not n.endswith('_PCB')}
+# xl330: the robot is meshes plus the one editable solid, the battery support
+robot = {b['name'] for b in robot0} if robot0 else ({n for n in bodies if n not in solid} | {'power_support'})
 # parts of the clone that the two boards replace: not obstacles
 REPLACED = {'radxa_zero_3w_simplified', 'zero clamp', 'camera_8m_219_simplified', 'uc01_simple', 'max98357a_module_simplified',
             'tof_vl53l8cx_board_simplified', 'mic_ics43434_round_simplified', 'imu_lsm6dsv16x_module_simplified',
@@ -37,7 +38,12 @@ for label, pcbname, grow in (('body', 'microduck_body_PCB', (10, 4, 2)), ('head'
         continue
     cmd = [{"command": "inspect.clearance", "params": {"bodies": parts, "against": near, "clearance": 1.0}}]
     json.dump({"commands": cmd}, open(os.path.join(B, '_c.json'), 'w'))
-    subprocess.run([SC, 'run', '_c.json', '--in', v + '_fit.sc', '--results', '--json-out', '_c_res.json', '--quiet'], cwd=B, capture_output=True)
+    if os.path.exists(os.path.join(B, '_c_res.json')):
+        os.remove(os.path.join(B, '_c_res.json'))          # never report a stale result
+    pr = subprocess.run([SC, 'run', '_c.json', '--in', v + '_fit.sc', '--results', '--json-out', '_c_res.json', '--quiet']
+                        + (['--validation', 'off'] if v == 'xl330' else []), cwd=B, capture_output=True, text=True)
+    if not os.path.exists(os.path.join(B, '_c_res.json')):
+        print('  check did not run:', pr.stderr[-300:]); continue
     r = json.load(open(os.path.join(B, '_c_res.json')))
     r = r[0] if isinstance(r, list) else r
     if 'error' in r:

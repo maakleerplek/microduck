@@ -1,13 +1,13 @@
 ** Drc report for microduck_body.kicad_pcb **
-** Created on 2026-12-02T00:58:38+0100 **
+** Created on 2026-12-02T11:08:50+0100 **
 
 ** Found 2 DRC violations **
 [track_dangling]: Track has unconnected end
     Local override; warning
-    @(115.2625 mm, 89.2280 mm): Track [/VBAT] on F.Cu, length 2.0720 mm
+    @(127.4654 mm, 69.0972 mm): Track [/B_SDA] on F.Cu, length 0.4362 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
-    @(131.8625 mm, 91.9185 mm): Track [/VIN_PWR] on F.Cu, length 0.9685 mm
+    @(127.4654 mm, 69.0972 mm): Track [/B_SDA] on B.Cu, length 0.4362 mm
 
 ** Found 0 unconnected pads **
 

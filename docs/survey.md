@@ -72,7 +72,7 @@ No 5 V-standoff TVS clamps below 6 V (typical parts clamp at ~9 V), so a TVS can
 2. **The computer belongs in the head.** That is where the original and every clone put it, and it is the only place with room: the trunk is filled by the battery and the two hip servos. A first design with the ESP32 in the body needed a box on the outside of the robot and was dropped.
 3. **Three buses instead of one** shortens each sync-read and lets the three UARTs run in parallel, which is what makes 50–100 Hz realistic on a microcontroller.
 4. **IMU straight on I²C** (with an interrupt line) removes the bus-IMU reliability problem.
-5. **A regulated 5 V rail per bus, on the body board,** addresses the brown-out reports and stops running XL330s out of spec. An external BEC does not fit in the trunk.
+5. **Servo supply.** A regulated 5 V rail would address the brown-out reports and stop running XL330s out of spec, but three regulators made the body board larger than the original support plate. Rev C follows the original instead: battery voltage straight to the servos, with bulk capacitance on the board.
 6. **Offboard VLA:** nothing in the ecosystem streams low-level control over the air, and nothing suggests it should. The sensible split is the one the official stack already uses: locomotion policy on the robot, high-level commands (velocity, head pose) over Wi-Fi/BLE.
 
 ## 6. CAD sources used

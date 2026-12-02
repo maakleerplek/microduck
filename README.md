@@ -2,7 +2,7 @@
 
 Custom electronics for a [MicroDuck](https://github.com/pollen-robotics/microduck) with an **ESP32-S3 instead of a Linux computer**: two PCBs that fit inside the original robot, for either Dynamixel XL330 or Feetech HD-1910 servos. The walking policy runs on the ESP32; a vision-language-action model on another machine steers it over Wi-Fi or BLE.
 
-**Status: rev B design draft. Nothing has been built or measured.** Both boards pass KiCad's design rule check with no open connections and have been fitted into the CAD of both robot variants, but read the [open items](docs/design.md#7-open-items-before-ordering) before ordering anything.
+**Status: rev C design draft. Nothing has been built or measured.** Both boards pass KiCad's design rule check with no open connections and have been fitted into the CAD of both robot variants, but read the [open items](docs/design.md#7-open-items-before-ordering) before ordering anything.
 
 | HD-1910 variant | XL330 variant (original) |
 |---|---|
@@ -13,17 +13,17 @@ Custom electronics for a [MicroDuck](https://github.com/pollen-robotics/microduc
 | | Head board (master) | Body board (power) |
 |---|---|---|
 | | ![Head board](docs/img/head_3d.png) | ![Body board](docs/img/body_3d.png) |
-| Size | 65 × 30 mm, Pi Zero outline and holes | 52 × 42 mm, 1.0 mm thick |
+| Size | 65 × 30 mm, Pi Zero outline and holes | 42 × 32 mm, 1.0 mm thick |
 | Where | In the head, in place of the original computer | On the battery support, between the hips |
-| What | ESP32-S3, USB-C, three half-duplex servo-bus transceivers, head IMU; optional ToF, microphone, speaker amp, eye LEDs | Battery switch and protection, current monitor, one 5 V buck per servo bus, torso IMU, servo connectors |
+| What | ESP32-S3, USB-C, three half-duplex servo-bus transceivers, head IMU; optional ToF, microphone, speaker amp, eye LEDs | Battery switch and protection, servo connectors on battery voltage, 5 V logic supply, torso IMU |
 
-One locking 12-pin cable through the neck connects them.
+One locking 12-pin cable through the neck connects them. As on the original MicroDuck, the servos run straight from the 2S battery (6.4–8.4 V); for XL330 servos that is above the manufacturer's 6.0 V rating.
 
 | Head board in the head | Body board under the trunk |
 |---|---|
 | ![Head board behind the face](docs/img/head_pcb_in_hd1910.png) | ![Body board on the battery support](docs/img/body_pcb_in_hd1910.png) |
 
-The only printed part that changes is the battery support (two side rails and four screw bosses for the body board). The outside of the robot stays as it is.
+The only printed part that changes is the battery support (four screw bosses and three pin pockets on its front, for the body board). The outside of the robot stays as it is.
 
 ## Contents
 

@@ -1,6 +1,8 @@
-# MicroDuck controller — rev B design notes
+# MicroDuck controller — rev C design notes
 
 Two boards that replace the electronics of a MicroDuck while keeping its outside unchanged. Status: **design draft, not built or electrically validated**. Read "Open items" before ordering.
+
+Rev C (2 December 2026): the body board no longer regulates the servo supply. The servos run on the switched battery voltage, as on the original MicroDuck, which shrinks the body board from 52 × 42 mm to 42 × 32 mm. The head board is unchanged from rev B.
 
 Both boards are generated from one netlist description each (`hardware/gen/head.py`, `hardware/gen/body.py`).
 
@@ -9,15 +11,15 @@ Both boards are generated from one netlist description each (`hardware/gen/head.
 The ESP32-S3 sits in the head, where the original robot has its computer. The body holds a small power board. This is the same split as the original MicroDuck, and it is why nothing has to be added to the outside of the robot.
 
 ```
- 2S battery ─ wire pads ─ Q1/Q2 (reverse polarity + main switch) ─ 5 mΩ shunt + INA226 ─┬─ buck L ─ 5 V ─ left leg servos
-                                                                                        ├─ buck R ─ 5 V ─ right leg servos
-        BODY BOARD (52 × 42 mm, on the battery support between the hips)                ├─ buck H ─ 5 V ─ head servos
-        torso IMU (I²C)                                                                 └─ 5 V / 2 A logic ─┐
-                                                                                                            │
-                         12-pin locking cable through the neck: 5 V, I²C, IMU interrupt,                    │
-                         three servo data lines, servo enable, fault  ◄─────────────────────────────────────┘
-                                                                                                            │
-        HEAD BOARD (65 × 30 mm, in place of the original computer)                                          ▼
+ 2S battery ─ wire pads ─ Q1/Q2 (reverse polarity + main switch) ─┬─ left leg servos   (battery voltage, 6.4–8.4 V)
+                                                                  ├─ right leg servos
+        BODY BOARD (42 × 32 mm, on the battery support            ├─ head servos
+        between the hips), torso IMU (I²C)                        └─ 5 V / 2 A logic ─┐
+                                                                                      │
+                         12-pin locking cable through the neck: 5 V, I²C,             │
+                         IMU interrupt, three servo data lines  ◄─────────────────────┘
+                                                                                      │
+        HEAD BOARD (65 × 30 mm, in place of the original computer)                    ▼
         ESP32-S3 ── 3 × half-duplex bus transceiver ── servo data lines
         head IMU, optional ToF / microphone / speaker amp / eye LEDs, USB-C, Wi-Fi / BLE to the offboard VLA host
 ```
@@ -28,15 +30,16 @@ The ESP32-S3 sits in the head, where the original robot has its computer. The bo
 
 ### Where this differs from the requirements document
 
-| Requirement | What rev B does | Why |
+| Requirement | What rev C does | Why |
 |---|---|---|
 | Body board is the master with the ESP32 | Head board is the master | A 40 × 80 mm body master does not fit in the original trunk; it needed a 20 mm box behind the battery. Decided with the project owner |
-| External BEC (PWR-02, SHOULD) | Three on-board 5 V bucks | No room for an external BEC inside the trunk |
-| Two connectors per bus | One connector per bus | The JST EH contact (3 A) matches the buck's continuous rating |
-| Fuse per bus | No fuses | Each buck has cycle-by-cycle current limit and hiccup shutdown |
-| Servo enable per bus | One enable for all three bucks | Only 12 pins in the neck cable |
+| Regulated 5.0 V servo rail (PWR-01), BEC (PWR-02) | Servos on the switched battery voltage, 6.4–8.4 V | Decided with the project owner: do as the original does, to keep the body board small. This is above the XL330's 6.0 V rating; see open items |
+| Two connectors per bus | One connector per bus | Board size |
+| Fuse per bus | No fuses | Board size; the battery pack's own protection is the only current limit |
+| Servo enable per bus, hardware servo cut | None: the power switch turns the whole robot on and off | Simplicity; servo torque is switched over the bus |
+| Battery voltage and current measurement | None on the board | Both servo types report their supply voltage over the bus |
 
-The three independent buses, the 5.0 V rail, the torso and head IMUs, the hardware servo cut and the two-board split are kept.
+The three independent buses, the torso and head IMUs and the two-board split are kept.
 
 ## 2. Head board (master)
 
@@ -72,8 +75,8 @@ The board centre lies on the eye centre in both robot variants (the camera lens 
 | 17 / 18 / 8 | Head bus TX / RX / DIR | 41 / 42 | I²S BCLK / WS |
 | 9 / 10 | Body I²C SDA / SCL | 47 / 48 | I²S data out (amp) / in (mic) |
 | 11 | Torso IMU interrupt | 21 | Eye LED data |
-| 12 | Servo enable | 14 | ToF interrupt |
-| 13 | FAULT_N (input, or drive low to disarm) | 46 | Status LED |
+| 12 | Spare (neck cable pin 11) | 14 | ToF interrupt |
+| 13 | Spare (neck cable pin 12, 10 k pull-up) | 46 | Status LED |
 | 19 / 20 | Native USB | 0 | BOOT button |
 | 1 / 2 | Spare, on test pads | 43 / 44 | UART0 on test pads |
 
@@ -81,38 +84,24 @@ The table mirrors the `GPIO` dictionary in `hardware/gen/head.py`, which is the 
 
 ## 3. Body board (power)
 
-52 × 42 mm, 4 layers, **1.0 mm thick**. It sits on the front of the battery support between the hips, where the clones put their IMU board. The bay is about 8 mm deep, so:
+42 × 32 mm, 4 layers, **1.0 mm thick**, 45 parts. It sits on the front of the battery support between the hips, where the clones put their IMU board, and stays inside the 43 mm width of the original support plate.
 
-- parts on the front are at most 4.2 mm high, except the two top-entry connectors in the centre column, where the hips do not reach;
-- only 0603-size parts are on the back, which stands 1.6 mm off the support.
+- Parts on the front are at most 4.2 mm high, except the connectors.
+- Only a few 0603-size parts and the test pads are on the back, which stands 1.6 mm off the support.
 
 | Function | Implementation |
 |---|---|
 | Battery input | Two wire pads for the leads from the battery contact board. 2S, 6.4–8.4 V |
 | Reverse polarity and main switch | Back-to-back P-FETs; switch on a 2-pin JST SH (closed = on) |
-| Measurement | 5 mΩ shunt + INA226 on the battery line: battery voltage and current, programmable alert |
-| Servo supply | One TPS565208 buck per bus, 5.0 V |
-| Logic supply | AP63205 5 V / 2 A for the head board; AP2112K-3.3 for the IMU and current monitor |
+| Servo supply | The switched battery voltage, unregulated, on an inner plane and the back of the board. 2 × 100 µF bulk capacitors, 10 µF at each connector, a 10 V TVS |
+| Logic supply | AP63205 5 V / 2 A for the head board; AP2112K-3.3 for the IMU |
 | Torso IMU | LSM6DSV16X, I²C 0x6A, interrupt to the head |
 | Servo connectors | JST EH, one per bus, XL330 pinout: 1 GND, 2 VDD, 3 DATA. Legs side-entry on the board edges, head chain top-entry in the centre |
 
-### The 5 V bucks
+What the firmware has to do now that the board does not:
 
-Values are from the TPS565208 datasheet (SLVSE72B): VFB 0.760 V, R1 54.9 k / R2 10.0 k for 5 V, 3.3 µH, 20–68 µF output, 0.1 µF bootstrap, 500 kHz, valley current limit 5.3 A minimum with hiccup, enable threshold 1.6 V with an internal 245 k pull-down.
-
-- **Rating:** about 3 A continuous and 5 A peaks per bus. At 5 A continuous the junction would exceed its rating (estimate from the datasheet's RDS(on) and θJA).
-- **Low battery:** the part's maximum duty is 83 %, so it needs about 6.0 V in before losses. At 6.4 V and 4–5 A the 5 V rail will sag. Set the firmware low-voltage cut-off no lower than 6.6 V.
-- **Layout:** each buck is placed and wired by hand in the generator (wide tracks, vias into the planes); the autorouter only adds the feedback, bootstrap and enable lines.
-
-### Servo power enable
-
-All three bucks share `EN_BUS`. It is high only when all of these hold:
-
-1. the head drives `SERVO_EN` high (off through reset: 100 k pull-down plus the bucks' own);
-2. the kill loop on J5 is closed (2-pin JST SH; open = servos off);
-3. `FAULT_N` is high. The INA226 alert pulls it low on over-current or under-voltage, and the head can pull it low too.
-
-Logic power stays on in all three cases, so the head can report what happened.
+- read the battery voltage from the servos and stop walking before the pack is empty (the pack's own protection is the last resort);
+- for XL330 servos, raise the servo's voltage shutdown limit, as the original MicroDuck firmware does.
 
 ## 4. Neck cable: JST GH 12-pin, locking, 1:1
 
@@ -121,8 +110,8 @@ Logic power stays on in all three cases, so the head can report what happened.
 | 1, 2 | +5 V logic | 8 | Left bus data |
 | 3, 4 | GND | 9 | Right bus data |
 | 5 | Body I²C SDA | 10 | Head bus data |
-| 6 | Body I²C SCL | 11 | Servo enable |
-| 7 | Torso IMU interrupt | 12 | FAULT_N |
+| 6 | Body I²C SCL | 11 | Spare (not connected on the body board) |
+| 7 | Torso IMU interrupt | 12 | Spare (not connected on the body board) |
 
 The head servo chain's power and data connector is on the body board (J31), so the servo cable runs up the neck as in the original. I²C pull-ups are on the head board; ESD diodes for the data lines are on the body board.
 
@@ -137,15 +126,14 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 | Head board | In place of the Pi Zero | In place of the Radxa Zero 3W |
 | Printed part to replace | `cad/xl330/power_support_pcb` | `cad/hd1910/power_support_pcb` |
 
-**The one printed part that changes** is the battery support. The plate is 43 mm wide and the board 52 mm, so the modified support has:
+**The one printed part that changes** is the battery support. The board is narrower than its 43 mm plate, so the outline of the support stays as it is. The modified support has, on its front face:
 
-- two side rails that widen the plate to 53 mm and extend 5 mm below it;
 - four bosses with holes for M2 heat-set inserts (Ø3.2 × 3.8 mm) at the board's corner holes;
 - three pockets for the through-hole pins on the back of the board.
 
 **Collision check (HD-1910 variant, exact solids):** the body board and all its parts clear the battery support, trunk base, shells, battery and hip parts. The head board clears the face, jaw and shells except for a 1.5 mm³ overlap with one rib of the top head shell at the board's top edge; trim that rib by about 1 mm.
 
-**XL330 variant:** the same positions were used. The robot parts are meshes there, so the automatic collision check covers only the battery support; the rest was checked by eye in the renders.
+**XL330 variant:** the same positions were used. The robot parts are meshes there, so the automatic collision check covers only the battery support (clear, nearest part 0.9 mm); the rest was checked by eye in the renders.
 
 **Not checked in either variant:** the legs at the limits of hip roll and yaw (only the rest pose and a hand calculation of the hip-yaw sweep), cable routing, and the fit of real parts.
 
@@ -159,22 +147,24 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 | Schematic ↔ PCB parity | 0 issues | 0 issues |
 
 - ERC warnings are pin-type notes (IMU strap pins tied to ground, amplifier pad tied to ground).
-- The two body DRC warnings are track ends that the import left a few micrometres short of their neighbour; the connections themselves are complete.
+- The two body DRC warnings are one stub of track left by the autorouter at a via; the connections themselves are complete.
 - Silkscreen checks and library-footprint comparison are switched off; silkscreen has not been tidied.
 
 Not done: no simulation, no thermal or signal-integrity analysis, nothing built or measured.
 
 ## 7. Open items before ordering
 
-1. **Feetech HD-1910 interface.** Connector pitch, pin order and logic level are unpublished. Measure a servo, then make the adapter cable. A 5.0 V rail is at the bottom of its range; torque needs measuring.
-2. **Buck layout review.** The three converters are hand-placed but have not been reviewed by a power-electronics engineer or simulated. Check the input loop, the feedback routing and the thermal copper before trusting 3 A per bus.
-3. **Battery current.** The bucks, the shunt and the battery FETs see up to about 8 A peaks from the battery. The path is laid as 1.0–1.5 mm tracks and planes and has not been checked for heating.
-4. **Regenerative over-voltage.** Nothing clamps the 5 V rails below the XL330's 6.0 V limit. Whether the TPS565208 sinks current from a back-driven output is not stated in its datasheet. Measure the rails during falls and hard stops.
-5. **Neck cable signals.** Three 1 Mbit/s data lines, I²C and the enable share one unshielded cable next to the servo wiring. I²C through a moving neck is the weakest point; if it proves unreliable, a differential buffer pair is the fallback.
-6. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
-7. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
-8. **Battery wiring.** The leads from the battery contact board to the body board are not designed; the pads are at the bottom-left of the board.
-9. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
+1. **XL330 on battery voltage.** A full 2S pack is 8.4 V; the XL330 is rated 3.7–6.0 V. The original MicroDuck runs them this way with raised firmware limits, but it is outside the manufacturer's rating and may shorten servo life. The HD-1910 is rated to 8.4 V.
+2. **Feetech HD-1910 interface.** Connector pitch, pin order and logic level are unpublished. Measure a servo, then make the adapter cable.
+3. **Battery current.** The battery FETs, the planes and each 3 A connector contact see the full servo current, with peaks of about 8 A in total. Nothing on the board limits it, and it has not been checked for heating.
+4. **Brown-outs.** Clones report the servo voltage sagging when the robot stands up. The board has 200 µF of bulk capacitance; whether that is enough needs measuring.
+5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report.
+6. **Neck cable signals.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. I²C through a moving neck is the weakest point; if it proves unreliable, a differential buffer pair is the fallback.
+7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
+8. **Head board leftovers.** The head board still drives the two former servo-enable and fault lines (GPIO 12 and 13); they end at the neck cable and can be used as spares.
+9. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
+10. **Battery wiring.** The leads from the battery contact board to the body board are not designed; the pads are at the bottom-left of the board.
+11. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
 
 ## 8. Regenerating
 

@@ -9,8 +9,8 @@ usage: fit.py xl330|hd1910 [--no-head]
 Trunk frame: +X forward, +Y left, +Z up, origin at the trunk base, millimetres.
 
 What it does
-  body : adds two side rails with four M2 insert bosses to the battery support (the plate is 43 mm wide, the
-         board 52 mm) and places the body board on its front face, between the hips.
+  body : adds four M2 insert bosses and three pin pockets to the front face of the battery support and places
+         the body board (42 x 32 mm, inside the 43 mm wide plate) on it, between the hips.
   head : places the head board where the original computer board sits (same 65 x 30 mm outline and holes).
 Outputs go to cad/<variant>/, intermediates to cad/build/.
 """
@@ -36,15 +36,13 @@ B = os.path.join(HERE, '..', 'build')
 
 # ---- body board on the battery support -------------------------------------------------------------
 PLATE_X = -21.0                 # front face of the battery support plate
-RAIL_Y0, RAIL_Y1 = 19.5, 26.5   # side rails widen the plate from +-21.5 to +-26.5
-RAIL_Z0, RAIL_Z1 = -49.5, -6.0
 BOSS_H = 1.6                    # stand-off under the PCB: room for the 0603 parts on its back
-BODY_W, BODY_H, BODY_T = 52.0, 42.0, 1.0
+BODY_W, BODY_H, BODY_T = 42.0, 32.0, 1.0
 BODY_Z_TOP = -6.5               # world Z of the board's top edge: just under the shelf that carries the trunk base
-BODY_HOLES = [(2.5, 2.5), (49.5, 2.5), (2.5, 39.5), (49.5, 39.5)]     # board coords: x right, y down
+BODY_HOLES = [(2.5, 2.5), (39.5, 2.5), (2.5, 29.5), (39.5, 29.5)]     # board coords: x right, y down
 INSERT_D, INSERT_L = 3.2, 3.8
 # board-coordinate rectangles (x0, y0, x1, y1) around through-hole pins: leg connectors and the head servo connector
-PIN_POCKETS = [(0.2, 6.5, 4.6, 15.5), (47.4, 6.5, 51.8, 15.5), (27.6, 3.0, 32.0, 12.0)]
+PIN_POCKETS = [(0.2, 6.5, 4.6, 15.5), (37.4, 6.5, 41.8, 15.5), (21.8, 4.5, 26.2, 13.5)]
 # ---- head board -------------------------------------------------------------------------------------
 HEAD_W, HEAD_H = 65.0, 30.0
 
@@ -71,11 +69,8 @@ def cyl(base, axis, d, h, op, name, target=None):
     return {"command": "solid.cylinder", "params": p}
 
 
-def rails(support):
+def mounts(support):
     c = []
-    for s, tag in ((1, 'L'), (-1, 'R')):
-        y0, y1 = sorted((s * RAIL_Y0, s * RAIL_Y1))
-        c.append(box(PLATE_X - 3.0, y0, RAIL_Z0, PLATE_X, y1, RAIL_Z1, "join", "Rail" + tag, support))
     for k, (bx, by) in enumerate(BODY_HOLES):
         y, z = body_b2w(bx, by)
         c.append(cyl((PLATE_X, y, z), (1, 0, 0), 5.6, BOSS_H, "join", "Boss%d" % k, support))
@@ -161,7 +156,7 @@ def main(variant, with_head=True):
             subprocess.run([SC, 'run', ASM_B, '--save', 'kryakva.sc', '--quiet'], cwd=B)
         base = 'kryakva.sc'
     ps = os.path.join(out, 'power_support_pcb')
-    cmds = rails('power_support') + [
+    cmds = mounts('power_support') + [
         {"command": "file.export_step", "params": {"path": ps + '.step', "bodies": ["power_support"]}},
         {"command": "file.export_3mf", "params": {"path": ps + '.3mf', "bodies": ["power_support"], "quality": "fine"}},
         {"command": "inspect.measure", "params": {"bodies": ["power_support"]}}]

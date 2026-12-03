@@ -157,13 +157,13 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 | Check (KiCad 9.0.4) | Head | Body |
 |---|---|---|
 | ERC | 0 errors, 3 warnings | 0 errors, 2 warnings |
-| DRC violations | 0 | 2 warnings |
+| DRC violations (all checks on) | 1 warning (documented) | 0 |
 | Unconnected pads | 0 | 0 |
 | Schematic ↔ PCB parity | 0 issues | 0 issues |
 
 - ERC warnings are pin-type notes (IMU strap pins tied to ground, amplifier pad tied to ground).
-- The two body DRC warnings are short track ends that stop inside a pad or via (hand-laid battery track, autorouter stubs); the connections themselves are complete.
-- Silkscreen checks and library-footprint comparison are switched off; silkscreen has not been tidied.
+- All DRC checks run, silkscreen and library-footprint checks included. The head warning is U1's intentionally changed courtyard (lib_footprint_mismatch); the only waived findings are the edge-touching library silk of the USB-C receptacle and the ESP32 module. Both are explained in [fab.md](fab.md), together with the layer stack and the Gerber job-file fix.
+- References are placed by the generator clear of pads, other silk and the board edge; one head reference (R2) has no free spot and appears only on the assembly drawing. Dangling router stubs are removed after routing.
 
 Not done: no simulation, no thermal or signal-integrity analysis, nothing built or measured.
 

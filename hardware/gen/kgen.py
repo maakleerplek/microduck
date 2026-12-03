@@ -54,8 +54,10 @@ def sym_pins(sym):
 
 
 class Part:
-    def __init__(self, ref, sym, value, fp, pins, block='misc', dnp=False, lcsc='', note=''):
+    def __init__(self, ref, sym, value, fp, pins, block='misc', dnp=False, lcsc='', note='', mfr='', mpn='', opt=''):
         self.ref, self.value, self.fp, self.block, self.dnp, self.lcsc, self.note = ref, value, fp, block, dnp, lcsc, note
+        # orderable part (manufacturer, part number) and assembly option group ('' = always fitted)
+        self.mfr, self.mpn, self.opt = mfr, mpn, opt
         self.lib, self.name = sym.split(':')
         self.sym = load_symbol(self.lib, self.name)
         self.pins = sym_pins(self.sym)
@@ -82,6 +84,8 @@ class Design:
         self.parts = []
         self.blocks = []  # (name, title)
         self.refs = set()
+        # assembly variants: name -> option groups that are fitted (parts with opt='' are always fitted)
+        self.variants = {}
 
     def block(self, name, title):
         self.blocks.append((name, title))
@@ -204,6 +208,13 @@ class Design:
                         s.append(prop('LCSC', p.lcsc, X, Y, hide=True))
                     if p.note:
                         s.append(prop('Note', p.note, X, Y, hide=True))
+                    if p.mfr:
+                        s.append(prop('Manufacturer', p.mfr, X, Y, hide=True))
+                    if p.mpn:
+                        s.append(prop('MPN', p.mpn, X, Y, hide=True))
+                    if p.opt:
+                        # visible, so the printed schematic shows which parts belong to an optional feature
+                        s.append(prop('Option', 'OPTION: ' + p.opt, X + (2.2 if two else 0), Y + (3.9 if two else 2.0), just='left'))
                     for q in p.pins:
                         s.append(['pin', Q(q.num), ['uuid', Q(uid(self.name, p.ref, 'pin', q.num))]])
                     s.append(['instances', ['project', Q(self.name),
@@ -243,8 +254,9 @@ class Design:
     def write_netjson(self, path):
         d = {'name': self.name, 'root': uid(self.name, 'root'), 'parts': [
             {'ref': p.ref, 'value': p.value, 'fp': p.fp, 'uuid': uid(self.name, p.ref, p.units[0]),
-             'nets': p.net, 'pinnames': {q.num: q.name for q in p.pins}, 'dnp': p.dnp, 'lcsc': p.lcsc, 'note': p.note, 'block': p.block}
-            for p in self.parts if p.ref[0] != '#']}
+             'nets': p.net, 'pinnames': {q.num: q.name for q in p.pins}, 'dnp': p.dnp, 'lcsc': p.lcsc, 'note': p.note, 'block': p.block,
+             'mfr': p.mfr, 'mpn': p.mpn, 'opt': p.opt}
+            for p in self.parts if p.ref[0] != '#'], 'variants': self.variants}
         json.dump(d, open(path, 'w'), indent=1)
 
     def flags(self, nets):

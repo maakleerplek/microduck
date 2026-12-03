@@ -2497,6 +2497,168 @@
       )
       (embedded_fonts no)
     )
+    (symbol "Device:L"
+      (pin_numbers
+        (hide yes)
+      )
+      (pin_names
+        (offset 1.016)
+        (hide yes)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "L"
+        (at -1.27 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Value" "L"
+        (at 1.905 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Description" "Inductor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "ki_keywords" "inductor choke coil reactor magnetic"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "L_0_1"
+        (arc
+          (start 0 2.54)
+          (mid 0.6323 1.905)
+          (end 0 1.27)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (arc
+          (start 0 1.27)
+          (mid 0.6323 0.635)
+          (end 0 0)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (arc
+          (start 0 0)
+          (mid 0.6323 -0.635)
+          (end 0 -1.27)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (arc
+          (start 0 -1.27)
+          (mid 0.6323 -1.905)
+          (end 0 -2.54)
+          (stroke
+            (width 0)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "L_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
     (symbol "Device:LED"
       (pin_numbers
         (hide yes)
@@ -4653,16 +4815,13 @@
       )
       (embedded_fonts no)
     )
-    (symbol "Regulator_Linear:AP2112K-3.3"
-      (pin_names
-        (offset 0.254)
-      )
+    (symbol "Regulator_Switching:TLV62569DBV"
       (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (embedded_fonts no)
       (property "Reference" "U"
-        (at -5.08 5.715 0)
+        (at -5.08 6.35 0)
         (effects
           (font
             (size 1.27 1.27)
@@ -4670,8 +4829,8 @@
           (justify left)
         )
       )
-      (property "Value" "AP2112K-3.3"
-        (at 0 5.715 0)
+      (property "Value" "TLV62569DBV"
+        (at 0 6.35 0)
         (effects
           (font
             (size 1.27 1.27)
@@ -4680,7 +4839,18 @@
         )
       )
       (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-        (at 0 8.255 0)
+        (at 1.27 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+            (italic yes)
+          )
+          (justify left)
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tlv62569.pdf"
+        (at -6.35 11.43 0)
         (effects
           (font
             (size 1.27 1.27)
@@ -4688,16 +4858,7 @@
           (hide yes)
         )
       )
-      (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
-        (at 0 2.54 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          (hide yes)
-        )
-      )
-      (property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+      (property "Description" "High Efficiency Synchronous Buck Converter, Adjustable Output 0.6V-5.5V, 2A, SOT-23-5"
         (at 0 0 0)
         (effects
           (font
@@ -4706,7 +4867,7 @@
           (hide yes)
         )
       )
-      (property "ki_keywords" "linear regulator ldo fixed positive"
+      (property "ki_keywords" "Step-Down Buck DC-DC Regulator Adjustable"
         (at 0 0 0)
         (effects
           (font
@@ -4715,7 +4876,7 @@
           (hide yes)
         )
       )
-      (property "ki_fp_filters" "SOT?23?5*"
+      (property "ki_fp_filters" "SOT?23*"
         (at 0 0 0)
         (effects
           (font
@@ -4724,9 +4885,9 @@
           (hide yes)
         )
       )
-      (symbol "AP2112K-3.3_0_1"
+      (symbol "TLV62569DBV_0_1"
         (rectangle
-          (start -5.08 4.445)
+          (start -5.08 5.08)
           (end 5.08 -5.08)
           (stroke
             (width 0.254)
@@ -4737,7 +4898,7 @@
           )
         )
       )
-      (symbol "AP2112K-3.3_1_1"
+      (symbol "TLV62569DBV_1_1"
         (pin power_in line
           (at -7.62 2.54 0)
           (length 2.54)
@@ -4748,7 +4909,7 @@
               )
             )
           )
-          (number "1"
+          (number "4"
             (effects
               (font
                 (size 1.27 1.27)
@@ -4766,7 +4927,7 @@
               )
             )
           )
-          (number "3"
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)
@@ -4792,18 +4953,17 @@
             )
           )
         )
-        (pin no_connect line
-          (at 5.08 0 180)
+        (pin power_out line
+          (at 7.62 2.54 180)
           (length 2.54)
-          (hide yes)
-          (name "NC"
+          (name "SW"
             (effects
               (font
                 (size 1.27 1.27)
               )
             )
           )
-          (number "4"
+          (number "3"
             (effects
               (font
                 (size 1.27 1.27)
@@ -4811,10 +4971,10 @@
             )
           )
         )
-        (pin power_out line
-          (at 7.62 2.54 180)
+        (pin input line
+          (at 7.62 0 180)
           (length 2.54)
-          (name "VOUT"
+          (name "FB"
             (effects
               (font
                 (size 1.27 1.27)
@@ -6012,6 +6172,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C495732"
+      (at 41.91 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "4.05 mm, back side"
+      (at 41.91 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "JST"
+      (at 41.91 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "BM10B-GHS-TBT(LF)(SN)"
+      (at 41.91 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "6ce50bde-1163-5b22-b38d-24e2ac991dd6")
     )
@@ -6339,6 +6535,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C84354"
+      (at 60.96 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "40 V 1 A, Vf 0.60 V max at 1 A"
+      (at 60.96 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Micro Commercial Components"
+      (at 60.96 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "B5819W-TP"
+      (at 60.96 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "85d32a9b-058c-5c22-879c-2bc4453145a3")
     )
@@ -6450,6 +6682,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C84354"
+      (at 91.44 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "40 V 1 A, Vf 0.60 V max at 1 A"
+      (at 91.44 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Micro Commercial Components"
+      (at 91.44 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "B5819W-TP"
+      (at 91.44 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "e4abdbc6-3619-503a-b811-f81ba19a7390")
     )
@@ -6508,7 +6776,7 @@
     (uuid "52ccc54d-29bf-5de6-99a7-f18e585fe6bc")
   )
   (symbol
-    (lib_id "Regulator_Linear:AP2112K-3.3")
+    (lib_id "Regulator_Switching:TLV62569DBV")
     (at 127 43.18 0)
     (unit 1)
     (exclude_from_sim no)
@@ -6525,7 +6793,7 @@
         (justify left)
       )
     )
-    (property "Value" "AP2112K-3.3TRG1"
+    (property "Value" "TLV62569DBVR"
       (at 121.92 41.64 0)
       (effects
         (font
@@ -6561,7 +6829,7 @@
         (hide yes)
       )
     )
-    (property "LCSC" "C51118"
+    (property "LCSC" "C141836"
       (at 127 43.18 0)
       (effects
         (font
@@ -6570,17 +6838,44 @@
         (hide yes)
       )
     )
+    (property "Note" "2 A buck, 1.5 MHz; VIN abs. max 6 V"
+      (at 127 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Texas Instruments"
+      (at 127 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "TLV62569DBVR"
+      (at 127 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "4"
+      (uuid "968812f7-2aa6-56a8-8946-d78339586a97")
+    )
     (pin "1"
       (uuid "8936bdd3-1bfe-5b19-b893-bd45e83797c6")
-    )
-    (pin "3"
-      (uuid "0bbb419c-3e27-5d87-afa2-607ac3333f8f")
     )
     (pin "2"
       (uuid "b7c888df-3d69-558d-a0b5-3b29b4b13405")
     )
-    (pin "4"
-      (uuid "968812f7-2aa6-56a8-8946-d78339586a97")
+    (pin "3"
+      (uuid "0bbb419c-3e27-5d87-afa2-607ac3333f8f")
     )
     (pin "5"
       (uuid "c51d7d2f-e89d-500a-80d9-b33b86db066d")
@@ -6603,7 +6898,7 @@
       (width 0)
       (type default)
     )
-    (uuid "c6198fec-8263-5c5f-a617-4fb1fef85bb3")
+    (uuid "728552f7-4bf7-51e6-955a-8b99c0a6db00")
   )
   (label "V5_SYS"
     (at 116.84 40.64 180)
@@ -6613,7 +6908,7 @@
       )
       (justify right bottom)
     )
-    (uuid "70c1c11a-e414-5455-bedc-88766eee3528")
+    (uuid "1f74c5a0-b12a-509b-bdca-e118e059566e")
   )
   (wire
     (pts
@@ -6624,7 +6919,7 @@
       (width 0)
       (type default)
     )
-    (uuid "30d85b3b-206d-5897-9c19-d79de7abccea")
+    (uuid "c6198fec-8263-5c5f-a617-4fb1fef85bb3")
   )
   (label "V5_SYS"
     (at 116.84 43.18 180)
@@ -6634,7 +6929,7 @@
       )
       (justify right bottom)
     )
-    (uuid "5b842711-5135-5cbb-9f31-b36a28c26716")
+    (uuid "70c1c11a-e414-5455-bedc-88766eee3528")
   )
   (wire
     (pts
@@ -6657,10 +6952,6 @@
     )
     (uuid "62df3ea4-2012-554c-a49e-24c342d3ddc1")
   )
-  (no_connect
-    (at 132.08 43.18)
-    (uuid "44de10b7-60f4-5431-9827-6977e4e9775b")
-  )
   (wire
     (pts
       (xy 134.62 40.64)
@@ -6670,10 +6961,31 @@
       (width 0)
       (type default)
     )
+    (uuid "30d85b3b-206d-5897-9c19-d79de7abccea")
+  )
+  (label "SW3V3"
+    (at 137.16 40.64 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "5b842711-5135-5cbb-9f31-b36a28c26716")
+  )
+  (wire
+    (pts
+      (xy 134.62 43.18)
+      (xy 137.16 43.18)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
     (uuid "41e3ab81-3fe2-5001-8981-a66673b273e7")
   )
-  (label "+3V3"
-    (at 137.16 40.64 0)
+  (label "FB3V3"
+    (at 137.16 43.18 0)
     (effects
       (font
         (size 1.27 1.27)
@@ -6683,16 +6995,16 @@
     (uuid "9470a223-8f3e-562d-add6-b0dab4e40ba1")
   )
   (symbol
-    (lib_id "Device:C")
-    (at 151.13 49.53 0)
+    (lib_id "Device:L")
+    (at 152.4 48.26 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "fcb174d3-d34c-5a09-a76a-1daaa2b8c684")
-    (property "Reference" "C1"
-      (at 153.33 48.33 0)
+    (uuid "ae360243-6775-5bc8-a6e7-8200870e3f22")
+    (property "Reference" "L1"
+      (at 154.6 47.06 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6700,8 +7012,8 @@
         (justify left)
       )
     )
-    (property "Value" "10u 25V"
-      (at 153.33 50.93 0)
+    (property "Value" "2.2u"
+      (at 154.6 49.66 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6709,8 +7021,8 @@
         (justify left)
       )
     )
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 151.13 49.53 0)
+    (property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-2512"
+      (at 152.4 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6719,7 +7031,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 151.13 49.53 0)
+      (at 152.4 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6728,7 +7040,613 @@
       )
     )
     (property "Description" ""
-      (at 151.13 49.53 0)
+      (at 152.4 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "Isat(10%) >= 1.5 A, DCR <= 150 mR, max 1.2 mm high; WE-MAPI 2512: Isat(10%) 1.85 A, RDC 141 mR max"
+      (at 152.4 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Wurth Elektronik"
+      (at 152.4 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "74438324022"
+      (at 152.4 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "5f993554-ed9f-5847-8ac3-f852b37b9816")
+    )
+    (pin "2"
+      (uuid "e59f4e2b-0fd3-5974-9745-6735136d3352")
+    )
+    (instances
+      (project "microduck_head"
+        (path "/d0474eea-47c4-5daa-87f3-610cdc7663b3"
+          (reference "L1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 152.4 44.45)
+      (xy 152.4 41.91)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "a32a8aaf-4b1e-567e-b51e-5fd482475c8b")
+  )
+  (label "SW3V3"
+    (at 152.4 41.91 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "11575693-e881-57d2-a4e1-c51e8a9554d3")
+  )
+  (wire
+    (pts
+      (xy 152.4 52.07)
+      (xy 152.4 54.61)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "146182ed-e132-559f-bce5-1fcdfec3dce5")
+  )
+  (label "+3V3"
+    (at 152.4 54.61 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "f7eb7ab0-97fa-5567-b600-0e64906b2cda")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 168.91 49.53 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "52b9e42d-32ac-59e4-b7cf-645c74d2a734")
+    (property "Reference" "C4"
+      (at 171.11 48.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "10u 25V"
+      (at 171.11 50.93 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" ""
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Description" ""
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C84416"
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "buck input, next to U2; 25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "7a9f055c-918f-5bb9-aa1e-19fcd3b3bbe2")
+    )
+    (pin "2"
+      (uuid "f2f4d622-b14a-51ee-9430-9135045f092b")
+    )
+    (instances
+      (project "microduck_head"
+        (path "/d0474eea-47c4-5daa-87f3-610cdc7663b3"
+          (reference "C4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 168.91 45.72)
+      (xy 168.91 43.18)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "b60066b5-c887-55d2-ac24-9e5274851606")
+  )
+  (label "V5_SYS"
+    (at 168.91 43.18 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "e15dca3b-485c-5b58-84d4-038dd2715068")
+  )
+  (wire
+    (pts
+      (xy 168.91 53.34)
+      (xy 168.91 55.88)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "d917f6c4-e74a-531b-a683-ff9e6a3ba5f2")
+  )
+  (label "GND"
+    (at 168.91 55.88 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "36fb3894-a263-5f83-9f17-18aa9bd24ec1")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 187.96 48.26 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "178af180-c0d6-51d9-98a7-5f7f846db9a4")
+    (property "Reference" "R4"
+      (at 190.16 47.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "226k 1%"
+      (at 190.16 49.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" ""
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Description" ""
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C165744"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "VOUT = 0.6 V x (1 + R4/R5) = 3.32 V"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-07226KL"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "a521b9de-1bd7-5a30-9680-5a085ee68b73")
+    )
+    (pin "2"
+      (uuid "77423379-9b86-5a7f-913f-01dc4e2a8758")
+    )
+    (instances
+      (project "microduck_head"
+        (path "/d0474eea-47c4-5daa-87f3-610cdc7663b3"
+          (reference "R4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 187.96 44.45)
+      (xy 187.96 41.91)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "8e7513c2-572f-5ad5-9d17-1fddd1d2e375")
+  )
+  (label "+3V3"
+    (at 187.96 41.91 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "6c1da549-9914-51be-afb1-d1c987a0df6c")
+  )
+  (wire
+    (pts
+      (xy 187.96 52.07)
+      (xy 187.96 54.61)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "8a359122-17c8-58e8-b95c-4e1d3a42d606")
+  )
+  (label "FB3V3"
+    (at 187.96 54.61 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "65dadfd7-d9ce-5d27-92ac-454e8486723b")
+  )
+  (symbol
+    (lib_id "Device:R")
+    (at 208.28 48.26 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9e60c13a-4723-52bf-bc3d-162bde6bbf26")
+    (property "Reference" "R5"
+      (at 210.48 47.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "49.9k 1%"
+      (at 210.48 49.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" ""
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Description" ""
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C114624"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0749K9L"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "88440cd7-85c9-51f8-8689-53edb6fe3ed3")
+    )
+    (pin "2"
+      (uuid "52493364-8af3-5d9f-9b37-b631f6ce48bb")
+    )
+    (instances
+      (project "microduck_head"
+        (path "/d0474eea-47c4-5daa-87f3-610cdc7663b3"
+          (reference "R5")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 208.28 44.45)
+      (xy 208.28 41.91)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "a63eb8b5-f529-5491-86dc-cf104db2be73")
+  )
+  (label "FB3V3"
+    (at 208.28 41.91 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "3bb8c5f3-f750-5d9f-8e04-ad45ac012cf3")
+  )
+  (wire
+    (pts
+      (xy 208.28 52.07)
+      (xy 208.28 54.61)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "36971162-94ce-509f-919b-3eefcf805845")
+  )
+  (label "GND"
+    (at 208.28 54.61 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "5783e9d9-40fc-5a16-bf7c-4d645d26d07f")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 228.6 49.53 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fcb174d3-d34c-5a09-a76a-1daaa2b8c684")
+    (property "Reference" "C1"
+      (at 230.8 48.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "10u 25V"
+      (at 230.8 50.93 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" ""
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Description" ""
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C84416"
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
+      (at 228.6 49.53 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6753,8 +7671,8 @@
   )
   (wire
     (pts
-      (xy 151.13 45.72)
-      (xy 151.13 43.18)
+      (xy 228.6 45.72)
+      (xy 228.6 43.18)
     )
     (stroke
       (width 0)
@@ -6763,7 +7681,7 @@
     (uuid "dad9ad15-bf1b-550c-8438-d4a0c46d9ae6")
   )
   (label "V5_SYS"
-    (at 151.13 43.18 90)
+    (at 228.6 43.18 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -6774,8 +7692,8 @@
   )
   (wire
     (pts
-      (xy 151.13 53.34)
-      (xy 151.13 55.88)
+      (xy 228.6 53.34)
+      (xy 228.6 55.88)
     )
     (stroke
       (width 0)
@@ -6784,7 +7702,7 @@
     (uuid "a17a9a12-6c89-5cb0-9f64-f90eca50f965")
   )
   (label "GND"
-    (at 151.13 55.88 270)
+    (at 228.6 55.88 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -6795,7 +7713,7 @@
   )
   (symbol
     (lib_id "Device:C_Polarized")
-    (at 170.18 49.53 0)
+    (at 248.92 49.53 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -6803,7 +7721,7 @@
     (dnp no)
     (uuid "bd1940db-e0d7-5b3b-83e4-2c6ebd4fd67b")
     (property "Reference" "C2"
-      (at 172.38 48.33 0)
+      (at 251.12 48.33 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6812,7 +7730,7 @@
       )
     )
     (property "Value" "100u 10V polymer, max 3.1 mm high"
-      (at 172.38 50.93 0)
+      (at 251.12 50.93 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6821,7 +7739,7 @@
       )
     )
     (property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
-      (at 170.18 49.53 0)
+      (at 248.92 49.53 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6830,7 +7748,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 170.18 49.53 0)
+      (at 248.92 49.53 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6839,7 +7757,43 @@
       )
     )
     (property "Description" ""
-      (at 170.18 49.53 0)
+      (at 248.92 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C116741"
+      (at 248.92 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "polymer, 55 mR, 3.1 mm; 5 V on a 10 V part"
+      (at 248.92 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "KEMET"
+      (at 248.92 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "T520D107M010ATE055"
+      (at 248.92 49.53 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6864,8 +7818,8 @@
   )
   (wire
     (pts
-      (xy 170.18 45.72)
-      (xy 170.18 43.18)
+      (xy 248.92 45.72)
+      (xy 248.92 43.18)
     )
     (stroke
       (width 0)
@@ -6874,7 +7828,7 @@
     (uuid "bfd1f072-0320-584b-bf8f-063870d486a4")
   )
   (label "V5_SYS"
-    (at 170.18 43.18 90)
+    (at 248.92 43.18 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -6885,8 +7839,8 @@
   )
   (wire
     (pts
-      (xy 170.18 53.34)
-      (xy 170.18 55.88)
+      (xy 248.92 53.34)
+      (xy 248.92 55.88)
     )
     (stroke
       (width 0)
@@ -6895,7 +7849,7 @@
     (uuid "bdd9f67f-41e6-55a0-983e-38b06ccfb275")
   )
   (label "GND"
-    (at 170.18 55.88 270)
+    (at 248.92 55.88 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -6906,7 +7860,7 @@
   )
   (symbol
     (lib_id "Device:C")
-    (at 219.71 48.26 0)
+    (at 297.18 48.26 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -6914,7 +7868,7 @@
     (dnp no)
     (uuid "a7bb30a5-7ef3-5e4c-9524-51b28ba93b3d")
     (property "Reference" "C3"
-      (at 221.91 47.06 0)
+      (at 299.38 47.06 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6923,7 +7877,7 @@
       )
     )
     (property "Value" "22u"
-      (at 221.91 49.66 0)
+      (at 299.38 49.66 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6932,7 +7886,7 @@
       )
     )
     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 219.71 48.26 0)
+      (at 297.18 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6941,7 +7895,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 219.71 48.26 0)
+      (at 297.18 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6950,7 +7904,43 @@
       )
     )
     (property "Description" ""
-      (at 219.71 48.26 0)
+      (at 297.18 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C441864"
+      (at 297.18 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "buck output; 10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V"
+      (at 297.18 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 297.18 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61A226ME44L"
+      (at 297.18 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -6975,8 +7965,8 @@
   )
   (wire
     (pts
-      (xy 219.71 44.45)
-      (xy 219.71 41.91)
+      (xy 297.18 44.45)
+      (xy 297.18 41.91)
     )
     (stroke
       (width 0)
@@ -6985,7 +7975,7 @@
     (uuid "01cc9e58-69e3-55f8-8ff2-cd2cf200f84a")
   )
   (label "+3V3"
-    (at 219.71 41.91 90)
+    (at 297.18 41.91 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -6996,8 +7986,8 @@
   )
   (wire
     (pts
-      (xy 219.71 52.07)
-      (xy 219.71 54.61)
+      (xy 297.18 52.07)
+      (xy 297.18 54.61)
     )
     (stroke
       (width 0)
@@ -7006,7 +7996,7 @@
     (uuid "5331ddac-a5d6-5fae-8408-cf022427338b")
   )
   (label "GND"
-    (at 219.71 54.61 270)
+    (at 297.18 54.61 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -7017,7 +8007,7 @@
   )
   (symbol
     (lib_id "Diode:ESD5Zxx")
-    (at 241.3 35.56 0)
+    (at 318.77 35.56 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -7025,7 +8015,7 @@
     (dnp no)
     (uuid "7572b45a-a2a7-5af1-8ac7-b76d9a70f41e")
     (property "Reference" "D3"
-      (at 243.5 34.36 0)
+      (at 320.97 34.36 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7034,7 +8024,7 @@
       )
     )
     (property "Value" "ESD5Z5.0T1G"
-      (at 243.5 36.96 0)
+      (at 320.97 36.96 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7043,7 +8033,7 @@
       )
     )
     (property "Footprint" "Diode_SMD:D_SOD-523"
-      (at 241.3 35.56 0)
+      (at 318.77 35.56 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7052,7 +8042,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 241.3 35.56 0)
+      (at 318.77 35.56 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7061,7 +8051,34 @@
       )
     )
     (property "Description" ""
-      (at 241.3 35.56 0)
+      (at 318.77 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C82044"
+      (at 318.77 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "onsemi"
+      (at 318.77 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "ESD5Z5.0T1G"
+      (at 318.77 35.56 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7086,8 +8103,8 @@
   )
   (wire
     (pts
-      (xy 237.49 35.56)
-      (xy 234.95 35.56)
+      (xy 314.96 35.56)
+      (xy 312.42 35.56)
     )
     (stroke
       (width 0)
@@ -7096,7 +8113,7 @@
     (uuid "aae5c691-ad9a-5f07-be12-ca6a230f48fd")
   )
   (label "V5"
-    (at 234.95 35.56 180)
+    (at 312.42 35.56 180)
     (effects
       (font
         (size 1.27 1.27)
@@ -7107,8 +8124,8 @@
   )
   (wire
     (pts
-      (xy 245.11 35.56)
-      (xy 247.65 35.56)
+      (xy 322.58 35.56)
+      (xy 325.12 35.56)
     )
     (stroke
       (width 0)
@@ -7117,7 +8134,7 @@
     (uuid "c82f305e-148a-5e2b-8e38-6ff21ef8ddae")
   )
   (label "GND"
-    (at 247.65 35.56 0)
+    (at 325.12 35.56 0)
     (effects
       (font
         (size 1.27 1.27)
@@ -7128,7 +8145,7 @@
   )
   (symbol
     (lib_id "Device:R")
-    (at 265.43 48.26 0)
+    (at 342.9 48.26 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -7136,7 +8153,7 @@
     (dnp no)
     (uuid "519fc78f-8be3-54f2-8b05-22211ab82fb0")
     (property "Reference" "R1"
-      (at 267.63 47.06 0)
+      (at 345.1 47.06 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7145,7 +8162,7 @@
       )
     )
     (property "Value" "2.2k"
-      (at 267.63 49.66 0)
+      (at 345.1 49.66 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7154,7 +8171,7 @@
       )
     )
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 265.43 48.26 0)
+      (at 342.9 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7163,7 +8180,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 265.43 48.26 0)
+      (at 342.9 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7172,7 +8189,34 @@
       )
     )
     (property "Description" ""
-      (at 265.43 48.26 0)
+      (at 342.9 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C114662"
+      (at 342.9 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 342.9 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 342.9 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7197,8 +8241,8 @@
   )
   (wire
     (pts
-      (xy 265.43 44.45)
-      (xy 265.43 41.91)
+      (xy 342.9 44.45)
+      (xy 342.9 41.91)
     )
     (stroke
       (width 0)
@@ -7207,7 +8251,7 @@
     (uuid "20c0f244-777d-5b4b-8d1b-ba693d0b8299")
   )
   (label "B_SDA"
-    (at 265.43 41.91 90)
+    (at 342.9 41.91 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -7218,8 +8262,8 @@
   )
   (wire
     (pts
-      (xy 265.43 52.07)
-      (xy 265.43 54.61)
+      (xy 342.9 52.07)
+      (xy 342.9 54.61)
     )
     (stroke
       (width 0)
@@ -7228,7 +8272,7 @@
     (uuid "ca24145a-d21f-5de9-bbc6-4984994e3cf2")
   )
   (label "+3V3"
-    (at 265.43 54.61 270)
+    (at 342.9 54.61 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -7239,7 +8283,7 @@
   )
   (symbol
     (lib_id "Device:R")
-    (at 281.94 48.26 0)
+    (at 359.41 48.26 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -7247,7 +8291,7 @@
     (dnp no)
     (uuid "6879b512-5c1a-59b9-b805-080b9ba65ab8")
     (property "Reference" "R2"
-      (at 284.14 47.06 0)
+      (at 361.61 47.06 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7256,7 +8300,7 @@
       )
     )
     (property "Value" "2.2k"
-      (at 284.14 49.66 0)
+      (at 361.61 49.66 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7265,7 +8309,7 @@
       )
     )
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 281.94 48.26 0)
+      (at 359.41 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7274,7 +8318,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 281.94 48.26 0)
+      (at 359.41 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7283,7 +8327,34 @@
       )
     )
     (property "Description" ""
-      (at 281.94 48.26 0)
+      (at 359.41 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C114662"
+      (at 359.41 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 359.41 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 359.41 48.26 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7308,8 +8379,8 @@
   )
   (wire
     (pts
-      (xy 281.94 44.45)
-      (xy 281.94 41.91)
+      (xy 359.41 44.45)
+      (xy 359.41 41.91)
     )
     (stroke
       (width 0)
@@ -7318,7 +8389,7 @@
     (uuid "89d43bb1-1245-530e-a5f7-334868f3b53c")
   )
   (label "B_SCL"
-    (at 281.94 41.91 90)
+    (at 359.41 41.91 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -7329,8 +8400,8 @@
   )
   (wire
     (pts
-      (xy 281.94 52.07)
-      (xy 281.94 54.61)
+      (xy 359.41 52.07)
+      (xy 359.41 54.61)
     )
     (stroke
       (width 0)
@@ -7339,7 +8410,7 @@
     (uuid "6552621a-28e0-5ae9-b95f-4dddd111fec7")
   )
   (label "+3V3"
-    (at 281.94 54.61 270)
+    (at 359.41 54.61 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -7350,7 +8421,7 @@
   )
   (symbol
     (lib_id "Device:R")
-    (at 298.45 53.34 0)
+    (at 375.92 53.34 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -7358,7 +8429,7 @@
     (dnp no)
     (uuid "9957741f-41df-5f45-b82a-fc0ac03cdfb0")
     (property "Reference" "R3"
-      (at 300.65 52.14 0)
+      (at 378.12 52.14 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7367,7 +8438,7 @@
       )
     )
     (property "Value" "100k"
-      (at 300.65 54.74 0)
+      (at 378.12 54.74 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7376,7 +8447,7 @@
       )
     )
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 298.45 53.34 0)
+      (at 375.92 53.34 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7385,7 +8456,7 @@
       )
     )
     (property "Datasheet" ""
-      (at 298.45 53.34 0)
+      (at 375.92 53.34 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7394,7 +8465,34 @@
       )
     )
     (property "Description" ""
-      (at 298.45 53.34 0)
+      (at 375.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C14675"
+      (at 375.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 375.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-07100KL"
+      (at 375.92 53.34 0)
       (effects
         (font
           (size 1.27 1.27)
@@ -7419,8 +8517,8 @@
   )
   (wire
     (pts
-      (xy 298.45 49.53)
-      (xy 298.45 46.99)
+      (xy 375.92 49.53)
+      (xy 375.92 46.99)
     )
     (stroke
       (width 0)
@@ -7429,7 +8527,7 @@
     (uuid "60c76f47-f750-51bf-a7d7-2adccee2c809")
   )
   (label "B_IMU_INT"
-    (at 298.45 46.99 90)
+    (at 375.92 46.99 90)
     (effects
       (font
         (size 1.27 1.27)
@@ -7440,8 +8538,8 @@
   )
   (wire
     (pts
-      (xy 298.45 57.15)
-      (xy 298.45 59.69)
+      (xy 375.92 57.15)
+      (xy 375.92 59.69)
     )
     (stroke
       (width 0)
@@ -7450,7 +8548,7 @@
     (uuid "d8a4d685-73cc-5063-98e3-5b799646ecd8")
   )
   (label "GND"
-    (at 298.45 59.69 270)
+    (at 375.92 59.69 270)
     (effects
       (font
         (size 1.27 1.27)
@@ -7526,6 +8624,33 @@
       )
     )
     (property "LCSC" "C2913202"
+      (at 52.07 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "3.25 mm; R8 version rated -40..65 degC ambient"
+      (at 52.07 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Espressif"
+      (at 52.07 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "ESP32-S3-WROOM-1-N16R8"
       (at 52.07 139.7 0)
       (effects
         (font
@@ -7731,7 +8856,7 @@
     )
     (uuid "9ca465f1-abff-5c16-afef-94e6643c9ae2")
   )
-  (label "L_TX"
+  (label "L_DIR"
     (at 34.29 132.08 180)
     (effects
       (font
@@ -7773,7 +8898,7 @@
     )
     (uuid "201e9fba-6c78-532a-97dc-c46a0423b598")
   )
-  (label "L_DIR"
+  (label "L_TX"
     (at 34.29 137.16 180)
     (effects
       (font
@@ -7794,7 +8919,7 @@
     )
     (uuid "86a6b46a-be67-5fef-9a85-e835a1b5722e")
   )
-  (label "R_TX"
+  (label "R_DIR"
     (at 34.29 139.7 180)
     (effects
       (font
@@ -7815,7 +8940,7 @@
     )
     (uuid "069e16a5-caeb-5906-92df-bc73aaf70be9")
   )
-  (label "H_DIR"
+  (label "H_TX"
     (at 34.29 142.24 180)
     (effects
       (font
@@ -7949,7 +9074,7 @@
     )
     (uuid "4f4d2bd3-c000-5834-a7f7-908475e4f1b2")
   )
-  (label "R_DIR"
+  (label "R_TX"
     (at 34.29 162.56 180)
     (effects
       (font
@@ -8054,7 +9179,7 @@
     )
     (uuid "0bb3aa29-5714-5a29-8f63-b2aa8f69bbd7")
   )
-  (label "H_TX"
+  (label "H_DIR"
     (at 69.85 121.92 0)
     (effects
       (font
@@ -8386,6 +9511,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C441864"
+      (at 88.9 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V"
+      (at 88.9 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 88.9 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61A226ME44L"
+      (at 88.9 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "59d6615e-df92-5b1b-8a23-ac7f55cccf69")
     )
@@ -8489,6 +9650,42 @@
       )
     )
     (property "Description" ""
+      (at 104.14 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C85864"
+      (at 104.14 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 104.14 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 104.14 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
       (at 104.14 110.49 0)
       (effects
         (font
@@ -8608,6 +9805,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C98220"
+      (at 120.65 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 120.65 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 120.65 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "dd7c582f-1fee-537a-9171-48174bbfd8a2")
     )
@@ -8711,6 +9935,42 @@
       )
     )
     (property "Description" ""
+      (at 135.89 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C161212"
+      (at 135.89 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "16 V X7R 0603, about 0.88 uF at 3.3 V"
+      (at 135.89 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 135.89 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71C105KA64D"
       (at 135.89 114.3 0)
       (effects
         (font
@@ -8830,6 +10090,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C231329"
+      (at 165.1 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "1.75 mm"
+      (at 165.1 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Omron"
+      (at 165.1 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "B3U-1000P"
+      (at 165.1 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "e055dd58-cbad-5945-b9e2-7b96bb53d6dd")
     )
@@ -8933,6 +10229,42 @@
       )
     )
     (property "Description" ""
+      (at 195.58 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C231329"
+      (at 195.58 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "1.75 mm"
+      (at 195.58 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Omron"
+      (at 195.58 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "B3U-1000P"
       (at 195.58 99.06 0)
       (effects
         (font
@@ -9052,6 +10384,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C22548"
+      (at 217.17 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 217.17 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-071KL"
+      (at 217.17 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "ae2334cd-66b1-59e4-b4b5-c12c3628048c")
     )
@@ -9163,6 +10522,33 @@
         (hide yes)
       )
     )
+    (property "Note" "Vf 3.2 V typ at 20 mA: dim from 3.3 V through 1k"
+      (at 240.03 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Wurth Elektronik"
+      (at 240.03 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "150060BS75000"
+      (at 240.03 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "28b92781-0ca4-59f2-85d7-e595276e109e")
     )
@@ -9266,6 +10652,42 @@
       )
     )
     (property "Description" ""
+      (at 269.24 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C165948"
+      (at 269.24 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "about 3.3 mm above the board"
+      (at 269.24 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "HRO (Korean Hroparts)"
+      (at 269.24 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "TYPE-C-31-M-12"
       (at 269.24 119.38 0)
       (effects
         (font
@@ -9585,6 +11007,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C105580"
+      (at 304.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 304.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-075K1L"
+      (at 304.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "837aebe0-d3cf-5850-b2eb-0ab241f25b9b")
     )
@@ -9688,6 +11137,33 @@
       )
     )
     (property "Description" ""
+      (at 321.31 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C105580"
+      (at 321.31 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 321.31 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-075K1L"
       (at 321.31 109.22 0)
       (effects
         (font
@@ -9808,6 +11284,24 @@
       )
     )
     (property "LCSC" "C7519"
+      (at 351.79 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "STMicroelectronics"
+      (at 351.79 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "USBLC6-2SC6"
       (at 351.79 116.84 0)
       (effects
         (font
@@ -10015,6 +11509,42 @@
       )
     )
     (property "Description" ""
+      (at 375.92 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C84416"
+      (at 375.92 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+      (at 375.92 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 375.92 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
       (at 375.92 110.49 0)
       (effects
         (font
@@ -10329,6 +11859,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 48.26 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 48.26 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "7eb9459e-f5f1-516f-b56d-8356aac93b1c")
     )
@@ -10480,6 +12028,24 @@
       )
     )
     (property "LCSC" "C10430"
+      (at 92.71 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Texas Instruments"
+      (at 92.71 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 92.71 219.71 0)
       (effects
         (font
@@ -10647,6 +12213,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 120.65 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 120.65 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "7eb9459e-f5f1-516f-b56d-8356aac93b1c")
     )
@@ -10776,6 +12360,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 130.81 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 130.81 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 130.81 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 130.81 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "c53b7a93-f531-5815-b5f4-e17612a6ec84")
     )
@@ -10879,6 +12499,33 @@
       )
     )
     (property "Description" ""
+      (at 146.05 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C108661"
+      (at 146.05 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 146.05 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0733RL"
       (at 146.05 213.36 0)
       (effects
         (font
@@ -10998,6 +12645,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C98220"
+      (at 162.56 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 162.56 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 162.56 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "85fe9cee-8cae-5adb-96cc-4b90210a5e16")
     )
@@ -11101,6 +12775,33 @@
       )
     )
     (property "Description" ""
+      (at 177.8 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C98220"
+      (at 177.8 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 177.8 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 177.8 210.82 0)
       (effects
         (font
@@ -11221,6 +12922,24 @@
       )
     )
     (property "LCSC" "C10430"
+      (at 214.63 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Texas Instruments"
+      (at 214.63 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 214.63 219.71 0)
       (effects
         (font
@@ -11388,6 +13107,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 259.08 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 259.08 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "ecf0cea5-e1dd-5dc1-a1a3-79bc1dae7b23")
     )
@@ -11547,6 +13284,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 288.29 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 288.29 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "ecf0cea5-e1dd-5dc1-a1a3-79bc1dae7b23")
     )
@@ -11676,6 +13431,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 297.18 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 297.18 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 297.18 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 297.18 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "8c8fa469-2063-5f94-a976-bad5cf2cedbe")
     )
@@ -11779,6 +13570,33 @@
       )
     )
     (property "Description" ""
+      (at 313.69 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C108661"
+      (at 313.69 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 313.69 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0733RL"
       (at 313.69 213.36 0)
       (effects
         (font
@@ -11898,6 +13716,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C98220"
+      (at 328.93 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 328.93 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 328.93 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "872bf7cc-0d5c-511e-8d93-0b3e0dcc169f")
     )
@@ -12001,6 +13846,33 @@
       )
     )
     (property "Description" ""
+      (at 344.17 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C98220"
+      (at 344.17 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 344.17 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 344.17 210.82 0)
       (effects
         (font
@@ -12121,6 +13993,24 @@
       )
     )
     (property "LCSC" "C10430"
+      (at 381 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Texas Instruments"
+      (at 381 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 381 219.71 0)
       (effects
         (font
@@ -12288,6 +14178,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 425.45 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 425.45 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "18ab7693-2ec3-59be-a109-20e356c32190")
     )
@@ -12447,6 +14355,24 @@
         (hide yes)
       )
     )
+    (property "Manufacturer" "Texas Instruments"
+      (at 454.66 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 454.66 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "2"
       (uuid "18ab7693-2ec3-59be-a109-20e356c32190")
     )
@@ -12576,6 +14502,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 463.55 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 463.55 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 463.55 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 463.55 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "d9012846-ea35-5511-b7ff-ae11026d2fdc")
     )
@@ -12679,6 +14641,33 @@
       )
     )
     (property "Description" ""
+      (at 480.06 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C108661"
+      (at 480.06 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 480.06 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0733RL"
       (at 480.06 213.36 0)
       (effects
         (font
@@ -12798,6 +14787,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C98220"
+      (at 495.3 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 495.3 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 495.3 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "135a4c3a-6113-53be-b67b-3ade51a5a6b3")
     )
@@ -12901,6 +14917,33 @@
       )
     )
     (property "Description" ""
+      (at 510.54 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C98220"
+      (at 510.54 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 510.54 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 510.54 210.82 0)
       (effects
         (font
@@ -13033,6 +15076,33 @@
       )
     )
     (property "LCSC" "C5267406"
+      (at 46.99 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "pinout = LSM6DSL symbol; pins 10/11 open as allowed"
+      (at 46.99 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "STMicroelectronics"
+      (at 46.99 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "LSM6DSV16XTR"
       (at 46.99 288.29 0)
       (effects
         (font
@@ -13368,6 +15438,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 83.82 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 83.82 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 83.82 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 83.82 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "3ca69c0f-eb47-5f13-b116-a15a27f9852d")
     )
@@ -13471,6 +15577,42 @@
       )
     )
     (property "Description" ""
+      (at 100.33 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C85864"
+      (at 100.33 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 100.33 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 100.33 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
       (at 100.33 271.78 0)
       (effects
         (font
@@ -13590,6 +15732,33 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C114662"
+      (at 116.84 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 116.84 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 116.84 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (pin "1"
       (uuid "8d6ebbb1-4de1-575f-a505-b3a71585a4cf")
     )
@@ -13693,6 +15862,33 @@
       )
     )
     (property "Description" ""
+      (at 133.35 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C114662"
+      (at 133.35 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 133.35 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-072K2L"
       (at 133.35 273.05 0)
       (effects
         (font
@@ -13819,6 +16015,42 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "Note" "1.56 mm"
+      (at 170.18 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "STMicroelectronics"
+      (at 170.18 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "VL53L1CXV0FY/1"
+      (at 170.18 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: tof"
+      (at 170.18 290.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "7"
@@ -14092,6 +16324,51 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 181.61 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 181.61 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 181.61 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 181.61 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: tof"
+      (at 183.81 275.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "bd7b94e2-59bb-5f52-8c17-9b433e699008")
     )
@@ -14201,6 +16478,51 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C90057"
+      (at 198.12 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "25 V X5R 0603, about 3.3 uF at 3.3 V"
+      (at 198.12 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 198.12 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM188R61E475KE11D"
+      (at 198.12 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: tof"
+      (at 200.32 275.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -14314,6 +16636,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C98220"
+      (at 214.63 278.13 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 214.63 278.13 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 214.63 278.13 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: tof"
+      (at 216.83 282.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "99bf334c-d87b-5807-9d7c-90c2ad5ce8cf")
     )
@@ -14423,6 +16781,42 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C98220"
+      (at 229.87 275.59 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 229.87 275.59 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 229.87 275.59 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: tof"
+      (at 232.07 279.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -14555,6 +16949,42 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "Note" "bottom port: keep the board hole clear"
+      (at 39.37 354.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "TDK InvenSense"
+      (at 39.37 354.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "ICS-43434"
+      (at 39.37 354.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 39.37 356.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "2"
@@ -14764,6 +17194,51 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 71.12 345.44 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 71.12 345.44 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 71.12 345.44 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 71.12 345.44 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 73.32 349.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "cb9a84bd-b48c-5d04-9865-9c9f2b4efdd8")
     )
@@ -14873,6 +17348,42 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C108661"
+      (at 87.63 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 87.63 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 87.63 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 89.83 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -14993,6 +17504,33 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "Manufacturer" "Analog Devices"
+      (at 125.73 361.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "MAX98357AETE+T"
+      (at 125.73 361.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 125.73 363.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -15318,6 +17856,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C14675"
+      (at 156.21 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 156.21 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-07100KL"
+      (at 156.21 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 158.41 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "9ca493a8-4324-5723-83b3-f11ebc16e644")
     )
@@ -15427,6 +18001,51 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C84416"
+      (at 172.72 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+      (at 172.72 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 172.72 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
+      (at 172.72 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 174.92 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -15540,6 +18159,51 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 191.77 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 191.77 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 191.77 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 191.77 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 193.97 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "8d6eaaf6-83b8-5d6f-a7f1-34b01172b72a")
     )
@@ -15649,6 +18313,51 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C173752"
+      (at 219.71 334.01 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "about 6.0 mm above the board"
+      (at 219.71 334.01 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "JST"
+      (at 219.71 334.01 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "S2B-PH-K-S(LF)(SN)"
+      (at 219.71 334.01 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: audio"
+      (at 221.91 337.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -15762,6 +18471,42 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C108661"
+      (at 245.11 350.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Yageo"
+      (at 245.11 350.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 245.11 350.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: eyes"
+      (at 247.31 354.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "c20ba558-e779-563c-af8f-668a31462c06")
     )
@@ -15873,13 +18618,40 @@
         (hide yes)
       )
     )
-    (property "Note" "supplied after the OR diodes (about 4.6 V), so 3.3 V data meets the input threshold"
+    (property "Note" "supplied after the OR diodes (about 4.6 V), so 3.3 V data meets the input threshold; pick a variant whose pinout matches the footprint"
       (at 275.59 356.87 0)
       (effects
         (font
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "Manufacturer" "OPSCO Optoelectronics"
+      (at 275.59 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SK6812MINI (variant unverified)"
+      (at 275.59 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: eyes"
+      (at 275.59 358.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "3"
@@ -16041,6 +18813,42 @@
         (hide yes)
       )
     )
+    (property "Note" "pick a variant whose pinout matches the footprint"
+      (at 317.5 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "OPSCO Optoelectronics"
+      (at 317.5 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SK6812MINI (variant unverified)"
+      (at 317.5 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: eyes"
+      (at 317.5 358.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "3"
       (uuid "fb215bb3-e969-5320-9152-dd7be950f5dd")
     )
@@ -16183,6 +18991,51 @@
         (hide yes)
       )
     )
+    (property "LCSC" "C85864"
+      (at 337.82 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 337.82 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 337.82 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 337.82 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: eyes"
+      (at 340.02 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
     (pin "1"
       (uuid "72ed2916-071b-567e-9707-e0f739848ddf")
     )
@@ -16292,6 +19145,51 @@
           (size 1.27 1.27)
         )
         (hide yes)
+      )
+    )
+    (property "LCSC" "C85864"
+      (at 354.33 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "50 V X7R 0603"
+      (at 354.33 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Manufacturer" "Murata"
+      (at 354.33 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 354.33 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Option" "OPTION: eyes"
+      (at 356.53 351.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
       )
     )
     (pin "1"
@@ -16974,6 +19872,93 @@
       (justify right bottom)
     )
     (uuid "41841dda-566d-50cd-817b-0fbcf84b4009")
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 109.22 426.72 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "be951d19-62a1-5ed2-9f14-978a816487c4")
+    (property "Reference" "#FLG05"
+      (at 111.42 425.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Value" "PWR_FLAG"
+      (at 111.42 428.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Footprint" ""
+      (at 109.22 426.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" ""
+      (at 109.22 426.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Description" ""
+      (at 109.22 426.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "9b4c19f7-c86d-5ec6-a136-d70945c4bdce")
+    )
+    (instances
+      (project "microduck_head"
+        (path "/d0474eea-47c4-5daa-87f3-610cdc7663b3"
+          (reference "#FLG05")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 109.22 426.72)
+      (xy 109.22 429.26)
+    )
+    (stroke
+      (width 0)
+      (type default)
+    )
+    (uuid "2a7777cc-cc8d-53fe-ab7e-f330fe482117")
+  )
+  (label "+3V3"
+    (at 109.22 429.26 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "3ed08f8c-fe49-513a-a739-5c6efc969226")
   )
   (sheet_instances
     (path "/"

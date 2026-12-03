@@ -1,23 +1,24 @@
-Qty,References,Value,Footprint,LCSC,DNP,Note
-1,J1,BATTERY 2S (pad 1 = +),SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,,,0.5 mm2 leads from the battery contact board above
-2,Q1 Q2,DMP3013SFV,Diodes_PowerDI3333-8,,,main switch FET; reverse-polarity FET; alt AON7407
-1,R1,100k,R_0603_1608Metric,,,
-1,R2,10k,R_0603_1608Metric,,,
-1,J2,PWR SWITCH (closed=on),JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,,,
-1,D1,SMAJ10CA,D_SMA,,,
-2,C1 C3,"100u 16V polymer, max 3.1 mm high",CP_EIA-7343-31_Kemet-D,,,bulk capacitance against brown-outs
-1,J11,SERVO LEFT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,,
-3,D40 D41 D42,ESD5Z5.0T1G,D_SOD-523,,,
-4,C10 C20 C30 C50,10u 25V,C_0805_2012Metric,,,
-1,J21,SERVO RIGHT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,,
-1,J31,SERVO HEAD,JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical,,,
-1,R7,1k,R_0603_1608Metric,,,
-1,D3,GREEN,LED_0603_1608Metric,,,
-1,U3,AP63205WU-7,TSOT-23-6,,,EN left open = enabled (internal pull-up)
-3,C51 C56 C57,100n,C_0603_1608Metric,,,
-1,L50,4.7u 2A,L_Changjiang_FNR4030S,,,
-2,C52 C53,22u 10V,C_0805_2012Metric,,,
-1,U4,AP2112K-3.3TRG1,SOT-23-5,C51118,,
-2,C54 C55,1u,C_0603_1608Metric,,,
-1,U5,LSM6DSV16XTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,C5267406,,
-1,J8,HEAD GH-10,JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical,,,
+Qty,References,Value,Footprint,MPN,LCSC,DNP,Note
+1,J1,BATTERY 2S (pad 1 = +),SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,,,,0.5 mm2 leads from the battery contact board above
+2,Q1 Q2,DMP3013SFV,Diodes_PowerDI3333-8,Diodes DMP3013SFV-7,,,"Q1 reverse polarity, Q2 main switch; alt AONR21357 (VGS +-25 V, check land pattern); NOT AON7407 (VGS +-8 V)"
+1,R1,100k,R_0603_1608Metric,Yageo RC0603FR-07100KL,,,
+1,R2,10k,R_0603_1608Metric,Yageo RC0603FR-0710KL,,,
+1,J2,PWR SWITCH (closed=on),JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,JST SM02B-SRSS-TB(LF)(SN),,,
+1,D1,SMAJ10CA,D_SMA,Littelfuse SMAJ10CA,,,"bidirectional, VRWM 10 V; any SMAJ10CA"
+2,C1 C3,100u 16V polymer,CP_EIA-7343-31_Kemet-D,KEMET T521D107M016ATE050,C561874,,"polymer tantalum, case D 7343-31, max 3.1 mm high, >=16 V, ESR <=0.1 ohm"
+1,J11,SERVO LEFT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,JST S3B-EH(LF)(SN),,,3 A per contact with AWG22
+3,F11 F21 F31,5A fast 1206,Fuse_1206_3216Metric,Littelfuse 0437005.WR,,,"short-circuit protection of the chain; alt: 1206 fast-acting 5 A, >=32 V DC, >=50 A breaking, <=20 mOhm"
+3,D40 D41 D42,ESD5Z5.0T1G,D_SOD-523,,,,
+7,C10 C20 C30 C50 C58 C52 C53,22u 25V X5R,C_0805_2012Metric,Murata GRM21BR61E226ME44L,,,"X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V"
+1,J21,SERVO RIGHT LEG,JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,JST S3B-EH(LF)(SN),,,3 A per contact with AWG22
+1,J31,SERVO HEAD,JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical,JST B3B-EH-A(LF)(SN),,,3 A per contact with AWG22
+1,R7,1k,R_0603_1608Metric,Yageo RC0603FR-071KL,,,
+1,D3,GREEN,LED_0603_1608Metric,Lite-On LTST-C191KGKT,,,"any 0603 green LED, Vf <= 2.4 V at 2 mA"
+1,U3,AP63205WU-7,TSOT-23-6,Diodes AP63205WU-7,,,EN tied to VIN (datasheet: attach to VIN or leave open)
+1,C51,100n 16V X7R,C_0603_1608Metric,Murata GRM188R71C104KA01D,,,
+1,L50,4.7u 4.6A,L_Coilcraft_XAL4030-XXX,Coilcraft XAL4030-472MEC,,,"Isat 4.6 A (30 %), Irms 3.9 A (20 K), DCR 44 mOhm max; alt Wurth 74438357047 (same land pattern class)"
+1,U4,AP2112K-3.3TRG1,SOT-23-5,Diodes AP2112K-3.3TRG1,C51118,,
+2,C54 C55,1u 16V X5R,C_0603_1608Metric,Murata GRM188R61C105KA93D,,,
+1,U5,LSM6DSV16XTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,,C5267406,,
+2,C56 C57,100n,C_0603_1608Metric,,,,
+1,J8,HEAD GH-10,JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical,,,,

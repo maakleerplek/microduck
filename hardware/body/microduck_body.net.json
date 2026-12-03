@@ -17,6 +17,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "0.5 mm2 leads from the battery contact board above",
    "block": "bat"
   },
@@ -41,7 +42,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "reverse-polarity FET; alt AON7407",
+   "mpn": "Diodes DMP3013SFV-7",
+   "note": "Q1 reverse polarity, Q2 main switch; alt AONR21357 (VGS +-25 V, check land pattern); NOT AON7407 (VGS +-8 V)",
    "block": "bat"
   },
   {
@@ -65,7 +67,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "main switch FET",
+   "mpn": "Diodes DMP3013SFV-7",
+   "note": "Q1 reverse polarity, Q2 main switch; alt AONR21357 (VGS +-25 V, check land pattern); NOT AON7407 (VGS +-8 V)",
    "block": "bat"
   },
   {
@@ -83,6 +86,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Yageo RC0603FR-07100KL",
    "note": "",
    "block": "bat"
   },
@@ -101,6 +105,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Yageo RC0603FR-0710KL",
    "note": "",
    "block": "bat"
   },
@@ -121,6 +126,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "JST SM02B-SRSS-TB(LF)(SN)",
    "note": "",
    "block": "bat"
   },
@@ -139,12 +145,13 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Littelfuse SMAJ10CA",
+   "note": "bidirectional, VRWM 10 V; any SMAJ10CA",
    "block": "bat"
   },
   {
    "ref": "C1",
-   "value": "100u 16V polymer, max 3.1 mm high",
+   "value": "100u 16V polymer",
    "fp": "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
    "uuid": "356569d5-921b-5a8b-82e9-247df21df53a",
    "nets": {
@@ -156,13 +163,14 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "bulk capacitance against brown-outs",
+   "lcsc": "C561874",
+   "mpn": "KEMET T521D107M016ATE050",
+   "note": "polymer tantalum, case D 7343-31, max 3.1 mm high, >=16 V, ESR <=0.1 ohm",
    "block": "bat"
   },
   {
    "ref": "C3",
-   "value": "100u 16V polymer, max 3.1 mm high",
+   "value": "100u 16V polymer",
    "fp": "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
    "uuid": "b819ddcb-f4d5-523e-8571-f6cfcf5536c6",
    "nets": {
@@ -174,8 +182,9 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "bulk capacitance against brown-outs",
+   "lcsc": "C561874",
+   "mpn": "KEMET T521D107M016ATE050",
+   "note": "polymer tantalum, case D 7343-31, max 3.1 mm high, >=16 V, ESR <=0.1 ohm",
    "block": "bat"
   },
   {
@@ -185,7 +194,7 @@
    "uuid": "362eb5d2-2c39-5e14-a6ad-cda25031f024",
    "nets": {
     "1": "GND",
-    "2": "VBAT",
+    "2": "VS_L",
     "3": "DATA_L"
    },
    "pinnames": {
@@ -195,7 +204,27 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "JST S3B-EH(LF)(SN)",
+   "note": "3 A per contact with AWG22",
+   "block": "conn"
+  },
+  {
+   "ref": "F11",
+   "value": "5A fast 1206",
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "uuid": "1143559c-f357-5f00-bf6a-fb97e05cd07f",
+   "nets": {
+    "1": "VBAT",
+    "2": "VS_L"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "",
+   "mpn": "Littelfuse 0437005.WR",
+   "note": "short-circuit protection of the chain; alt: 1206 fast-acting 5 A, >=32 V DC, >=50 A breaking, <=20 mOhm",
    "block": "conn"
   },
   {
@@ -213,12 +242,13 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "conn"
   },
   {
    "ref": "C10",
-   "value": "10u 25V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "b3ccbcd5-275d-5180-81d3-1ba684ef6134",
    "nets": {
@@ -231,7 +261,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "conn"
   },
   {
@@ -241,7 +272,7 @@
    "uuid": "2131be08-5900-5c56-aff2-6c87a444096a",
    "nets": {
     "1": "GND",
-    "2": "VBAT",
+    "2": "VS_R",
     "3": "DATA_R"
    },
    "pinnames": {
@@ -251,7 +282,27 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "JST S3B-EH(LF)(SN)",
+   "note": "3 A per contact with AWG22",
+   "block": "conn"
+  },
+  {
+   "ref": "F21",
+   "value": "5A fast 1206",
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "uuid": "6dfbcf60-4d95-5614-ad81-1b9d94b2cf7a",
+   "nets": {
+    "1": "VBAT",
+    "2": "VS_R"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "",
+   "mpn": "Littelfuse 0437005.WR",
+   "note": "short-circuit protection of the chain; alt: 1206 fast-acting 5 A, >=32 V DC, >=50 A breaking, <=20 mOhm",
    "block": "conn"
   },
   {
@@ -269,12 +320,13 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "conn"
   },
   {
    "ref": "C20",
-   "value": "10u 25V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "e092e083-6f0b-5092-be8b-4612ffee64eb",
    "nets": {
@@ -287,7 +339,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "conn"
   },
   {
@@ -297,7 +350,7 @@
    "uuid": "5ca09f55-af18-56a5-86aa-b515a57014a1",
    "nets": {
     "1": "GND",
-    "2": "VBAT",
+    "2": "VS_H",
     "3": "DATA_H"
    },
    "pinnames": {
@@ -307,7 +360,27 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "JST B3B-EH-A(LF)(SN)",
+   "note": "3 A per contact with AWG22",
+   "block": "conn"
+  },
+  {
+   "ref": "F31",
+   "value": "5A fast 1206",
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "uuid": "507c81e3-527b-58a9-a949-1bac0c0fcf10",
+   "nets": {
+    "1": "VBAT",
+    "2": "VS_H"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "",
+   "mpn": "Littelfuse 0437005.WR",
+   "note": "short-circuit protection of the chain; alt: 1206 fast-acting 5 A, >=32 V DC, >=50 A breaking, <=20 mOhm",
    "block": "conn"
   },
   {
@@ -325,12 +398,13 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "conn"
   },
   {
    "ref": "C30",
-   "value": "10u 25V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "6bbfb570-0a24-54ce-a083-842346e473c1",
    "nets": {
@@ -343,7 +417,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "conn"
   },
   {
@@ -361,6 +436,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Yageo RC0603FR-071KL",
    "note": "",
    "block": "conn"
   },
@@ -379,7 +455,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Lite-On LTST-C191KGKT",
+   "note": "any 0603 green LED, Vf <= 2.4 V at 2 mA",
    "block": "conn"
   },
   {
@@ -389,7 +466,7 @@
    "uuid": "c6f68035-70b7-5ea0-92b7-0162afb86279",
    "nets": {
     "3": "VBAT",
-    "2": null,
+    "2": "VBAT",
     "4": "GND",
     "5": "LG_SW",
     "6": "LG_BST",
@@ -405,12 +482,13 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "EN left open = enabled (internal pull-up)",
+   "mpn": "Diodes AP63205WU-7",
+   "note": "EN tied to VIN (datasheet: attach to VIN or leave open)",
    "block": "logic"
   },
   {
    "ref": "C50",
-   "value": "10u 25V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "fd1064a5-1a62-5f9a-b98d-62bdea862176",
    "nets": {
@@ -423,12 +501,32 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
+   "block": "logic"
+  },
+  {
+   "ref": "C58",
+   "value": "22u 25V X5R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "9b8d856e-2729-5c43-8a39-27df0c7c63a4",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "logic"
   },
   {
    "ref": "C51",
-   "value": "100n",
+   "value": "100n 16V X7R",
    "fp": "Capacitor_SMD:C_0603_1608Metric",
    "uuid": "c22b92e2-915c-5efa-9e2c-16e8c64ae639",
    "nets": {
@@ -441,13 +539,14 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Murata GRM188R71C104KA01D",
    "note": "",
    "block": "logic"
   },
   {
    "ref": "L50",
-   "value": "4.7u 2A",
-   "fp": "Inductor_SMD:L_Changjiang_FNR4030S",
+   "value": "4.7u 4.6A",
+   "fp": "Inductor_SMD:L_Coilcraft_XAL4030-XXX",
    "uuid": "ba708876-d281-5481-9cc9-f18f76615cb7",
    "nets": {
     "1": "LG_SW",
@@ -459,12 +558,13 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Coilcraft XAL4030-472MEC",
+   "note": "Isat 4.6 A (30 %), Irms 3.9 A (20 K), DCR 44 mOhm max; alt Wurth 74438357047 (same land pattern class)",
    "block": "logic"
   },
   {
    "ref": "C52",
-   "value": "22u 10V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "a3ca0628-c213-5a84-af67-287f113ce16d",
    "nets": {
@@ -477,12 +577,13 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "logic"
   },
   {
    "ref": "C53",
-   "value": "22u 10V",
+   "value": "22u 25V X5R",
    "fp": "Capacitor_SMD:C_0805_2012Metric",
    "uuid": "be009029-6aae-5d11-9abc-17ef6f46a689",
    "nets": {
@@ -495,7 +596,8 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
+   "mpn": "Murata GRM21BR61E226ME44L",
+   "note": "X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V",
    "block": "logic"
   },
   {
@@ -519,12 +621,13 @@
    },
    "dnp": false,
    "lcsc": "C51118",
+   "mpn": "Diodes AP2112K-3.3TRG1",
    "note": "",
    "block": "logic"
   },
   {
    "ref": "C54",
-   "value": "1u",
+   "value": "1u 16V X5R",
    "fp": "Capacitor_SMD:C_0603_1608Metric",
    "uuid": "cc748fe9-75de-5d87-a68c-6feb7e5b7484",
    "nets": {
@@ -537,12 +640,13 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Murata GRM188R61C105KA93D",
    "note": "",
    "block": "logic"
   },
   {
    "ref": "C55",
-   "value": "1u",
+   "value": "1u 16V X5R",
    "fp": "Capacitor_SMD:C_0603_1608Metric",
    "uuid": "17dffd20-d3af-540e-88e1-95d5610f672e",
    "nets": {
@@ -555,6 +659,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "Murata GRM188R61C105KA93D",
    "note": "",
    "block": "logic"
   },
@@ -597,6 +702,7 @@
    },
    "dnp": false,
    "lcsc": "C5267406",
+   "mpn": "",
    "note": "",
    "block": "imu"
   },
@@ -615,6 +721,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "imu"
   },
@@ -633,6 +740,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "imu"
   },
@@ -669,6 +777,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "imu"
   },
@@ -685,6 +794,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -701,6 +811,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -717,6 +828,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -733,6 +845,7 @@
    },
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -745,6 +858,7 @@
    "pinnames": {},
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -757,6 +871,7 @@
    "pinnames": {},
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -769,6 +884,7 @@
    "pinnames": {},
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   },
@@ -781,6 +897,7 @@
    "pinnames": {},
    "dnp": false,
    "lcsc": "",
+   "mpn": "",
    "note": "",
    "block": "tp"
   }

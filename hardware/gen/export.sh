@@ -23,11 +23,11 @@ g = collections.OrderedDict()
 for p in d['parts']:
     if p['ref'][0] == 'H' and p['ref'][1:].isdigit() or p['ref'].startswith('TP'):
         continue
-    g.setdefault((p['value'], p['fp'], p.get('lcsc', ''), p.get('dnp', False)), []).append(p)
+    g.setdefault((p['value'], p['fp'], p.get('mpn', ''), p.get('lcsc', ''), p.get('dnp', False)), []).append(p)
 w = csv.writer(open(sys.argv[2], 'w'))
-w.writerow(['Qty', 'References', 'Value', 'Footprint', 'LCSC', 'DNP', 'Note'])
-for (v, fp, lcsc, dnp), ps in g.items():
-    w.writerow([len(ps), ' '.join(p['ref'] for p in ps), v, fp.split(':')[1], lcsc, 'DNP' if dnp else '',
+w.writerow(['Qty', 'References', 'Value', 'Footprint', 'MPN', 'LCSC', 'DNP', 'Note'])
+for (v, fp, mpn, lcsc, dnp), ps in g.items():
+    w.writerow([len(ps), ' '.join(p['ref'] for p in ps), v, fp.split(':')[1], mpn, lcsc, 'DNP' if dnp else '',
                 '; '.join(sorted({p['note'] for p in ps if p.get('note')}))])
 PY
 (cd fab && zip -qr ${P}_gerbers.zip gerbers)

@@ -14,6 +14,10 @@ EH_SIDE = 'Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal'
 EH_TOP = 'Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical'
 SH2 = 'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal'
 TP = 'TestPoint:TestPoint_Pad_D1.0mm'
+FUSE = 'Fuse:Fuse_1206_3216Metric'
+C22U = 'Murata GRM21BR61E226ME44L'
+C22U_NOTE = 'X5R 0805, about 10.5 uF at 5 V and 5.7 uF at 8.4 V (Murata DC-bias curve); alt: >= 5 uF at 8.4 V'
+R0603 = 'Yageo RC0603FR-07%sL'
 BUSES = (('L', 'LEFT LEG'), ('R', 'RIGHT LEG'), ('H', 'HEAD'))
 
 
@@ -23,40 +27,53 @@ def build():
     d.block('bat', '1. Battery input (2S, 6.4-8.4 V): wire pads, reverse-polarity + main switch (back-to-back P-FET), bulk capacitors')
     d.add('J1', 'Connector_Generic:Conn_01x02', 'BATTERY 2S (pad 1 = +)', {1: 'VBAT_IN', 2: 'GND'},
           'Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm', note='0.5 mm2 leads from the battery contact board above')
-    d.add('Q1', PFET, 'DMP3013SFV', {'D': 'VBAT_IN', 'S': 'VBAT_MID', 'G': 'PWR_GATE'}, note='reverse-polarity FET; alt AON7407')
-    d.add('Q2', PFET, 'DMP3013SFV', {'D': 'VBAT', 'S': 'VBAT_MID', 'G': 'PWR_GATE'}, note='main switch FET')
-    d.R('R1', '100k', 'PWR_GATE', 'VBAT_MID')
-    d.R('R2', '10k', 'PWR_GATE', 'PWR_SW')
+    # VGS = -VBAT_MID * R1 / (R1 + R2) = -7.6 V at 8.4 V: needs a FET rated |VGS| >= 12 V (AON7407 is only +-8 V, not a substitute)
+    for q, d_net in (('Q1', 'VBAT_IN'), ('Q2', 'VBAT')):
+        d.add(q, PFET, 'DMP3013SFV', {'D': d_net, 'S': 'VBAT_MID', 'G': 'PWR_GATE'}, mpn='Diodes DMP3013SFV-7',
+              note='Q1 reverse polarity, Q2 main switch; alt AONR21357 (VGS +-25 V, check land pattern); NOT AON7407 (VGS +-8 V)')
+    d.R('R1', '100k', 'PWR_GATE', 'VBAT_MID', mpn=R0603 % '100K')
+    d.R('R2', '10k', 'PWR_GATE', 'PWR_SW', mpn=R0603 % '10K')
     d.add('J2', 'Connector_Generic_MountingPin:Conn_01x02_MountingPin', 'PWR SWITCH (closed=on)',
-          {1: 'PWR_SW', 2: 'GND', 'MP': 'GND'}, SH2)
-    d.add('D1', 'Device:D_TVS', 'SMAJ10CA', {1: 'VBAT', 2: 'GND'}, 'Diode_SMD:D_SMA')
+          {1: 'PWR_SW', 2: 'GND', 'MP': 'GND'}, SH2, mpn='JST SM02B-SRSS-TB(LF)(SN)')
+    d.add('D1', 'Device:D_TVS', 'SMAJ10CA', {1: 'VBAT', 2: 'GND'}, 'Diode_SMD:D_SMA', mpn='Littelfuse SMAJ10CA',
+          note='bidirectional, VRWM 10 V; any SMAJ10CA')
     for r in ('C1', 'C3'):
-        d.add(r, 'Device:C_Polarized', '100u 16V polymer, max 3.1 mm high', {1: 'VBAT', 2: 'GND'},
-              'Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D', note='bulk capacitance against brown-outs')
+        d.add(r, 'Device:C_Polarized', '100u 16V polymer', {1: 'VBAT', 2: 'GND'},
+              'Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D', mpn='KEMET T521D107M016ATE050', lcsc='C561874',
+              note='polymer tantalum, case D 7343-31, max 3.1 mm high, >=16 V, ESR <=0.1 ohm')
 
     d.block('conn', '2. Servo connectors (JST EH, XL330 pinout: 1 GND, 2 VDD, 3 DATA): switched battery voltage, unregulated, '
-                    'as on the original MicroDuck; data lines come from the head board')
+                    'as on the original MicroDuck, one 5 A fuse per chain; data lines come from the head board')
     for i, (b, label) in enumerate(BUSES):
-        d.add('J%d1' % (i + 1), 'Connector_Generic:Conn_01x03', 'SERVO %s' % label,
-              {1: 'GND', 2: 'VBAT', 3: 'DATA_' + b}, EH_SIDE if b != 'H' else EH_TOP)
+        n = i + 1
+        eh = EH_SIDE if b != 'H' else EH_TOP
+        d.add('J%d1' % n, 'Connector_Generic:Conn_01x03', 'SERVO %s' % label,
+              {1: 'GND', 2: 'VS_' + b, 3: 'DATA_' + b}, eh,
+              mpn='JST S3B-EH(LF)(SN)' if b != 'H' else 'JST B3B-EH-A(LF)(SN)', note='3 A per contact with AWG22')
+        d.add('F%d1' % n, 'Device:Fuse', '5A fast 1206', {1: 'VBAT', 2: 'VS_' + b}, FUSE, mpn='Littelfuse 0437005.WR',
+              note='short-circuit protection of the chain; alt: 1206 fast-acting 5 A, >=32 V DC, >=50 A breaking, <=20 mOhm')
         d.add('D%d' % (40 + i), 'Diode:ESD5Zxx', 'ESD5Z5.0T1G', {'K': 'DATA_' + b, 'A': 'GND'})
-        d.add('C%d' % (10 + 10 * i), 'Device:C', '10u 25V', {1: 'VBAT', 2: 'GND'}, C0805)
-    d.R('R7', '1k', 'V5', 'LED_PWR')
-    d.add('D3', 'Device:LED', 'GREEN', {'A': 'LED_PWR', 'K': 'GND'}, 'LED_SMD:LED_0603_1608Metric')
+        d.add('C%d' % (10 + 10 * i), 'Device:C', '22u 25V X5R', {1: 'VBAT', 2: 'GND'}, C0805, mpn=C22U, note=C22U_NOTE)
+    d.R('R7', '1k', 'V5', 'LED_PWR', mpn=R0603 % '1K')
+    d.add('D3', 'Device:LED', 'GREEN', {'A': 'LED_PWR', 'K': 'GND'}, 'LED_SMD:LED_0603_1608Metric',
+          mpn='Lite-On LTST-C191KGKT', note='any 0603 green LED, Vf <= 2.4 V at 2 mA')
 
     d.block('logic', '3. Logic supply: 5 V / 2 A for the head (AP63205), local 3.3 V for the IMU')
     d.add('U3', 'Regulator_Switching:AP63205WU', 'AP63205WU-7',
-          {'IN': 'VBAT', 'EN': None, 'GND': 'GND', 'SW': 'LG_SW', 'BST': 'LG_BST', 'FB': 'V5'},
-          note='EN left open = enabled (internal pull-up)')
-    d.add('C50', 'Device:C', '10u 25V', {1: 'VBAT', 2: 'GND'}, C0805)
-    d.C('C51', '100n', 'LG_BST', 'LG_SW')
-    d.add('L50', 'Device:L', '4.7u 2A', {1: 'LG_SW', 2: 'V5'}, 'Inductor_SMD:L_Changjiang_FNR4030S')
-    d.add('C52', 'Device:C', '22u 10V', {1: 'V5', 2: 'GND'}, C0805)
-    d.add('C53', 'Device:C', '22u 10V', {1: 'V5', 2: 'GND'}, C0805)
+          {'IN': 'VBAT', 'EN': 'VBAT', 'GND': 'GND', 'SW': 'LG_SW', 'BST': 'LG_BST', 'FB': 'V5'},
+          mpn='Diodes AP63205WU-7', note='EN tied to VIN (datasheet: attach to VIN or leave open)')
+    for r in ('C50', 'C58'):
+        d.add(r, 'Device:C', '22u 25V X5R', {1: 'VBAT', 2: 'GND'}, C0805, mpn=C22U, note=C22U_NOTE)
+    d.C('C51', '100n 16V X7R', 'LG_BST', 'LG_SW', mpn='Murata GRM188R71C104KA01D')
+    d.add('L50', 'Device:L', '4.7u 4.6A', {1: 'LG_SW', 2: 'V5'}, 'Inductor_SMD:L_Coilcraft_XAL4030-XXX',
+          mpn='Coilcraft XAL4030-472MEC',
+          note='Isat 4.6 A (30 %), Irms 3.9 A (20 K), DCR 44 mOhm max; alt Wurth 74438357047 (same land pattern class)')
+    for r in ('C52', 'C53'):
+        d.add(r, 'Device:C', '22u 25V X5R', {1: 'V5', 2: 'GND'}, C0805, mpn=C22U, note=C22U_NOTE)
     d.add('U4', 'Regulator_Linear:AP2112K-3.3', 'AP2112K-3.3TRG1', {'VIN': 'V5', 'EN': 'V5', 'GND': 'GND', 'VOUT': '+3V3'},
-          lcsc='C51118')
-    d.C('C54', '1u', '+3V3')
-    d.C('C55', '1u', 'V5')
+          lcsc='C51118', mpn='Diodes AP2112K-3.3TRG1')
+    d.C('C54', '1u 16V X5R', '+3V3', mpn='Murata GRM188R61C105KA93D')
+    d.C('C55', '1u 16V X5R', 'V5', mpn='Murata GRM188R61C105KA93D')
 
     d.block('imu', '4. Torso IMU LSM6DSV16X (I2C 0x6A) and link to the head board (JST GH 10-pin, locking)')
     d.add('U5', 'Sensor_Motion:LSM6DSL', 'LSM6DSV16XTR',

@@ -85,24 +85,26 @@ The table mirrors the `GPIO` dictionary in `hardware/gen/head.py`, which is the 
 
 ## 3. Body board (power)
 
-42 × 32 mm, 4 layers, **1.0 mm thick**, 45 parts. It sits on the front of the battery support between the hips, where the clones put their IMU board, and stays inside the 43 mm width of the original support plate.
+42 × 32 mm, 4 layers, **1.0 mm thick**, 49 parts. It sits on the front of the battery support between the hips, where the clones put their IMU board, and stays inside the 43 mm width of the original support plate.
 
-- Parts on the front are at most 4.2 mm high, except the connectors.
+- Parts on the front are at most 4.2 mm high, except the connectors (tallest other part: the inductor, 3.1 mm).
 - Only a few 0603-size parts and the test pads are on the back, which stands 1.6 mm off the support.
 
 | Function | Implementation |
 |---|---|
 | Battery input | Two wire pads (0.5 mm²) at the top edge, for the leads from the battery contact board above. 2S, 6.4–8.4 V |
-| Reverse polarity and main switch | Back-to-back P-FETs; switch on a 2-pin JST SH (closed = on) |
-| Servo supply | The switched battery voltage, unregulated, on an inner plane and the back of the board. 2 × 100 µF bulk capacitors, 10 µF at each connector, a 10 V TVS |
-| Logic supply | AP63205 5 V / 2 A for the head board; AP2112K-3.3 for the IMU |
+| Reverse polarity and main switch | Back-to-back P-FETs (DMP3013SFV) directly below the wire pads; switch on a 2-pin JST SH (closed = on) |
+| Servo supply | The switched battery voltage, unregulated, on an inner plane and the back of the board. One 5 A fuse per servo chain, 2 × 100 µF polymer bulk capacitors, 22 µF at each connector, a 10 V TVS |
+| Logic supply | AP63205 5 V / 2 A for the head board, laid out by hand (4.7 µH Coilcraft XAL4030, 2 × 22 µF in, 2 × 22 µF out); AP2112K-3.3 for the IMU |
 | Torso IMU | LSM6DSV16X, I²C 0x6A, interrupt to the head |
-| Servo connectors | JST EH, one per bus, XL330 pinout: 1 GND, 2 VDD, 3 DATA. Legs side-entry at the left and right edges, opening outwards; head chain top-entry in the centre |
+| Servo connectors | JST EH, one per bus, XL330 pinout: 1 GND, 2 VDD (after the chain's fuse), 3 DATA. Legs side-entry at the left and right edges, opening outwards; head chain top-entry in the centre |
+
+Current budget, copper and fuse ratings, the buck design with capacitor DC-bias derating, exact part numbers and the bench test procedure are in [power.md](power.md).
 
 What the firmware has to do now that the board does not:
 
-- read the battery voltage from the servos and stop walking before the pack is empty (the pack's own protection is the last resort);
-- for XL330 servos, raise the servo's voltage shutdown limit, as the original MicroDuck firmware does.
+- read the battery voltage from the servos and stop walking before the pack is empty (the pack's own protection is the last resort); treat missing voltage telemetry as a fault (power.md, section 3.6);
+- for XL330 servos, raise the servo's voltage shutdown limit, as the original MicroDuck firmware does, and set PWM Limit to about 71 % so the winding sees the rated 6 V on average and the stall current stays near 1.7 A per servo.
 
 ## 4. Neck cable: JST GH 10-pin, locking, 1:1
 
@@ -179,12 +181,12 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 
 1. **XL330 on battery voltage.** A full 2S pack is 8.4 V; the XL330 is rated 3.7–6.0 V. The original MicroDuck runs them this way with raised firmware limits, but it is outside the manufacturer's rating and may shorten servo life. The HD-1910 is rated to 8.4 V.
 2. **Feetech HD-1910 interface.** Connector pitch, pin order and logic level are unpublished. Measure a servo, then make the adapter cable.
-3. **Battery current.** The battery FETs, the planes and each 3 A connector contact see the full servo current, with peaks of about 8 A in total. Nothing on the board limits it, and it has not been checked for heating.
-4. **Brown-outs.** Clones report the servo voltage sagging when the robot stands up. The board has 200 µF of bulk capacitance; whether that is enough needs measuring.
-5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report.
+3. **Battery current.** Budget, copper, vias, FET dissipation and connector loading are calculated in power.md; each servo chain now has a 5 A fuse against short circuits. Leg-chain peaks while standing up (about 6–8 A estimated) exceed the 3 A rating of a JST EH contact for up to a second, as they do between the servos of the chain; only the firmware limits overload. Nothing is measured yet (power.md, section 5).
+4. **Brown-outs.** The 5 V logic stays in regulation down to about 5.4 V battery; whether 200 µF of bulk capacitance is enough for the servos needs measuring (power.md, sections 3.5 and 5).
+5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report; the required firmware behaviour, including missing telemetry, is in power.md section 3.6.
 6. **Neck cable signals and power states.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. Harness, I²C clock, firmware recovery and controlled states are specified in [link.md](link.md), but signal levels, rise times and error rates under servo traffic, Wi-Fi, load transients and neck movement, cable flex life and connector retention are untested (test procedure in link.md section 6). The I²C bus and the IMU interrupt are designed for independent power states (section 4); the servo data lines are not: in the USB-only state the head's 10 kΩ data pull-ups face unpowered servos (≤ 0.3 mA per line, servo input ratings unpublished), so firmware must keep the drivers receiving while the body is off, and the neck cable must only be plugged with everything off.
 7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
-8. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
+8. **Part sourcing.** Body power parts now have exact manufacturer part numbers (MPN column of the BOM) and constrained alternatives in power.md section 4; availability is not checked. AON7407 is not a substitute for the DMP3013SFV (gate rating ±8 V); AONR21357 is, subject to a land-pattern check.
 9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed. The two leads from it to the pads at the top edge of the body board are not designed: their path past the top of the support has not been checked. How the HD-1910 clone contacts its battery was not examined; its own power board is left out of the model.
 10. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
 

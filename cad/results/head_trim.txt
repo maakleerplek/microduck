@@ -1,0 +1,11 @@
+XL330 head (meshes only, report): board top corners vs the inside of top_head_shell
+corner at y -29.5 z 143.0 (radius 3.0): inside surface 0.28 mm from the arc (clear); radius for 0.5 mm clearance: 3.75 mm
+corner at y +29.5 z 143.0 (radius 3.0): inside surface 0.31 mm from the arc (clear); radius for 0.5 mm clearance: 3.50 mm
+HD-1910 head: board top corners vs the inside of top_head_shell (mesh sections through the board thickness)
+corner at y -29.5 z 147.0 (radius 3.0): inside surface -0.17 mm from the arc (overlap), shell wall there 1.7 mm; radius for 0.5 mm clearance: 4.75 mm
+    shell trim: 0.67 mm deep, leaves a 1.0 mm wall
+corner at y +29.5 z 147.0 (radius 3.0): inside surface -0.40 mm from the arc (overlap), shell wall there 1.7 mm; radius for 0.5 mm clearance: 5.25 mm
+    shell trim: 0.90 mm deep, leaves a 0.8 mm wall
+trimmed shell (SolidCraft): volume 30304.8 -> 30292.4 mm3 (12.45 mm3 removed), closed: True
+head PCB vs trimmed shell: 0 overlaps, nearest 0.50 mm
+written: cad/hd1910/top_head_shell_trimmed.step, .3mf

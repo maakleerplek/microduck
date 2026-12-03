@@ -108,7 +108,7 @@ What the firmware has to do now that the board does not:
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
-| 1, 2 | +5 V logic | 7 | Torso IMU interrupt |
+| 1, 2 | +5 V logic | 7 | Torso IMU interrupt (active low) |
 | 3, 4 | GND | 8 | Left bus data |
 | 5 | Body I²C SDA | 9 | Right bus data |
 | 6 | Body I²C SCL | 10 | Head bus data |
@@ -124,7 +124,15 @@ Both pin rows run left–right, so a flat cable only bends across its width alon
 
 The opening in the trunk base and the cavity behind the head board were measured on a section of the XL330 robot. On the HD-1910 variant the cavity is at least 13 mm deep; its trunk-base opening was not measured. Plugs and cables are not in the CAD model, so the collision check does not cover them.
 
-The head servo chain's power and data connector is on the body board (J31, directly below J8, same orientation), so the servo cable runs up the neck as in the original. I²C pull-ups are on the head board; ESD diodes for the data lines are on the body board.
+The head servo chain's power and data connector is on the body board (J31, directly below J8, same orientation), so the servo cable runs up the neck as in the original. ESD diodes for the data lines are on the body board.
+
+### Independent power states
+
+The head can run from USB with the body off, so the link must be safe with either board unpowered. The cable-side I²C pull-ups (2.2 kΩ) are on the head board. On the body board the torso IMU sits behind a TCA4307 hot-swap I²C buffer (U60), whose pins are high-impedance while the body is unpowered. An MCP120 supervisor (U61) enables the buffer only 150–700 ms after the body 5 V is above 4.25–4.50 V, and disables it on the way down before the head 3.3 V can sag. The IMU interrupt goes through an open-drain inverter (U62, 74LVC1G06) with power-off protection, so the cable line is active low with a 10 kΩ pull-up on the head. USB still never feeds the body, so the 5 V buck and the servo rail cannot be back-powered. The buffer also frees a stuck torso-IMU bus by itself.
+
+Cable: about 250 mm (confirm on a dry fit), fine-stranded AWG 28 (AWG 26 on pins 1–4 if crimpable), laid flat in pin order, strain-relieved 20–30 mm from each connector. Body I²C at 400 kHz, 100 kHz fallback.
+
+The power-state table, harness specification, firmware fault-handling requirements and the stress-test procedure are in [link.md](link.md).
 
 ## 5. Mechanical fit
 
@@ -174,7 +182,7 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 3. **Battery current.** The battery FETs, the planes and each 3 A connector contact see the full servo current, with peaks of about 8 A in total. Nothing on the board limits it, and it has not been checked for heating.
 4. **Brown-outs.** Clones report the servo voltage sagging when the robot stands up. The board has 200 µF of bulk capacitance; whether that is enough needs measuring.
 5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report.
-6. **Neck cable signals.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. I²C through a moving neck is the weakest point; if it proves unreliable, a differential buffer pair is the fallback.
+6. **Neck cable signals and power states.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. Harness, I²C clock, firmware recovery and controlled states are specified in [link.md](link.md), but signal levels, rise times and error rates under servo traffic, Wi-Fi, load transients and neck movement, cable flex life and connector retention are untested (test procedure in link.md section 6). The I²C bus and the IMU interrupt are designed for independent power states (section 4); the servo data lines are not: in the USB-only state the head's 10 kΩ data pull-ups face unpowered servos (≤ 0.3 mA per line, servo input ratings unpublished), so firmware must keep the drivers receiving while the body is off, and the neck cable must only be plugged with everything off.
 7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
 8. **Part sourcing.** Supplier part numbers in the BOMs are partial and unverified. The P-FET (DMP3013SFV) was chosen by rating; AON7407 is the fallback.
 9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed. The two leads from it to the pads at the top edge of the body board are not designed: their path past the top of the support has not been checked. How the HD-1910 clone contacts its battery was not examined; its own power board is left out of the model.

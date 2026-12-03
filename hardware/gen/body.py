@@ -8,6 +8,8 @@ from head import LINK
 
 PFET = 'Transistor_FET:DMP3013SFV'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'
+C0402 = 'Capacitor_SMD:C_0402_1005Metric'
+R0402 = 'Resistor_SMD:R_0402_1005Metric'
 EH_SIDE = 'Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal'
 EH_TOP = 'Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical'
 SH2 = 'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal'
@@ -58,10 +60,29 @@ def build():
 
     d.block('imu', '4. Torso IMU LSM6DSV16X (I2C 0x6A) and link to the head board (JST GH 10-pin, locking)')
     d.add('U5', 'Sensor_Motion:LSM6DSL', 'LSM6DSV16XTR',
-          {'SDO/SA0': 'GND', 'SDX': 'GND', 'SCX': 'GND', 'SDA': 'B_SDA', 'SCL': 'B_SCL', 'CS': '+3V3',
-           'VDDIO': '+3V3', 'VDD': '+3V3', 'GND': 'GND', 'INT1': 'B_IMU_INT', 'INT2': None}, lcsc='C5267406')
+          {'SDO/SA0': 'GND', 'SDX': 'GND', 'SCX': 'GND', 'SDA': 'TIMU_SDA', 'SCL': 'TIMU_SCL', 'CS': '+3V3',
+           'VDDIO': '+3V3', 'VDD': '+3V3', 'GND': 'GND', 'INT1': 'TIMU_INT1', 'INT2': None}, lcsc='C5267406')
     d.C('C56', '100n', '+3V3')
     d.C('C57', '100n', '+3V3')
+
+    d.block('iso', '4a. Link isolation (docs/link.md): the torso IMU only ever sees the body 3.3 V. TCA4307 I2C buffer, '
+                   'high-impedance while unpowered or disabled, enabled by an MCP120 only once the 5 V is above 4.4 V; '
+                   'interrupt through an open-drain inverter with partial-power-down outputs (cable INT is active low)')
+    d.add('U60', 'MicroDuck:TCA4307', 'TCA4307DGKR',
+          {'EN': 'LINK_EN', 'SCLOUT': 'TIMU_SCL', 'SCLIN': 'B_SCL', 'GND': 'GND', 'READY': 'LINK_RDY',
+           'SDAIN': 'B_SDA', 'SDAOUT': 'TIMU_SDA', 'VCC': '+3V3'},
+          note='IN side = neck cable (pull-ups on the head board), OUT side = torso IMU')
+    d.C('C60', '100n', '+3V3', fp=C0402)
+    d.R('R60', '10k', 'TIMU_SDA', '+3V3', fp=R0402)
+    d.R('R61', '10k', 'TIMU_SCL', '+3V3', fp=R0402)
+    d.R('R62', '10k', 'LINK_RDY', '+3V3', fp=R0402)
+    d.add('U61', 'Power_Supervisor:MCP120-xxxxTT', 'MCP120T-450I/TT', {'VDD': 'V5', 'VSS': 'GND', '~{RST}': 'LINK_EN'},
+          note='open drain, trip 4.25-4.50 V, 150-700 ms release delay: buffer connects only with the head supply up')
+    d.R('R63', '10k', 'LINK_EN', '+3V3', fp=R0402)
+    d.C('C61', '100n', 'V5', fp=C0402)
+    d.add('U62', '74xGxx:74LVC1G06', 'SN74LVC1G06DCKR', {2: 'TIMU_INT1', 4: 'B_IMU_INT', 5: '+3V3', 3: 'GND'},
+          'Package_TO_SOT_SMD:SOT-353_SC-70-5', note='open drain with Ioff: never sources into the head, no clamp when unpowered')
+    d.C('C62', '100n', '+3V3', fp=C0402)
     pins = dict(LINK)
     pins['MP'] = 'GND'
     d.add('J8', 'Connector_Generic_MountingPin:Conn_01x10_MountingPin', 'HEAD GH-10', pins,

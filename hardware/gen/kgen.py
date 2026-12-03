@@ -54,8 +54,9 @@ def sym_pins(sym):
 
 
 class Part:
-    def __init__(self, ref, sym, value, fp, pins, block='misc', dnp=False, lcsc='', note=''):
+    def __init__(self, ref, sym, value, fp, pins, block='misc', dnp=False, lcsc='', note='', mpn=''):
         self.ref, self.value, self.fp, self.block, self.dnp, self.lcsc, self.note = ref, value, fp, block, dnp, lcsc, note
+        self.mpn = mpn  # manufacturer part number, e.g. 'Coilcraft XAL4030-472MEC'
         self.lib, self.name = sym.split(':')
         self.sym = load_symbol(self.lib, self.name)
         self.pins = sym_pins(self.sym)
@@ -200,6 +201,8 @@ class Design:
                     s.append(prop('Footprint', p.fp, X, Y, hide=True))
                     s.append(prop('Datasheet', '', X, Y, hide=True))
                     s.append(prop('Description', '', X, Y, hide=True))
+                    if p.mpn:
+                        s.append(prop('MPN', p.mpn, X, Y, hide=True))
                     if p.lcsc:
                         s.append(prop('LCSC', p.lcsc, X, Y, hide=True))
                     if p.note:
@@ -243,7 +246,7 @@ class Design:
     def write_netjson(self, path):
         d = {'name': self.name, 'root': uid(self.name, 'root'), 'parts': [
             {'ref': p.ref, 'value': p.value, 'fp': p.fp, 'uuid': uid(self.name, p.ref, p.units[0]),
-             'nets': p.net, 'pinnames': {q.num: q.name for q in p.pins}, 'dnp': p.dnp, 'lcsc': p.lcsc, 'note': p.note, 'block': p.block}
+             'nets': p.net, 'pinnames': {q.num: q.name for q in p.pins}, 'dnp': p.dnp, 'lcsc': p.lcsc, 'mpn': p.mpn, 'note': p.note, 'block': p.block}
             for p in self.parts if p.ref[0] != '#']}
         json.dump(d, open(path, 'w'), indent=1)
 

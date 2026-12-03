@@ -312,6 +312,18 @@
         "pattern": "/VBAT_MID"
       },
       {
+        "netclass": "Power",
+        "pattern": "/VS_L"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VS_R"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VS_H"
+      },
+      {
         "netclass": "Mid",
         "pattern": "/VBAT"
       },

@@ -5,7 +5,7 @@ Listings were opened on amazon.de on 1 December 2026 without logging in; prices 
 ## What the robot needs
 
 - **Form factor:** Sony NP-F550 / NP-F570 size (2S Li-ion, 7.2–7.4 V nominal, about 71 × 38 × 20.6 mm). The thicker NP-F750/770 and NP-F970 do not fit the battery bay.
-- **Current:** 2–3 A typical, 6–8 A peaks for about a second (15 servos straight on the battery). This is the weak point of NP-F packs: their protection board decides the limit, and almost no seller publishes it.
+- **Current:** 2–5 A while walking, 6–8 A peaks for about a second expected, up to about 12 A if every loaded leg servo stalls at once (15 servos straight on the battery; estimates, see [power.md](power.md) section 3). This is the weak point of NP-F packs: their protection board decides the limit, and almost no seller publishes it. The body board has a 5 A fuse per servo chain against short circuits, but nothing that limits the total.
 - **Capacity:** at least 2000 mAh for 30 minutes.
 
 ## Recommendation
@@ -41,6 +41,6 @@ A hobby LiPo has no such limit but also no protection circuit.
 
 - **Gens ace 2S 2200 mAh "Shorty", XT60 (B09NKR5TND, €16.14):** 73 × 33 × 18 mm, 106 g. It is 2 mm longer than the NP-F bay. The C-rating is not stated on the page.
 - **Charger:** ISDT PD60 balance charger (B0B2RCS86H, €18.99), needs a USB-C PD supply.
-- **Trade-off:** no over-current, short-circuit or under-voltage cut-off. It needs the firmware low-voltage cut-off at about 6.6–6.8 V, an inline fuse, balance charging off the robot and a LiPo-safe bag.
+- **Trade-off:** no over-current, short-circuit or under-voltage cut-off. It needs the firmware low-voltage cut-off at about 6.6–6.8 V, an inline fuse in the battery lead (the per-chain fuses on the body board do not cover a short on the board itself, and a LiPo short can exceed their 50 A breaking rating), balance charging off the robot and a LiPo-safe bag.
 
 No 2S pack of 1500 mAh or more was found that fits inside the NP-F envelope.

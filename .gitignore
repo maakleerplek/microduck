@@ -14,3 +14,6 @@ cad/upstream/
 # superseded first concept
 hardware/archive_body_master/
 cad/archive_tailpack/
+
+# agent worktrees and local Claude settings
+.claude/

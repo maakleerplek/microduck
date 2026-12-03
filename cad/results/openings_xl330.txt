@@ -1,5 +1,5 @@
 xl330: passages measured on mesh sections, rest pose, trunk frame (mm)
-trunk-base opening at z -0.5: x -6.0..6.0 (12.0 long), y -3.0..3.0 (6.0 wide)
+trunk-base opening at z -0.5: x -10.0..6.0 (16.0 long), y -3.0..3.0 (6.0 wide)
 trunk base thickness at the opening: z -1.0..0.0
 between the legs at z  -3, x -11: free (no part within 30 mm)
 between the legs at z  -3, x  -9: free (no part within 30 mm)

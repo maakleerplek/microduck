@@ -261,3 +261,28 @@ Section drawings (robot parts as outlines, board, plugs, bundles and leads as fi
 - Strain relief and access for plugging and unplugging.
 - Collisions of the legs with each other or with the trunk (only reported for the worst poses).
 - Parts without 3D models (section 9).
+
+## Results after integration (3 December 2026)
+
+Re-run with `cad/gen/run_all.sh` on the integrated boards (all issue fixes merged, head top corners R5.25, XL330 trunk
+base with the extended slot, battery leads on the chosen route). Model-based; nothing built.
+
+| | XL330 | HD-1910 |
+|---|---|---|
+| Body board and parts vs battery support (exact solids) | clear, nearest 0.32 mm (U61, back side) | clear after a 1.8 mm recess behind U61 was added to the support; nearest 0.54 mm |
+| Head board vs head shells and face (exact solids) | meshes only (see below) | clear, nearest 0.50 mm (top corner to shell) |
+| Battery leads vs solids at rest | clear, nearest 0.39 mm | clear, nearest 0.22 mm (slot edge) |
+| Hip-yaw limit: head-servo cable bundle (J31) | touches a hip link, 0.97 mm deep | touches a hip link, 0.42 mm deep |
+| Hip-yaw limit (right, −30°): battery lead at the pads | touches a hip link, 0.46 mm deep | clear, 0.65 mm |
+| Hip roll, hip pitch, knee alone | ≥ 2.5 mm | ≥ 2.75 mm |
+
+Notes:
+
+- The mesh check models the head board and the ESP32 module as boxes. The box of the head board ignores the rounded
+  corners, so its −0.6/−0.7 mm "overlap" with the top head shell is an artefact; the exact-solid check on the HD-1910
+  gives 0.50 mm clearance. The ESP32 module really is a box: on the XL330 face mesh it comes 0.30 mm too close at
+  y −30.4, z 122.4 (it was already so before this round). To check on a dry fit.
+- The remaining contacts are at the extreme hip-yaw angles only. Options: tie the bundles to the rear of the slot and
+  the leads to the support, or limit hip yaw in firmware by a few degrees. Not decided.
+- A fully folded leg (hip pitch and knee near ±90°) still reaches the side leg plugs, in poses where the leg already
+  touches the battery or a servo (unchanged).

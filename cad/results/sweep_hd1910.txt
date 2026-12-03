@@ -1,28 +1,36 @@
 hd1910: clearance of board-side items vs robot meshes (sampling 0.7 mm, +-0.4 mm)
 joint ranges (deg): left_hip_yaw -25..30, left_hip_roll -22..22, left_hip_pitch -90..90, left_knee -90..90
 == rest pose: board-side items within 3 mm of a robot part (mesh), min distance (negative = overlap depth)
-   -0.95 mm  lead    body_J1_1_lead_riser                     hd1910_servo_simplified (assembly:1/ at [-15.4, -9.4, 1.5]
-   -0.91 mm  lead    body_J1_2_lead_riser                     hd1910_servo_simplified (assembly:1/ at [-15.4, -14.0, 0.0]
    -0.71 mm  pcb     head_microduck_head_PCB                  top_head_shell                       at [67.6, -31.5, 149.1]
+   -0.04 mm  part    body_SOT-23                              power_support_pcb                    at [-20.6, -0.0, -30.0]
     0.00 mm  pcb     body_microduck_body_PCB                  power_support_pcb                    at [-19.4, -21.0, -35.9]
     0.17 mm  cable   head_J1_cable_bend                       motor_support                        at [53.5, 12.4, 129.4]
     0.17 mm  cable   head_J1_cable_riser                      motor_support                        at [53.5, 12.4, 120.0]
     0.25 mm  cable   body_J8_cable_riser                      trunk_base                           at [-7.0, 3.0, -1.0]
     0.38 mm  solder  body_J1_2_solder                         power_support_pcb                    at [-20.9, -15.6, -9.2]
     0.43 mm  solder  body_J1_1_solder                         power_support_pcb                    at [-20.6, -10.6, -10.3]
+    0.43 mm  lead    body_J1_2_lead_side                      power_support_pcb                    at [-13.6, -11.5, -3.0]
+    0.43 mm  lead    body_J1_1_lead_riser                     power_support_pcb                    at [-13.6, -10.0, -3.0]
+    0.43 mm  lead    body_J1_1_lead_side                      power_support_pcb                    at [-13.6, -10.0, -3.0]
     0.50 mm  cable   body_J31_cable_riser                     trunk_base                           at [-2.0, 3.0, -1.0]
-    0.54 mm  part    body_D_SOD-523                           power_support_pcb                    at [-20.6, -4.1, -27.1]
-    0.54 mm  part    body_D_SOD-523_(microduck_body_1_D_SOD-5 power_support_pcb                    at [-20.6, 4.1, -22.9]
-    0.54 mm  part    body_D_SOD-523_(microduck_body_1_D_SOD-5 power_support_pcb                    at [-20.6, 2.1, -23.4]
+    0.51 mm  lead    body_J1_1_lead_up                        trunk_base                           at [-9.3, 2.5, 0.0]
+    0.52 mm  lead    body_J1_2_lead_up                        trunk_base                           at [-9.3, -2.5, -0.6]
+    0.54 mm  part    body_D_SOD-523                           power_support_pcb                    at [-20.6, 2.7, -23.3]
+    0.54 mm  part    body_D_SOD-523_(microduck_body_1_D_SOD-5 power_support_pcb                    at [-20.6, 4.7, -22.9]
+    0.54 mm  part    body_D_SOD-523_(microduck_body_1_D_SOD-5 power_support_pcb                    at [-20.6, -2.0, -30.2]
     0.55 mm  lead    body_J1_2_lead_bend                      power_support_pcb                    at [-18.3, -12.5, -5.0]
     0.62 mm  part    head_JST_PH_S2B-PH-K_1x02_P2.00mm_Horizo face_part                            at [70.4, 28.9, 142.6]
+    0.66 mm  part    body_C_0402_1005Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 5.3, -27.7]
     0.69 mm  part    head_ESP32-S3-WROOM-1                    face_part                            at [70.1, -28.9, 142.9]
     0.70 mm  part    body_JST_EH_S3B-EH_1x03_P2.50mm_Horizont power_support_pcb                    at [-19.4, 18.6, -11.8]
     0.70 mm  part    body_JST_EH_S3B-EH_1x03_P2.50mm_Horizont power_support_pcb                    at [-19.4, -18.4, -11.8]
-    0.71 mm  part    body_R_0603_1608Metric                   power_support_pcb                    at [-20.6, -4.1, -23.7]
-    0.71 mm  part    body_R_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 0.0, -23.1]
+    0.71 mm  part    body_R_0603_1608Metric                   power_support_pcb                    at [-20.6, -4.0, -24.1]
+    0.71 mm  part    body_R_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -4.0, -30.5]
     0.71 mm  part    body_R_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -2.0, -23.7]
     0.78 mm  part    head_ESP32-S3-WROOM-1_(2)                face_part                            at [70.1, -30.8, 143.7]
+    0.82 mm  part    body_R_0402_1005Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 3.9, -27.8]
+    0.96 mm  part    head_C_0805_2012Metric                   face_part                            at [70.4, -25.9, 122.7]
+    1.02 mm  lead    body_J1_2_lead_riser                     power_support_pcb                    at [-14.1, -12.3, -3.0]
     1.03 mm  solder  body_J31_1_solder                        power_support_pcb                    at [-21.2, -2.2, -17.3]
     1.03 mm  solder  body_J31_2_solder                        power_support_pcb                    at [-21.2, 0.2, -17.3]
     1.03 mm  solder  body_J31_3_solder                        power_support_pcb                    at [-21.6, 3.0, -17.3]
@@ -34,39 +42,51 @@ joint ranges (deg): left_hip_yaw -25..30, left_hip_roll -22..22, left_hip_pitch 
     1.08 mm  solder  body_J11_2_solder                        power_support_pcb                    at [-21.2, 11.7, -18.4]
     1.08 mm  solder  body_J11_3_solder                        power_support_pcb                    at [-21.2, 11.7, -21.0]
     1.25 mm  part    body_JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25 power_support_pcb                    at [-19.6, -6.9, -12.2]
+    1.25 mm  part    body_Diodes_PowerDI3333-8                power_support_pcb                    at [-19.6, -8.5, -15.9]
+    1.25 mm  part    body_Diodes_PowerDI3333-8_(microduck_bod power_support_pcb                    at [-19.6, -9.2, -14.2]
     1.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-19.6, 8.5, -15.9]
     1.25 mm  part    body_JST_EH_B3B-EH-A_1x03_P2.50mm_Vertic power_support_pcb                    at [-20.6, -3.7, -21.2]
     1.28 mm  part    head_ESP32-S3-WROOM-1_(3)                face_part                            at [70.8, -26.5, 143.8]
     1.39 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-19.4, 15.8, -9.7]
     1.44 mm  part    head_ESP32-S3-WROOM-1_(23)               face_part                            at [70.2, -26.3, 144.5]
-    1.45 mm  part    body_CP_EIA-7343-31_Kemet-D              power_support_pcb                    at [-19.4, 15.7, -36.1]
+    1.45 mm  part    body_CP_EIA-7343-31_Kemet-D_(microduck_b power_support_pcb                    at [-19.4, 15.7, -36.1]
     1.63 mm  part    head_SW_SPST_B3U-1000P_(microduck_head_1 face_part                            at [70.4, -26.0, 146.1]
+    1.66 mm  part    head_C_0603_1608Metric                   face_part                            at [70.4, -26.1, 123.8]
     1.77 mm  part    body_LGA-14_3x2.5mm_P0.5mm_LayoutBorder3 power_support_pcb                    at [-19.6, 7.4, -16.5]
-    1.95 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-19.6, -8.8, -15.5]
     2.04 mm  plug    body_J11_plug                            power_support_pcb                    at [-19.4, 19.9, -11.4]
     2.04 mm  plug    body_J21_plug                            power_support_pcb                    at [-19.4, -19.8, -11.5]
     2.18 mm  part    head_ESP32-S3-WROOM-1_(43)               face_part                            at [70.4, -26.8, 124.8]
-    2.25 mm  part    body_C_0805_2012Metric                   power_support_pcb                    at [-20.6, 14.4, -31.4]
-    2.25 mm  part    body_L_Changjiang_FNR4030S               power_support_pcb                    at [-20.6, 11.2, -28.6]
-    2.25 mm  part    body_C_0603_1608Metric                   power_support_pcb                    at [-20.6, 8.6, -21.9]
-    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 3.5, -27.7]
-    2.25 mm  part    body_LED_0603_1608Metric                 power_support_pcb                    at [-20.6, 8.7, -23.5]
-    2.25 mm  part    body_Diodes_PowerDI3333-8                power_support_pcb                    at [-20.6, -11.6, -30.3]
-    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -8.1, -19.0]
-    2.25 mm  part    body_SOT-23-5                            power_support_pcb                    at [-20.6, 1.1, -25.0]
-    2.25 mm  part    body_TSOT-23-6                           power_support_pcb                    at [-20.6, 6.9, -27.2]
-    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 7.0, -31.1]
-    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 10.4, -31.5]
-    2.25 mm  part    body_CP_EIA-7343-31_Kemet-D_(microduck_b power_support_pcb                    at [-20.6, -1.6, -36.3]
-    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 16.6, -25.5]
+    2.25 mm  part    body_C_0805_2012Metric                   power_support_pcb                    at [-20.6, -6.0, -26.6]
+    2.25 mm  part    body_C_0603_1608Metric                   power_support_pcb                    at [-20.6, 9.0, -28.2]
+    2.25 mm  part    body_CP_EIA-7343-31_Kemet-D              power_support_pcb                    at [-20.6, -1.6, -36.3]
+    2.25 mm  part    body_VSSOP-8_3x3mm_P0.65mm               power_support_pcb                    at [-20.6, 15.3, -26.9]
+    2.25 mm  part    body_SOT-23-5                            power_support_pcb                    at [-20.6, 6.0, -24.4]
+    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -6.7, -34.2]
+    2.25 mm  part    body_Fuse_1206_3216Metric                power_support_pcb                    at [-20.6, -11.4, -22.7]
+    2.25 mm  part    body_LED_0603_1608Metric                 power_support_pcb                    at [-20.6, 8.9, -30.4]
+    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -8.8, -34.0]
+    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -12.2, -30.5]
+    2.25 mm  part    body_R_0402_1005Metric                   power_support_pcb                    at [-20.6, 19.4, -24.3]
+    2.25 mm  part    body_C_0402_1005Metric                   power_support_pcb                    at [-20.6, 19.4, -27.5]
+    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 3.3, -24.5]
+    2.25 mm  part    body_Fuse_1206_3216Metric_(microduck_bod power_support_pcb                    at [-20.6, 12.5, -26.2]
+    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 5.3, -27.7]
+    2.25 mm  part    body_C_0402_1005Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 13.2, -32.1]
+    2.25 mm  part    body_TSOT-23-6                           power_support_pcb                    at [-20.6, -12.3, -34.7]
     2.25 mm  part    body_D_SMA                               power_support_pcb                    at [-20.6, -0.9, -32.4]
-    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 0.4, -27.5]
-    2.25 mm  part    body_Diodes_PowerDI3333-8_(microduck_bod power_support_pcb                    at [-20.6, -7.3, -31.9]
+    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -8.8, -21.9]
+    2.25 mm  part    body_R_0402_1005Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 19.3, -26.6]
+    2.25 mm  part    body_C_0603_1608Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 8.6, -21.9]
+    2.25 mm  part    body_L_Coilcraft_XAL4030-XXX             power_support_pcb                    at [-20.6, -13.1, -27.2]
+    2.25 mm  part    body_R_0402_1005Metric_(microduck_body_1 power_support_pcb                    at [-20.6, 19.7, -25.2]
+    2.25 mm  part    body_C_0805_2012Metric_(microduck_body_1 power_support_pcb                    at [-20.6, -8.1, -27.1]
+    2.25 mm  part    body_SOT-353_SC-70-5                     power_support_pcb                    at [-20.6, 12.7, -29.1]
     2.25 mm  plug    body_J8_plug                             power_support_pcb                    at [-19.6, -5.8, -11.8]
     2.40 mm  cable   body_J21_cable_exit                      power_support_pcb                    at [-20.6, -21.4, -20.6]
     2.40 mm  cable   body_J11_cable_exit                      power_support_pcb                    at [-20.6, 21.4, -20.5]
+    2.40 mm  lead    body_J1_2_lead_fwd                       trunk_base                           at [-13.5, -0.8, -1.0]
+    2.40 mm  lead    body_J1_1_lead_fwd                       trunk_base                           at [-13.5, 0.6, -1.0]
     2.40 mm  part    head_ESP32-S3-WROOM-1_(4)                face_part                            at [70.4, -26.1, 144.5]
-    2.43 mm  part    head_VSSOP-8_2.3x2mm_P0.5mm_(microduck_h face_part                            at [70.4, -25.9, 122.7]
     2.75 mm  cable   body_J8_cable_run                        yaw2roll (assembly:1/yaw2roll:2)     at [-5.2, 6.0, -13.7]
 == free width between the two hip links (yaw2roll + hip) at z -22..-1, per x station; worst = both hips turned/rolled inwards as far as their ranges allow
   x -12.0: rest free, worst 55.0 mm (y -27.5..+27.5)
@@ -81,74 +101,92 @@ joint ranges (deg): left_hip_yaw -25..30, left_hip_roll -22..22, left_hip_pitch 
   x  +6.0: rest 12.0 mm (y -6.0..+6.0), worst 7.3 mm (y -3.6..+3.6)
   x  +8.0: rest 12.0 mm (y -6.0..+6.0), worst 5.0 mm (y -2.5..+2.5)
 == leg joint sweep: closest leg part to any body-board item (board, components, plugs, cables, leads, solder)
-  left  hip yaw alone        8 poses  min   -0.42 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J31_cable_riser       at hip_yaw -25, hip_roll +0, hip_pitch +0, knee +0  (3 s)
+  left  hip yaw alone        8 poses  min   -0.42 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J31_cable_riser       at hip_yaw -25, hip_roll +0, hip_pitch +0, knee +0  (2 s)
         at that pose the leg is 0.0 mm from the robot's own trunk parts (leg - np-f550; 0 = touching or inside)
-  left  hip roll alone       8 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll -22, hip_pitch +0, knee +0  (2 s)
+  left  hip roll alone       8 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll -22, hip_pitch +0, knee +0  (1 s)
         at that pose the leg is 1.0 mm from the robot's own trunk parts (yaw2roll - trunk_base; 0 = touching or inside)
-  left  hip pitch alone     10 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch -90, knee +0  (2 s)
+  left  hip pitch alone     10 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch -90, knee +0  (1 s)
         at that pose the leg is 1.0 mm from the robot's own trunk parts (yaw2roll - trunk_base; 0 = touching or inside)
-  left  knee alone           8 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch +0, knee -90  (2 s)
+  left  knee alone           8 poses  min    2.75 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch +0, knee -90  (1 s)
         at that pose the leg is 1.0 mm from the robot's own trunk parts (yaw2roll - trunk_base; 0 = touching or inside)
-  left  hip yaw x roll      64 poses  min   -0.42 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J31_cable_riser       at hip_yaw -25, hip_roll -22, hip_pitch +0, knee +0  (4 s)
+  left  hip yaw x roll      64 poses  min   -0.42 mm  yaw2roll (assembly:1/yaw2roll:2) - body_J31_cable_riser       at hip_yaw -25, hip_roll -22, hip_pitch +0, knee +0  (3 s)
         at that pose the leg is 0.0 mm from the robot's own trunk parts (upper_leg_left - np-f550; 0 = touching or inside)
-  left  all four joints   5120 poses  min   -2.50 mm  bearing_15x10x3_simplified (asse - body_J11_cable_exit        at hip_yaw -25, hip_roll +22, hip_pitch +67, knee +90  (17 s)
+  left  all four joints   5120 poses  min   -2.50 mm  bearing_15x10x3_simplified (asse - body_J11_cable_exit        at hip_yaw -25, hip_roll +22, hip_pitch +67, knee +90  (14 s)
         at that pose the leg is 0.0 mm from the robot's own trunk parts (upper_leg_left - np-f550; 0 = touching or inside)
   left leg, all four joints: closest approach per board-side item (items within 6 mm only)
         -2.50 mm  body_J11_cable_exit            bearing_15x10x3_simplified (asse at hip_yaw -25, hip_roll +22, hip_pitch +67, knee +90
         -1.50 mm  body_J11_plug                  ankle_left                       at hip_yaw -25, hip_roll +7, hip_pitch +90, knee +90
-        -1.28 mm  body_CP_EIA-7343-31_Kemet-D    ankle_left                       at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
+        -1.28 mm  body_CP_EIA-7343-31_Kemet-D_(m ankle_left                       at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
+        -0.60 mm  body_VSSOP-8_3x3mm_P0.65mm     ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
         -0.60 mm  body_JST_EH_S3B-EH_1x03_P2.50m ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -15, hip_pitch +90, knee +90
         -0.45 mm  body_microduck_body_PCB        leg                              at hip_yaw -25, hip_roll -15, hip_pitch +45, knee +90
         -0.42 mm  body_J31_cable_riser           yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -25, hip_roll -22, hip_pitch -90, knee -90
-        -0.39 mm  body_C_0805_2012Metric_(microd ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
-        -0.33 mm  body_C_0805_2012Metric         ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
         -0.19 mm  body_J8_cable_run              yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -25, hip_roll -22, hip_pitch -90, knee -90
+        -0.18 mm  body_C_0402_1005Metric         ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -7, hip_pitch +67, knee +90
+        -0.14 mm  body_R_0402_1005Metric_(microd ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -7, hip_pitch +90, knee +90
+        -0.14 mm  body_R_0402_1005Metric_(microd ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -7, hip_pitch +90, knee +90
+        -0.13 mm  body_R_0402_1005Metric         ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
          0.06 mm  body_J8_cable_riser            yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -25, hip_roll -22, hip_pitch -90, knee -90
          0.70 mm  body_J31_cable_run             yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -25, hip_roll -22, hip_pitch -90, knee -90
-         1.21 mm  body_L_Changjiang_FNR4030S     ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
-         2.63 mm  body_C_0805_2012Metric_(microd ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +67, knee +90
+         0.90 mm  body_C_0402_1005Metric_(microd ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +67, knee +90
+         1.02 mm  body_SOT-353_SC-70-5           ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
          3.19 mm  body_J8_plug                   yaw2roll (assembly:1/yaw2roll:2) at hip_yaw +12, hip_roll -22, hip_pitch -90, knee -90
          3.22 mm  body_J31_plug                  yaw2roll (assembly:1/yaw2roll:2) at hip_yaw +0, hip_roll -22, hip_pitch -90, knee -90
          3.27 mm  body_J11_3_solder              ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -15, hip_pitch +90, knee +90
+         3.29 mm  body_Fuse_1206_3216Metric_(mic ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
+         3.33 mm  body_J1_1_lead_fwd             yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -16, hip_roll -22, hip_pitch -90, knee -90
+         3.33 mm  body_J1_1_lead_up              yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -16, hip_roll -22, hip_pitch -90, knee -90
          3.35 mm  body_J11_1_solder              ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll +22, hip_pitch +90, knee +90
          3.87 mm  body_J11_2_solder              ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll +0, hip_pitch +90, knee +90
          3.91 mm  body_C_0805_2012Metric_(microd ankle_left                       at hip_yaw -25, hip_roll +22, hip_pitch +90, knee +90
+         4.59 mm  body_LED_0603_1608Metric       ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
          4.75 mm  body_JST_EH_B3B-EH-A_1x03_P2.5 yaw2roll (assembly:1/yaw2roll:2) at hip_yaw +3, hip_roll -22, hip_pitch -90, knee -90
+         4.89 mm  body_J1_2_lead_fwd             yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -16, hip_roll -22, hip_pitch -90, knee -90
+         4.89 mm  body_J1_2_lead_up              yaw2roll (assembly:1/yaw2roll:2) at hip_yaw -16, hip_roll -22, hip_pitch -90, knee -90
          4.99 mm  body_JST_GH_BM10B-GHS-TBT_1x10 yaw2roll (assembly:1/yaw2roll:2) at hip_yaw +12, hip_roll -22, hip_pitch -90, knee -90
-         5.06 mm  body_CP_EIA-7343-31_Kemet-D_(m sole_left                        at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
-         5.60 mm  body_C_0603_1608Metric_(microd ankle_left                       at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
-  right hip yaw alone        8 poses  min    0.88 mm  yaw2roll                         - body_J8_cable_run          at hip_yaw +25, hip_roll +0, hip_pitch +0, knee +0  (3 s)
-        at that pose the leg is 0.0 mm from the robot's own trunk parts (leg_2 - np-f550; 0 = touching or inside)
-  right hip roll alone       8 poses  min    4.25 mm  yaw2roll                         - body_J8_cable_run          at hip_yaw +0, hip_roll -22, hip_pitch +0, knee +0  (2 s)
+         5.06 mm  body_CP_EIA-7343-31_Kemet-D    sole_left                        at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
+         5.60 mm  body_C_0603_1608Metric         ankle_axle (assembly:1/ankle_axl at hip_yaw -25, hip_roll -22, hip_pitch +90, knee +90
+  right hip yaw alone        8 poses  min    0.65 mm  yaw2roll                         - body_J1_2_lead_bend        at hip_yaw -30, hip_roll +0, hip_pitch +0, knee +0  (2 s)
+        at that pose the leg is 1.0 mm from the robot's own trunk parts (bearing_roll - trunk_base; 0 = touching or inside)
+  right hip roll alone       8 poses  min    3.35 mm  yaw2roll                         - body_J1_2_lead_bend        at hip_yaw +0, hip_roll -22, hip_pitch +0, knee +0  (1 s)
         at that pose the leg is 0.7 mm from the robot's own trunk parts (hip_l_2 - bearing_22x16x4_simplified (as; 0 = touching or inside)
-  right hip pitch alone     10 poses  min    4.25 mm  yaw2roll                         - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch -90, knee +0  (2 s)
+  right hip pitch alone     10 poses  min    3.35 mm  yaw2roll                         - body_J1_2_lead_bend        at hip_yaw +0, hip_roll +0, hip_pitch -90, knee +0  (1 s)
         at that pose the leg is 1.0 mm from the robot's own trunk parts (bearing_roll - trunk_base; 0 = touching or inside)
-  right knee alone           8 poses  min    4.25 mm  yaw2roll                         - body_J8_cable_run          at hip_yaw +0, hip_roll +0, hip_pitch +0, knee -90  (2 s)
+  right knee alone           8 poses  min    3.35 mm  yaw2roll                         - body_J1_2_lead_bend        at hip_yaw +0, hip_roll +0, hip_pitch +0, knee -90  (1 s)
         at that pose the leg is 1.0 mm from the robot's own trunk parts (bearing_roll - trunk_base; 0 = touching or inside)
-  right hip yaw x roll      64 poses  min    0.88 mm  yaw2roll                         - body_J8_cable_run          at hip_yaw +25, hip_roll -22, hip_pitch +0, knee +0  (4 s)
-        at that pose the leg is 0.0 mm from the robot's own trunk parts (upper_leg_right - right_shell; 0 = touching or inside)
-  right all four joints   5120 poses  min   -2.50 mm  ankle_right                      - body_J21_cable_exit        at hip_yaw +25, hip_roll -15, hip_pitch -90, knee -90  (15 s)
+  right hip yaw x roll      64 poses  min    0.65 mm  yaw2roll                         - body_J1_2_lead_bend        at hip_yaw -30, hip_roll -22, hip_pitch +0, knee +0  (3 s)
+        at that pose the leg is 0.3 mm from the robot's own trunk parts (hip_l_2 - trunk_base; 0 = touching or inside)
+  right all four joints   5120 poses  min   -2.50 mm  ankle_right                      - body_J21_cable_exit        at hip_yaw +25, hip_roll -15, hip_pitch -90, knee -90  (13 s)
         at that pose the leg is 0.0 mm from the robot's own trunk parts (leg_2 - hd1910_servo_simplified (assem; 0 = touching or inside)
   right leg, all four joints: closest approach per board-side item (items within 6 mm only)
         -2.50 mm  body_J21_cable_exit            ankle_right                      at hip_yaw +25, hip_roll -15, hip_pitch -90, knee -90
         -1.50 mm  body_J21_plug                  ankle_right                      at hip_yaw +25, hip_roll -7, hip_pitch -90, knee -90
         -0.60 mm  body_JST_EH_S3B-EH_1x03_P2.50m ankle_axle                       at hip_yaw +25, hip_roll +15, hip_pitch -90, knee -90
         -0.45 mm  body_microduck_body_PCB        ankle_right                      at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
+         0.65 mm  body_J1_2_lead_bend            yaw2roll                         at hip_yaw -30, hip_roll -22, hip_pitch -90, knee -90
+         0.66 mm  body_J1_2_lead_riser           yaw2roll                         at hip_yaw -30, hip_roll -22, hip_pitch -90, knee -90
+         0.71 mm  body_TSOT-23-6                 ankle_right                      at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
+         0.80 mm  body_J1_2_lead_side            yaw2roll                         at hip_yaw -30, hip_roll -22, hip_pitch -90, knee -90
          0.88 mm  body_J8_cable_run              yaw2roll                         at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
          0.88 mm  body_J8_cable_riser            yaw2roll                         at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
-         1.33 mm  body_J1_2_lead_riser           leg (assembly:1/leg:2)           at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
          1.58 mm  body_J31_cable_riser           yaw2roll                         at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
+         1.96 mm  body_J1_1_lead_bend            yaw2roll                         at hip_yaw -12, hip_roll -22, hip_pitch -90, knee -90
+         1.96 mm  body_J1_1_lead_riser           yaw2roll                         at hip_yaw -12, hip_roll -22, hip_pitch -90, knee -90
+         2.10 mm  body_J1_1_lead_side            yaw2roll                         at hip_yaw -21, hip_roll -22, hip_pitch -90, knee -90
          2.30 mm  body_J31_cable_run             yaw2roll                         at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
-         2.43 mm  body_Diodes_PowerDI3333-8      ankle_right                      at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
          2.55 mm  body_J1_2_solder               ankle_right                      at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
+         2.80 mm  body_L_Coilcraft_XAL4030-XXX   ankle_axle                       at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
+         2.98 mm  body_C_0603_1608Metric_(microd ankle_axle                       at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
          3.27 mm  body_J21_1_solder              ankle_axle                       at hip_yaw +25, hip_roll +15, hip_pitch -90, knee -90
+         3.33 mm  body_J1_2_lead_fwd             yaw2roll                         at hip_yaw +16, hip_roll -22, hip_pitch -90, knee -90
+         3.33 mm  body_J1_2_lead_up              yaw2roll                         at hip_yaw +16, hip_roll -22, hip_pitch -90, knee -90
          3.35 mm  body_J21_3_solder              ankle_axle                       at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
-         3.40 mm  body_J1_2_lead_bend            leg (assembly:1/leg:2)           at hip_yaw +25, hip_roll -22, hip_pitch -90, knee -90
+         3.76 mm  body_C_0805_2012Metric_(microd foot_right                       at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
          3.87 mm  body_J21_2_solder              ankle_axle                       at hip_yaw +25, hip_roll +0, hip_pitch -90, knee -90
          4.17 mm  body_J8_plug                   yaw2roll                         at hip_yaw -2, hip_roll -22, hip_pitch -90, knee -90
          4.50 mm  body_J31_plug                  yaw2roll                         at hip_yaw +7, hip_roll -22, hip_pitch -90, knee -90
-         4.61 mm  body_J1_1_lead_bend            yaw2roll                         at hip_yaw -21, hip_roll -22, hip_pitch -90, knee -90
-         4.61 mm  body_J1_1_lead_riser           yaw2roll                         at hip_yaw -21, hip_roll -22, hip_pitch -90, knee -90
-         5.72 mm  body_Diodes_PowerDI3333-8_(mic ankle_right                      at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
+         4.89 mm  body_J1_1_lead_fwd             yaw2roll                         at hip_yaw +16, hip_roll -22, hip_pitch -90, knee -90
+         4.89 mm  body_J1_1_lead_up              yaw2roll                         at hip_yaw +16, hip_roll -22, hip_pitch -90, knee -90
+         5.42 mm  body_C_0805_2012Metric_(microd foot_right                       at hip_yaw +25, hip_roll +22, hip_pitch -90, knee -90
          5.83 mm  body_JST_GH_BM10B-GHS-TBT_1x10 yaw2roll                         at hip_yaw -12, hip_roll -22, hip_pitch -90, knee -90
          5.84 mm  body_JST_EH_B3B-EH-A_1x03_P2.5 yaw2roll                         at hip_yaw +0, hip_roll -22, hip_pitch -90, knee -90

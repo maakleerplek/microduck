@@ -8,16 +8,19 @@ component heights from the KiCad STEP exports (library 3D models), mm above / be
   J8    JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertic   4.20  connector, see plug checks
   C1    CP_EIA-7343-31_Kemet-D                         3.10  ok, margin 1.10
   C3    CP_EIA-7343-31_Kemet-D                         3.10  ok, margin 1.10
-  L50   L_Changjiang_FNR4030S                          3.00  ok, margin 1.20
+  L50   L_Coilcraft_XAL4030-XXX                        3.10  ok, margin 1.10
   D1    D_SMA                                          2.22  ok, margin 1.98
   U4    SOT-23-5                                       1.55  ok, margin 2.65
+  U60   VSSOP-8_3x3mm_P0.65mm                          1.35  ok, margin 2.85
   C10   C_0805_2012Metric                              1.25  ok, margin 2.95
   C20   C_0805_2012Metric                              1.25  ok, margin 2.95
   C30   C_0805_2012Metric                              1.25  ok, margin 2.95
   C50   C_0805_2012Metric                              1.25  ok, margin 2.95
   C52   C_0805_2012Metric                              1.25  ok, margin 2.95
   C53   C_0805_2012Metric                              1.25  ok, margin 2.95
+  C58   C_0805_2012Metric                              1.25  ok, margin 2.95
   D3    LED_0603_1608Metric                            1.10  ok, margin 3.10
+  U62   SOT-353_SC-70-5                                1.05  ok, margin 3.15
   U3    TSOT-23-6                                      0.95  ok, margin 3.25
   C51   C_0603_1608Metric                              0.80  ok, margin 3.40
   C54   C_0603_1608Metric                              0.80  ok, margin 3.40
@@ -27,15 +30,26 @@ component heights from the KiCad STEP exports (library 3D models), mm above / be
   Q1    Diodes_PowerDI3333-8                           0.80  ok, margin 3.40
   Q2    Diodes_PowerDI3333-8                           0.80  ok, margin 3.40
   U5    LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y         0.78  ok, margin 3.42
+  F11   Fuse_1206_3216Metric                           0.55  ok, margin 3.65
+  F21   Fuse_1206_3216Metric                           0.55  ok, margin 3.65
+  F31   Fuse_1206_3216Metric                           0.55  ok, margin 3.65
+  C60   C_0402_1005Metric                              0.50  ok, margin 3.70
+  C62   C_0402_1005Metric                              0.50  ok, margin 3.70
+  R60   R_0402_1005Metric                              0.35  ok, margin 3.85
+  R61   R_0402_1005Metric                              0.35  ok, margin 3.85
+  R62   R_0402_1005Metric                              0.35  ok, margin 3.85
   J1    SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1m      -  wire pads: the battery leads are modelled in plugs.py
   J2    JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizo      -  NO 3D MODEL: check datasheet height
 -- bottom side, budget 1.6 mm
+  U61   SOT-23                                         1.29  ok, margin 0.31
   D40   D_SOD-523                                      0.71  ok, margin 0.89
   D41   D_SOD-523                                      0.71  ok, margin 0.89
   D42   D_SOD-523                                      0.71  ok, margin 0.89
+  C61   C_0402_1005Metric                              0.59  ok, margin 1.02
   R1    R_0603_1608Metric                              0.54  ok, margin 1.06
   R2    R_0603_1608Metric                              0.54  ok, margin 1.06
   R7    R_0603_1608Metric                              0.54  ok, margin 1.06
+  R63   R_0402_1005Metric                              0.43  ok, margin 1.17
 
 == head board (thickness in the model 1.58 mm)
 -- top side, budget 12.0 mm
@@ -45,17 +59,17 @@ component heights from the KiCad STEP exports (library 3D models), mm above / be
   SW1   SW_SPST_B3U-1000P                              1.61  ok, margin 10.39
   SW2   SW_SPST_B3U-1000P                              1.61  ok, margin 10.39
   U6    ST_VL53L1x                                     1.57  ok, margin 10.43
-  U2    SOT-23-5                                       1.56  ok, margin 10.44
   U3    SOT-23-6                                       1.56  ok, margin 10.44
   D1    D_SOD-123                                      1.27  ok, margin 10.73
   D2    D_SOD-123                                      1.27  ok, margin 10.73
   C1    C_0805_2012Metric                              1.26  ok, margin 10.74
+  C10   C_0805_2012Metric                              1.26  ok, margin 10.74
   C13   C_0805_2012Metric                              1.26  ok, margin 10.74
-  C3    C_0805_2012Metric                              1.26  ok, margin 10.74
   D10   LED_0603_1608Metric                            1.11  ok, margin 10.89
   U40   VSSOP-8_2.3x2mm_P0.5mm                         0.86  ok, margin 11.14
   U41   VSSOP-8_2.3x2mm_P0.5mm                         0.86  ok, margin 11.14
   U42   VSSOP-8_2.3x2mm_P0.5mm                         0.86  ok, margin 11.14
+  C11   C_0603_1608Metric                              0.81  ok, margin 11.19
   U5    LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y         0.79  ok, margin 11.21
   R11   R_0603_1608Metric                              0.46  ok, margin 11.54
   D20   LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm            -  NO 3D MODEL: check datasheet height
@@ -64,10 +78,12 @@ component heights from the KiCad STEP exports (library 3D models), mm above / be
   U8    TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm            -  NO 3D MODEL: check datasheet height
 -- bottom side, budget 13.0 mm
   J1    JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertic   4.29  connector, see plug checks
-  C10   C_0805_2012Metric                              1.33  ok, margin 11.67
+  U2    SOT-23-5                                       1.64  ok, margin 11.37
+  C3    C_0805_2012Metric                              1.33  ok, margin 11.67
   C31   C_0805_2012Metric                              1.33  ok, margin 11.67
+  C4    C_0805_2012Metric                              1.33  ok, margin 11.67
+  L1    L_Wuerth_MAPI-2512                             1.28  ok, margin 11.71
   U7    InvenSense_ICS-43434-6_3.5x2.65mm              1.07  ok, margin 11.94
-  C11   C_0603_1608Metric                              0.89  ok, margin 12.12
   C12   C_0603_1608Metric                              0.89  ok, margin 12.12
   C20   C_0603_1608Metric                              0.89  ok, margin 12.12
   C21   C_0603_1608Metric                              0.89  ok, margin 12.12
@@ -94,9 +110,11 @@ component heights from the KiCad STEP exports (library 3D models), mm above / be
   R30   R_0603_1608Metric                              0.54  ok, margin 12.46
   R31   R_0603_1608Metric                              0.54  ok, margin 12.46
   R32   R_0603_1608Metric                              0.54  ok, margin 12.46
+  R4    R_0603_1608Metric                              0.54  ok, margin 12.46
   R40   R_0603_1608Metric                              0.54  ok, margin 12.46
   R41   R_0603_1608Metric                              0.54  ok, margin 12.46
   R42   R_0603_1608Metric                              0.54  ok, margin 12.46
+  R5    R_0603_1608Metric                              0.54  ok, margin 12.46
   R50   R_0603_1608Metric                              0.54  ok, margin 12.46
   R51   R_0603_1608Metric                              0.54  ok, margin 12.46
   R52   R_0603_1608Metric                              0.54  ok, margin 12.46

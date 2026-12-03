@@ -1,8 +1,9 @@
 {'microduck_head_PCB': [[67.3, -32.5, 116.0], [68.8, 32.5, 146.0]], 'microduck_body_PCB': [[-19.4, -21.0, -38.5], [-18.5, 21.0, -6.5]]}
-== body 32 board bodies; nearby robot bodies: ['power_support']
+== body 46 board bodies; nearby robot bodies: ['power_support']
   near    power_support                              - microduck_body_PCB           0.00 mm
+  near    power_support                              - SOT-23                       0.32 mm
   near    power_support                              - D_SOD-523                    0.89 mm
   near    power_support                              - D_SOD-523 (body_pcb:1/D_SOD- 0.89 mm
   near    power_support                              - D_SOD-523 (body_pcb:1/D_SOD- 0.89 mm
-  pairs checked 32 unchecked 0
-== head 131 board bodies; nearby robot bodies: []
+  pairs checked 46 unchecked 0
+== head 135 board bodies; nearby robot bodies: []

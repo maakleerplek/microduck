@@ -167,6 +167,8 @@ Plugs, cable bundles, battery leads and solder protrusions are modelled from the
 - **Leg joints:** hip roll, hip pitch and knee alone never come within 2.5 mm of the body board; hip yaw at its limit reaches the cable bundles (above); the plugs themselves stay ≥ 1.75 mm from the legs. A fully folded leg (hip pitch and knee near ±90°) reaches the side leg plugs and the bottom of the board, in poses where the leg already touches the battery or a servo.
 - **Battery leads:** they cannot go straight up from the pads (support shelf, trunk base and the right hip-yaw servo are in the way). Chosen route: from the pads, which sit at the top edge directly beside J8, sideways under the trunk base to the cable slot, up through it next to the bundles, between the two hip-yaw servos (15 mm gap) and over the top of the support to the contacts. On the XL330 this needs the extended slot (above). The route is modelled as a decision, not yet re-checked in the CAD after the slot change; see mechanical.md, section 5.
 
+**After integration (3 December 2026):** boards and parts clear the solids in both variants; at the extreme hip-yaw angles the head-servo cable bundle (0.4–1.0 mm) and, on the XL330, one battery lead (0.5 mm) touch a hip link in the model. Numbers in mechanical.md, section "Results after integration".
+
 **Not covered:** the fit of real parts, strain relief and access, the leg cables beyond their plugs, the neck cable through the moving neck, and parts without a 3D model (USB-C, LEDs, amplifier, switch connector).
 
 ## 6. Verification status
@@ -180,7 +182,7 @@ Plugs, cable bundles, battery leads and solder protrusions are modelled from the
 
 - ERC warnings are pin-type notes (IMU strap pins tied to ground, amplifier pad tied to ground).
 - All DRC checks run, silkscreen and library-footprint checks included. The head warning is U1's intentionally changed courtyard (lib_footprint_mismatch); the only waived findings are the edge-touching library silk of the USB-C receptacle and the ESP32 module. Both are explained in [fab.md](fab.md), together with the layer stack and the Gerber job-file fix.
-- References are placed by the generator clear of pads, other silk and the board edge; one head reference (R2) has no free spot and appears only on the assembly drawing. Dangling router stubs are removed after routing.
+- References are placed by the generator clear of pads, other silk and the board edge; references without a free spot (head C11 and R2, body R60–R62) appear only on the assembly drawing. Dangling router stubs are removed after routing.
 
 Not done: no simulation, no thermal or signal-integrity analysis, nothing built or measured.
 

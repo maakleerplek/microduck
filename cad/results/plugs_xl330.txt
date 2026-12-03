@@ -1,9 +1,10 @@
 plugs, cables, leads and solder vs robot solids (xl330), SolidCraft inspect.clearance, threshold 1.0 mm
 robot solids: power_support only (the rest are meshes: see sweep)
-body: 25 bodies against 1 robot solids, pairs 21, unchecked 0
-  OVERLAP body_J1_1_lead_riser               x power_support                     3.57 mm3 at [-14.9, -9.4, -2.2]
+body: 31 bodies against 1 robot solids, pairs 25, unchecked 0
   near    body_J1_2_solder                   - power_support                   0.39 mm
   near    body_J1_1_solder                   - power_support                   0.44 mm
+  near    body_J1_2_lead_side                - power_support                   0.58 mm
+  near    body_J1_1_lead_side                - power_support                   0.58 mm
+  near    body_J1_1_lead_riser               - power_support                   0.58 mm
   near    body_J1_2_lead_bend                - power_support                   0.60 mm
-  near    body_J1_2_lead_riser               - power_support                   0.63 mm
 head: no robot solid near

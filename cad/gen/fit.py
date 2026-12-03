@@ -42,7 +42,8 @@ BODY_Z_TOP = -6.5               # world Z of the board's top edge: just under th
 BODY_HOLES = [(2.5, 2.5), (39.5, 2.5), (2.5, 29.5), (39.5, 29.5)]     # board coords: x right, y down
 INSERT_D, INSERT_L = 3.2, 3.8
 # board-coordinate rectangles (x0, y0, x1, y1) around through-hole pins: leg connectors, head servo connector, battery pads
-PIN_POCKETS = [(5.0, 6.3, 9.4, 15.7), (32.7, 6.3, 37.1, 15.7), (17.3, 10.8, 26.7, 15.2), (5.4, 0.6, 13.4, 3.8)]
+PIN_POCKETS = [(5.0, 6.3, 9.4, 15.7), (32.7, 6.3, 37.1, 15.7), (17.3, 10.8, 26.7, 15.2), (5.4, 0.6, 13.4, 3.8),
+               (20.4, 20.6, 24.0, 24.2)]      # last: recess behind U61 (SOT-23 on the back; HD-1910 support has a rib there)
 # ---- head board -------------------------------------------------------------------------------------
 HEAD_W, HEAD_H = 65.0, 30.0
 

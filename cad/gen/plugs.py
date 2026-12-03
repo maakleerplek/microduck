@@ -35,7 +35,11 @@ ASSUME = {
     'SERVO_CABLE': 3.0,                   # 3 wires of about 1.3 mm, round bundle, diameter
     'BEND_R': 2.0,                        # inside bend radius of every wire bundle
     # trunk-base opening the neck and head-servo cables pass through, x range (measured by openings.py on the meshes)
-    'SLOT_X': {'xl330': (-6.0, 6.0), 'hd1910': (-10.0, 10.0)},
+    'SLOT_X': {'xl330': (-10.0, 6.0), 'hd1910': (-10.0, 10.0)},   # xl330: extended slot (trunk_base_xl330.py)
+    'LEAD_RUN_Z': -5.4,                   # battery leads run sideways at this world z (bottom of the wire): above the board's
+                                          # top edge (-6.5), below the hip-yaw servos (-3.0)
+    'LEAD_OUT_X': -12.5,                  # world x the leads first go out to: in front of the support's shelf (x <= -13.7)
+    'LEAD_SLOT_DX': 2.0,                  # lead axis behind the slot's rear end (mm), both leads side by side across the slot
     'SLOT_Y': (-3.0, 3.0),
     'LEAD_OD': 2.0,                       # battery lead, 0.5 mm2 silicone wire, outside diameter
     'LEAD_R': 2.0,                        # inside bend radius of a battery lead
@@ -211,11 +215,21 @@ def items(variant, boards=('body', 'head')):
             elif lib.startswith('Connector_Wire:SolderWire'):
                 od, R = A['LEAD_OD'], A['LEAD_R']
                 ztop = A['TRUNK_Z'] - M[2, 3]
-                for num, x, y, drill in f['pads']:
+                # chosen route (mechanical.md section 5, decision B + D): out of the front face, up to just below the
+                # trunk base, sideways to the cable slot, forward to its rear end and up through it, the two leads side
+                # by side across the slot, behind the neck bundle
+                zrun = A['LEAD_RUN_Z'] - M[2, 3]                             # STEP y of the sideways run
+                zl = A['SLOT_X'][variant][0] + A['LEAD_SLOT_DX'] - M[0, 3]   # STEP z of the rising leads
+                pads = sorted(f['pads'], key=lambda p: p[1])
+                for k, (num, x, y, drill) in enumerate(pads):
                     y = -y
-                    # out of the front face, bend upwards, riser to the trunk base
-                    add('%s_%s_lead_bend' % (ref, num), 'lead', (x - od / 2, y - od / 2, top), (x + od / 2, y + R + od, top + R + od))
-                    add('%s_%s_lead_riser' % (ref, num), 'lead', (x - od / 2, y + R, top + R), (x + od / 2, ztop, top + R + od))
+                    xt = (-1.1 if k == 0 else 1.1) - M[1, 3]                 # STEP x of the lead in the slot
+                    zf = A['LEAD_OUT_X'] - od / 2 - M[0, 3]                   # STEP z of the riser, in front of the shelf
+                    add('%s_%s_lead_bend' % (ref, num), 'lead', (x - od / 2, y - od / 2, top), (x + od / 2, y + R + od, zf + od))
+                    add('%s_%s_lead_riser' % (ref, num), 'lead', (x - od / 2, y + R, zf), (x + od / 2, zrun + od, zf + od))
+                    add('%s_%s_lead_side' % (ref, num), 'lead', (min(x, xt) - od / 2, zrun, zf), (max(x, xt) + od / 2, zrun + od, zf + od))
+                    add('%s_%s_lead_fwd' % (ref, num), 'lead', (xt - od / 2, zrun, min(zf, zl)), (xt + od / 2, zrun + od, max(zf, zl) + od / 2))
+                    add('%s_%s_lead_up' % (ref, num), 'lead', (xt - od / 2, zrun, zl - od / 2), (xt + od / 2, ztop, zl + od / 2))
             # solder protrusions of through-hole pads on the far side of the board
             if not lib.startswith('Connector'):
                 continue                                 # vias in thermal pads etc. are flush

@@ -34,9 +34,12 @@
     "MP": "MountPin"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C495732",
+   "note": "4.05 mm, back side",
+   "block": "link",
+   "mfr": "JST",
+   "mpn": "BM10B-GHS-TBT(LF)(SN)",
+   "opt": ""
   },
   {
    "ref": "D1",
@@ -52,9 +55,12 @@
     "2": "A"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C84354",
+   "note": "40 V 1 A, Vf 0.60 V max at 1 A",
+   "block": "link",
+   "mfr": "Micro Commercial Components",
+   "mpn": "B5819W-TP",
+   "opt": ""
   },
   {
    "ref": "D2",
@@ -70,33 +76,123 @@
     "2": "A"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C84354",
+   "note": "40 V 1 A, Vf 0.60 V max at 1 A",
+   "block": "link",
+   "mfr": "Micro Commercial Components",
+   "mpn": "B5819W-TP",
+   "opt": ""
   },
   {
    "ref": "U2",
-   "value": "AP2112K-3.3TRG1",
+   "value": "TLV62569DBVR",
    "fp": "Package_TO_SOT_SMD:SOT-23-5",
    "uuid": "fa5bc000-1735-56a9-a60a-39af56ee0125",
    "nets": {
+    "4": "V5_SYS",
     "1": "V5_SYS",
-    "3": "V5_SYS",
     "2": "GND",
-    "5": "+3V3",
-    "4": null
+    "3": "SW3V3",
+    "5": "FB3V3"
    },
    "pinnames": {
-    "1": "VIN",
-    "3": "EN",
+    "4": "VIN",
+    "1": "EN",
     "2": "GND",
-    "4": "NC",
-    "5": "VOUT"
+    "3": "SW",
+    "5": "FB"
    },
    "dnp": false,
-   "lcsc": "C51118",
+   "lcsc": "C141836",
+   "note": "2 A buck, 1.5 MHz; VIN abs. max 6 V",
+   "block": "link",
+   "mfr": "Texas Instruments",
+   "mpn": "TLV62569DBVR",
+   "opt": ""
+  },
+  {
+   "ref": "L1",
+   "value": "2.2u",
+   "fp": "Inductor_SMD:L_Wuerth_MAPI-2512",
+   "uuid": "ae360243-6775-5bc8-a6e7-8200870e3f22",
+   "nets": {
+    "1": "SW3V3",
+    "2": "+3V3"
+   },
+   "pinnames": {
+    "1": "1",
+    "2": "2"
+   },
+   "dnp": false,
+   "lcsc": "",
+   "note": "Isat(10%) >= 1.5 A, DCR <= 150 mR, max 1.2 mm high; WE-MAPI 2512: Isat(10%) 1.85 A, RDC 141 mR max",
+   "block": "link",
+   "mfr": "Wurth Elektronik",
+   "mpn": "74438324022",
+   "opt": ""
+  },
+  {
+   "ref": "C4",
+   "value": "10u 25V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "52b9e42d-32ac-59e4-b7cf-645c74d2a734",
+   "nets": {
+    "1": "V5_SYS",
+    "2": "GND"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "C84416",
+   "note": "buck input, next to U2; 25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V",
+   "block": "link",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61E106KA73L",
+   "opt": ""
+  },
+  {
+   "ref": "R4",
+   "value": "226k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "uuid": "178af180-c0d6-51d9-98a7-5f7f846db9a4",
+   "nets": {
+    "1": "+3V3",
+    "2": "FB3V3"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "C165744",
+   "note": "VOUT = 0.6 V x (1 + R4/R5) = 3.32 V",
+   "block": "link",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-07226KL",
+   "opt": ""
+  },
+  {
+   "ref": "R5",
+   "value": "49.9k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "uuid": "9e60c13a-4723-52bf-bc3d-162bde6bbf26",
+   "nets": {
+    "1": "FB3V3",
+    "2": "GND"
+   },
+   "pinnames": {
+    "1": "~",
+    "2": "~"
+   },
+   "dnp": false,
+   "lcsc": "C114624",
    "note": "",
-   "block": "link"
+   "block": "link",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0749K9L",
+   "opt": ""
   },
   {
    "ref": "C1",
@@ -112,9 +208,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C84416",
+   "note": "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V",
+   "block": "link",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61E106KA73L",
+   "opt": ""
   },
   {
    "ref": "C2",
@@ -130,9 +229,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C116741",
+   "note": "polymer, 55 mR, 3.1 mm; 5 V on a 10 V part",
+   "block": "link",
+   "mfr": "KEMET",
+   "mpn": "T520D107M010ATE055",
+   "opt": ""
   },
   {
    "ref": "C3",
@@ -148,9 +250,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "link"
+   "lcsc": "C441864",
+   "note": "buck output; 10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V",
+   "block": "link",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61A226ME44L",
+   "opt": ""
   },
   {
    "ref": "D3",
@@ -166,9 +271,12 @@
     "2": "A"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C82044",
    "note": "",
-   "block": "link"
+   "block": "link",
+   "mfr": "onsemi",
+   "mpn": "ESD5Z5.0T1G",
+   "opt": ""
   },
   {
    "ref": "R1",
@@ -184,9 +292,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C114662",
    "note": "",
-   "block": "link"
+   "block": "link",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-072K2L",
+   "opt": ""
   },
   {
    "ref": "R2",
@@ -202,9 +313,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C114662",
    "note": "",
-   "block": "link"
+   "block": "link",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-072K2L",
+   "opt": ""
   },
   {
    "ref": "R3",
@@ -220,9 +334,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C14675",
    "note": "",
-   "block": "link"
+   "block": "link",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-07100KL",
+   "opt": ""
   },
   {
    "ref": "U1",
@@ -239,15 +356,15 @@
     "36": "DBG_RX",
     "13": "USB_DM",
     "14": "USB_DP",
-    "4": "L_TX",
+    "4": "L_DIR",
     "5": "L_RX",
-    "6": "L_DIR",
-    "7": "R_TX",
+    "6": "L_TX",
+    "7": "R_DIR",
     "8": "R_RX",
-    "9": "R_DIR",
-    "10": "H_TX",
+    "9": "R_TX",
+    "10": "H_DIR",
     "11": "H_RX",
-    "12": "H_DIR",
+    "12": "H_TX",
     "17": "B_SDA",
     "18": "B_SCL",
     "19": "B_IMU_INT",
@@ -317,8 +434,11 @@
    },
    "dnp": false,
    "lcsc": "C2913202",
-   "note": "",
-   "block": "mcu"
+   "note": "3.25 mm; R8 version rated -40..65 degC ambient",
+   "block": "mcu",
+   "mfr": "Espressif",
+   "mpn": "ESP32-S3-WROOM-1-N16R8",
+   "opt": ""
   },
   {
    "ref": "C10",
@@ -334,9 +454,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C441864",
+   "note": "10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V",
+   "block": "mcu",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61A226ME44L",
+   "opt": ""
   },
   {
    "ref": "C11",
@@ -352,9 +475,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "mcu",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "R10",
@@ -370,9 +496,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "C12",
@@ -388,9 +517,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C161212",
+   "note": "16 V X7R 0603, about 0.88 uF at 3.3 V",
+   "block": "mcu",
+   "mfr": "Murata",
+   "mpn": "GCM188R71C105KA64D",
+   "opt": ""
   },
   {
    "ref": "SW1",
@@ -406,9 +538,12 @@
     "2": "2"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C231329",
+   "note": "1.75 mm",
+   "block": "mcu",
+   "mfr": "Omron",
+   "mpn": "B3U-1000P",
+   "opt": ""
   },
   {
    "ref": "SW2",
@@ -424,9 +559,12 @@
     "2": "2"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C231329",
+   "note": "1.75 mm",
+   "block": "mcu",
+   "mfr": "Omron",
+   "mpn": "B3U-1000P",
+   "opt": ""
   },
   {
    "ref": "R11",
@@ -442,9 +580,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C22548",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-071KL",
+   "opt": ""
   },
   {
    "ref": "D10",
@@ -461,8 +602,11 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "note": "Vf 3.2 V typ at 20 mA: dim from 3.3 V through 1k",
+   "block": "mcu",
+   "mfr": "Wurth Elektronik",
+   "mpn": "150060BS75000",
+   "opt": ""
   },
   {
    "ref": "J2",
@@ -508,9 +652,12 @@
     "B8": "SBU2"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C165948",
+   "note": "about 3.3 mm above the board",
+   "block": "mcu",
+   "mfr": "HRO (Korean Hroparts)",
+   "mpn": "TYPE-C-31-M-12",
+   "opt": ""
   },
   {
    "ref": "R12",
@@ -526,9 +673,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C105580",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-075K1L",
+   "opt": ""
   },
   {
    "ref": "R13",
@@ -544,9 +694,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C105580",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-075K1L",
+   "opt": ""
   },
   {
    "ref": "U3",
@@ -572,7 +725,10 @@
    "dnp": false,
    "lcsc": "C7519",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "STMicroelectronics",
+   "mpn": "USBLC6-2SC6",
+   "opt": ""
   },
   {
    "ref": "C13",
@@ -588,9 +744,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "mcu"
+   "lcsc": "C84416",
+   "note": "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V",
+   "block": "mcu",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61E106KA73L",
+   "opt": ""
   },
   {
    "ref": "TP1",
@@ -606,7 +765,10 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   },
   {
    "ref": "TP2",
@@ -622,7 +784,10 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "mcu"
+   "block": "mcu",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   },
   {
    "ref": "U40",
@@ -652,7 +817,10 @@
    "dnp": false,
    "lcsc": "C10430",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Texas Instruments",
+   "mpn": "SN74LVC2G241DCUR",
+   "opt": ""
   },
   {
    "ref": "C40",
@@ -668,9 +836,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "bus"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "bus",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "R40",
@@ -686,9 +857,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C108661",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0733RL",
+   "opt": ""
   },
   {
    "ref": "R50",
@@ -704,9 +878,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "R70",
@@ -722,9 +899,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "U41",
@@ -754,7 +934,10 @@
    "dnp": false,
    "lcsc": "C10430",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Texas Instruments",
+   "mpn": "SN74LVC2G241DCUR",
+   "opt": ""
   },
   {
    "ref": "C41",
@@ -770,9 +953,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "bus"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "bus",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "R41",
@@ -788,9 +974,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C108661",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0733RL",
+   "opt": ""
   },
   {
    "ref": "R51",
@@ -806,9 +995,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "R71",
@@ -824,9 +1016,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "U42",
@@ -856,7 +1051,10 @@
    "dnp": false,
    "lcsc": "C10430",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Texas Instruments",
+   "mpn": "SN74LVC2G241DCUR",
+   "opt": ""
   },
   {
    "ref": "C42",
@@ -872,9 +1070,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "bus"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "bus",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "R42",
@@ -890,9 +1091,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C108661",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0733RL",
+   "opt": ""
   },
   {
    "ref": "R52",
@@ -908,9 +1112,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "R72",
@@ -926,9 +1133,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "bus"
+   "block": "bus",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": ""
   },
   {
    "ref": "U5",
@@ -969,8 +1179,11 @@
    },
    "dnp": false,
    "lcsc": "C5267406",
-   "note": "",
-   "block": "imu"
+   "note": "pinout = LSM6DSL symbol; pins 10/11 open as allowed",
+   "block": "imu",
+   "mfr": "STMicroelectronics",
+   "mpn": "LSM6DSV16XTR",
+   "opt": ""
   },
   {
    "ref": "C20",
@@ -986,9 +1199,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "imu",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "C21",
@@ -1004,9 +1220,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "imu",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": ""
   },
   {
    "ref": "R20",
@@ -1022,9 +1241,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C114662",
    "note": "",
-   "block": "imu"
+   "block": "imu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-072K2L",
+   "opt": ""
   },
   {
    "ref": "R21",
@@ -1040,9 +1262,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C114662",
    "note": "",
-   "block": "imu"
+   "block": "imu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-072K2L",
+   "opt": ""
   },
   {
    "ref": "U6",
@@ -1079,8 +1304,11 @@
    },
    "dnp": false,
    "lcsc": "C190004",
-   "note": "",
-   "block": "imu"
+   "note": "1.56 mm",
+   "block": "imu",
+   "mfr": "STMicroelectronics",
+   "mpn": "VL53L1CXV0FY/1",
+   "opt": "tof"
   },
   {
    "ref": "C22",
@@ -1096,9 +1324,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "imu",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": "tof"
   },
   {
    "ref": "C23",
@@ -1114,9 +1345,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "imu"
+   "lcsc": "C90057",
+   "note": "25 V X5R 0603, about 3.3 uF at 3.3 V",
+   "block": "imu",
+   "mfr": "Murata",
+   "mpn": "GRM188R61E475KE11D",
+   "opt": "tof"
   },
   {
    "ref": "R22",
@@ -1132,9 +1366,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "imu"
+   "block": "imu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": "tof"
   },
   {
    "ref": "R23",
@@ -1150,9 +1387,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C98220",
    "note": "",
-   "block": "imu"
+   "block": "imu",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0710KL",
+   "opt": "tof"
   },
   {
    "ref": "U7",
@@ -1177,8 +1417,11 @@
    },
    "dnp": false,
    "lcsc": "C5656610",
-   "note": "",
-   "block": "audio"
+   "note": "bottom port: keep the board hole clear",
+   "block": "audio",
+   "mfr": "TDK InvenSense",
+   "mpn": "ICS-43434",
+   "opt": "audio"
   },
   {
    "ref": "C30",
@@ -1194,9 +1437,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "audio",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": "audio"
   },
   {
    "ref": "R30",
@@ -1212,9 +1458,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C108661",
    "note": "",
-   "block": "audio"
+   "block": "audio",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0733RL",
+   "opt": "audio"
   },
   {
    "ref": "U8",
@@ -1262,7 +1511,10 @@
    "dnp": false,
    "lcsc": "C910544",
    "note": "",
-   "block": "audio"
+   "block": "audio",
+   "mfr": "Analog Devices",
+   "mpn": "MAX98357AETE+T",
+   "opt": "audio"
   },
   {
    "ref": "R31",
@@ -1278,9 +1530,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C14675",
    "note": "",
-   "block": "audio"
+   "block": "audio",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-07100KL",
+   "opt": "audio"
   },
   {
    "ref": "C31",
@@ -1296,9 +1551,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C84416",
+   "note": "25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V",
+   "block": "audio",
+   "mfr": "Murata",
+   "mpn": "GRM21BR61E106KA73L",
+   "opt": "audio"
   },
   {
    "ref": "C32",
@@ -1314,9 +1572,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "audio",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": "audio"
   },
   {
    "ref": "J4",
@@ -1332,9 +1593,12 @@
     "2": "Pin_2"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C173752",
+   "note": "about 6.0 mm above the board",
+   "block": "audio",
+   "mfr": "JST",
+   "mpn": "S2B-PH-K-S(LF)(SN)",
+   "opt": "audio"
   },
   {
    "ref": "R32",
@@ -1350,9 +1614,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C108661",
    "note": "",
-   "block": "audio"
+   "block": "audio",
+   "mfr": "Yageo",
+   "mpn": "RC0603FR-0733RL",
+   "opt": "eyes"
   },
   {
    "ref": "D20",
@@ -1373,8 +1640,11 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "supplied after the OR diodes (about 4.6 V), so 3.3 V data meets the input threshold",
-   "block": "audio"
+   "note": "supplied after the OR diodes (about 4.6 V), so 3.3 V data meets the input threshold; pick a variant whose pinout matches the footprint",
+   "block": "audio",
+   "mfr": "OPSCO Optoelectronics",
+   "mpn": "SK6812MINI (variant unverified)",
+   "opt": "eyes"
   },
   {
    "ref": "D21",
@@ -1395,8 +1665,11 @@
    },
    "dnp": false,
    "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "note": "pick a variant whose pinout matches the footprint",
+   "block": "audio",
+   "mfr": "OPSCO Optoelectronics",
+   "mpn": "SK6812MINI (variant unverified)",
+   "opt": "eyes"
   },
   {
    "ref": "C33",
@@ -1412,9 +1685,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "audio",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": "eyes"
   },
   {
    "ref": "C34",
@@ -1430,9 +1706,12 @@
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "",
-   "note": "",
-   "block": "audio"
+   "lcsc": "C85864",
+   "note": "50 V X7R 0603",
+   "block": "audio",
+   "mfr": "Murata",
+   "mpn": "GCM188R71H104KA57D",
+   "opt": "eyes"
   },
   {
    "ref": "H1",
@@ -1444,7 +1723,10 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "tp"
+   "block": "tp",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   },
   {
    "ref": "H2",
@@ -1456,7 +1738,10 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "tp"
+   "block": "tp",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   },
   {
    "ref": "H3",
@@ -1468,7 +1753,10 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "tp"
+   "block": "tp",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   },
   {
    "ref": "H4",
@@ -1480,7 +1768,18 @@
    "dnp": false,
    "lcsc": "",
    "note": "",
-   "block": "tp"
+   "block": "tp",
+   "mfr": "",
+   "mpn": "",
+   "opt": ""
   }
- ]
+ ],
+ "variants": {
+  "full": [
+   "tof",
+   "audio",
+   "eyes"
+  ],
+  "base": []
+ }
 }

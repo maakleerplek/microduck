@@ -1,0 +1,41 @@
+Qty,References,Value,Footprint,Manufacturer,MPN,LCSC,DNP,Option,Note
+1,J1,BODY GH-10,JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical,JST,BM10B-GHS-TBT(LF)(SN),C495732,,,"4.05 mm, back side"
+2,D1 D2,B5819W,D_SOD-123,Micro Commercial Components,B5819W-TP,C84354,,,"40 V 1 A, Vf 0.60 V max at 1 A"
+1,U2,TLV62569DBVR,SOT-23-5,Texas Instruments,TLV62569DBVR,C141836,,,"2 A buck, 1.5 MHz; VIN abs. max 6 V"
+1,L1,2.2u,L_Wuerth_MAPI-2512,Wurth Elektronik,74438324022,,,,"Isat(10%) >= 1.5 A, DCR <= 150 mR, max 1.2 mm high; WE-MAPI 2512: Isat(10%) 1.85 A, RDC 141 mR max"
+3,C4 C1 C13,10u 25V,C_0805_2012Metric,Murata,GRM21BR61E106KA73L,C84416,,,"25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V; buck input, next to U2; 25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+1,R4,226k 1%,R_0603_1608Metric,Yageo,RC0603FR-07226KL,C165744,,,VOUT = 0.6 V x (1 + R4/R5) = 3.32 V
+1,R5,49.9k 1%,R_0603_1608Metric,Yageo,RC0603FR-0749K9L,C114624,,,
+1,C2,"100u 10V polymer, max 3.1 mm high",CP_EIA-7343-31_Kemet-D,KEMET,T520D107M010ATE055,C116741,,,"polymer, 55 mR, 3.1 mm; 5 V on a 10 V part"
+2,C3 C10,22u,C_0805_2012Metric,Murata,GRM21BR61A226ME44L,C441864,,,"10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V; buck output; 10 V X5R 0805, 1.45 mm, about 14.6 uF at 3.3 V"
+1,D3,ESD5Z5.0T1G,D_SOD-523,onsemi,ESD5Z5.0T1G,C82044,,,
+4,R1 R2 R20 R21,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,,,
+1,R3,100k,R_0603_1608Metric,Yageo,RC0603FR-07100KL,C14675,,,
+1,U1,ESP32-S3-WROOM-1-N16R8,ESP32-S3-WROOM-1,Espressif,ESP32-S3-WROOM-1-N16R8,C2913202,,,3.25 mm; R8 version rated -40..65 degC ambient
+6,C11 C40 C41 C42 C20 C21,100n,C_0603_1608Metric,Murata,GCM188R71H104KA57D,C85864,,,50 V X7R 0603
+7,R10 R50 R70 R51 R71 R52 R72,10k,R_0603_1608Metric,Yageo,RC0603FR-0710KL,C98220,,,
+1,C12,1u,C_0603_1608Metric,Murata,GCM188R71C105KA64D,C161212,,,"16 V X7R 0603, about 0.88 uF at 3.3 V"
+1,SW1,RESET,SW_SPST_B3U-1000P,Omron,B3U-1000P,C231329,,,1.75 mm
+1,SW2,BOOT,SW_SPST_B3U-1000P,Omron,B3U-1000P,C231329,,,1.75 mm
+1,R11,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,C22548,,,
+1,D10,BLUE,LED_0603_1608Metric,Wurth Elektronik,150060BS75000,,,,Vf 3.2 V typ at 20 mA: dim from 3.3 V through 1k
+1,J2,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,HRO (Korean Hroparts),TYPE-C-31-M-12,C165948,,,about 3.3 mm above the board
+2,R12 R13,5.1k,R_0603_1608Metric,Yageo,RC0603FR-075K1L,C105580,,,
+1,U3,USBLC6-2SC6,SOT-23-6,STMicroelectronics,USBLC6-2SC6,C7519,,,
+3,U40 U41 U42,SN74LVC2G241DCUR,VSSOP-8_2.3x2mm_P0.5mm,Texas Instruments,SN74LVC2G241DCUR,C10430,,,
+3,R40 R41 R42,33,R_0603_1608Metric,Yageo,RC0603FR-0733RL,C108661,,,
+1,U5,LSM6DSV16XTR,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,STMicroelectronics,LSM6DSV16XTR,C5267406,,,pinout = LSM6DSL symbol; pins 10/11 open as allowed
+1,U6,VL53L1CXV0FY/1,ST_VL53L1x,STMicroelectronics,VL53L1CXV0FY/1,C190004,,tof,1.56 mm
+1,C22,100n,C_0603_1608Metric,Murata,GCM188R71H104KA57D,C85864,,tof,50 V X7R 0603
+1,C23,4.7u,C_0603_1608Metric,Murata,GRM188R61E475KE11D,C90057,,tof,"25 V X5R 0603, about 3.3 uF at 3.3 V"
+2,R22 R23,10k,R_0603_1608Metric,Yageo,RC0603FR-0710KL,C98220,,tof,
+1,U7,ICS-43434,InvenSense_ICS-43434-6_3.5x2.65mm,TDK InvenSense,ICS-43434,C5656610,,audio,bottom port: keep the board hole clear
+2,C30 C32,100n,C_0603_1608Metric,Murata,GCM188R71H104KA57D,C85864,,audio,50 V X7R 0603
+1,R30,33,R_0603_1608Metric,Yageo,RC0603FR-0733RL,C108661,,audio,
+1,U8,MAX98357AETE+T,TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,Analog Devices,MAX98357AETE+T,C910544,,audio,
+1,R31,100k,R_0603_1608Metric,Yageo,RC0603FR-07100KL,C14675,,audio,
+1,C31,10u 25V,C_0805_2012Metric,Murata,GRM21BR61E106KA73L,C84416,,audio,"25 V X5R 0805, 1.4 mm, about 4.8 uF at 5 V"
+1,J4,SPEAKER 4-8R,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,JST,S2B-PH-K-S(LF)(SN),C173752,,audio,about 6.0 mm above the board
+1,R32,33,R_0603_1608Metric,Yageo,RC0603FR-0733RL,C108661,,eyes,
+2,D20 D21,SK6812MINI,LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm,OPSCO Optoelectronics,SK6812MINI (variant unverified),,,eyes,"pick a variant whose pinout matches the footprint; supplied after the OR diodes (about 4.6 V), so 3.3 V data meets the input threshold; pick a variant whose pinout matches the footprint"
+2,C33 C34,100n,C_0603_1608Metric,Murata,GCM188R71H104KA57D,C85864,,eyes,50 V X7R 0603

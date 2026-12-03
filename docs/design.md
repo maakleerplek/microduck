@@ -43,19 +43,20 @@ The three independent buses, the torso and head IMUs and the two-board split are
 
 ## 2. Head board (master)
 
-65 × 30 mm, 4 layers, 1.6 mm, 73 parts on both sides. Same outline and hole pattern as a Pi Zero (58 × 23 mm, M2.5), so it mounts on the existing standoffs behind the face.
+65 × 30 mm, 4 layers, 1.6 mm, 78 parts on both sides. Supply, decoupling, USB layout, parts and assembly variants: [head-power.md](head-power.md). Same outline and hole pattern as a Pi Zero (58 × 23 mm, M2.5), so it mounts on the existing standoffs behind the face.
 
 | Block | Part | Notes |
 |---|---|---|
 | MCU | ESP32-S3-WROOM-1-N16R8 | Antenna at one short end, over a copper-free area. The two mounting holes beside it need nylon screws |
-| USB | USB-C, USBLC6 | Native USB for flashing and logs; on the bottom long edge, where the original board has its ports |
+| USB | USB-C, USBLC6 | Native USB for flashing and logs; on the bottom long edge, where the original board has its ports. D+/D− laid by hand as a pair on the top layer over unbroken ground, about 90 Ω differential on the assumed stack-up |
 | Servo buses | 3 × 74LVC2G241 | DIR high = transmit; 10 k pull-down keeps each bus receiving through reset; 33 Ω series, 10 k pull-up on the data line. Enable the ESP32's internal pull-up on each RX pin |
 | Head IMU | LSM6DSV16X, I²C 0x6A | On the head I²C bus with the ToF |
 | ToF (optional) | VL53L1X | 22 mm to the robot's left of the board centre |
 | Microphone (optional) | ICS-43434, I²S | On the back of the board; its bottom port opens to the front |
 | Amplifier (optional) | MAX98357A, I²S | Speaker on a 2-pin JST PH |
 | Eye LEDs (optional) | 2 × SK6812MINI | At the board centre |
-| Supply | AP2112K-3.3 | From the 5 V of the neck cable or from USB (diode-OR) |
+| Supply | TLV62569 buck, 3.3 V | From the 5 V of the neck cable or from USB (diode-OR). On the back, behind the module; the 22 µF and 100 nF decoupling sit at the module's 3.3 V pin, fed from a 3.3 V plane on In2. Replaces the AP2112K LDO, which had no thermal margin with Wi-Fi transmitting continuously |
+| Assembly variants | `full`, `base` | `base` leaves out the ToF, audio and eye-LED parts; per-variant BOM and placement files in `fab/variant_*` |
 | Body link | JST GH 10-pin, top-entry | On the back of the board; see section 4 |
 
 ### Sensor positions against the face
@@ -71,9 +72,9 @@ The board centre lies on the eye centre in both robot variants (the camera lens 
 
 | GPIO | Function | GPIO | Function |
 |---|---|---|---|
-| 4 / 5 / 6 | Left bus TX / RX / DIR | 38 / 39 | Head I²C SDA / SCL |
-| 7 / 15 / 16 | Right bus TX / RX / DIR | 40 | Head IMU interrupt |
-| 17 / 18 / 8 | Head bus TX / RX / DIR | 41 / 42 | I²S BCLK / WS |
+| 4 / 5 / 6 | Left bus DIR / RX / TX | 38 / 39 | Head I²C SDA / SCL |
+| 7 / 15 / 16 | Right bus DIR / RX / TX | 40 | Head IMU interrupt |
+| 17 / 18 / 8 | Head bus DIR / RX / TX | 41 / 42 | I²S BCLK / WS |
 | 9 / 10 | Body I²C SDA / SCL | 47 / 48 | I²S data out (amp) / in (mic) |
 | 11 | Torso IMU interrupt | 21 | Eye LED data |
 | 12 / 13 | Not used | 14 | ToF interrupt |
@@ -186,9 +187,10 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report; the required firmware behaviour, including missing telemetry, is in power.md section 3.6.
 6. **Neck cable signals and power states.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. Harness, I²C clock, firmware recovery and controlled states are specified in [link.md](link.md), but signal levels, rise times and error rates under servo traffic, Wi-Fi, load transients and neck movement, cable flex life and connector retention are untested (test procedure in link.md section 6). The I²C bus and the IMU interrupt are designed for independent power states (section 4); the servo data lines are not: in the USB-only state the head's 10 kΩ data pull-ups face unpowered servos (≤ 0.3 mA per line, servo input ratings unpublished), so firmware must keep the drivers receiving while the body is off, and the neck cable must only be plugged with everything off.
 7. **Head board orientation and openings.** The ToF has no opening in the original alpha face, and the microphone is not directly behind its hole (section 2).
-8. **Part sourcing.** Body power parts now have exact manufacturer part numbers (MPN column of the BOM) and constrained alternatives in power.md section 4; availability is not checked. AON7407 is not a substitute for the DMP3013SFV (gate rating ±8 V); AONR21357 is, subject to a land-pattern check.
+8. **Part sourcing.** Head board: every BOM line has a manufacturer part number, checked on 3 December 2026, except the eye LEDs, whose SK6812MINI variant and pinout are still to be chosen ([head-power.md](head-power.md), section 5). Body board: power parts have exact manufacturer part numbers and constrained alternatives in [power.md](power.md) section 4; availability is not checked. AON7407 is not a substitute for the DMP3013SFV (gate rating ±8 V); AONR21357 is, subject to a land-pattern check.
 9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed. The two leads from it to the pads at the top edge of the body board are not designed: their path past the top of the support has not been checked. How the HD-1910 clone contacts its battery was not examined; its own power board is left out of the model.
 10. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
+11. **Head supply and USB not measured.** The 3.3 V buck, the decoupling at the module and the USB pair are calculated, not tested; [head-power.md](head-power.md) has the bench procedures (3.3 V at the module during boot and sustained Wi-Fi, temperatures in the closed head, USB enumeration and flashing).
 
 ## 8. Regenerating
 

@@ -128,9 +128,11 @@ def build():
     P('U5', 30.3, 12.5)
     P('C56', 30.3, 9.9); P('C57', 30.3, 15.1)
     # link isolation (docs/link.md): positions set during integration
-    P('U62', 11.4, 5.6); P('C62', 11.4, 8.0)
-    P('U60', 7.0, 26.85, 90)
-    P('R60', 1.55, 24.1); P('R61', 3.65, 24.1); P('R62', 1.55, 25.3); P('C60', 3.65, 25.3)
+    # I2C buffer with its resistors in the free strip right of F11, IMU-interrupt inverter below F11
+    P('U60', 37.8, 20.2, 90)
+    for ref, y in (('R60', 17.6), ('R61', 18.8), ('R62', 20.0), ('C60', 21.2)):
+        P(ref, 40.8, y)
+    P('U62', 34.6, 23.4); P('C62', 34.6, 25.7)
     # battery: pads at the top edge (the contact board is above the board), FETs right below them
     P('J1', 11.55, 2.2, 180, anchor='o')
     P('Q1', QX, Q1Y, 90, anchor='o'); P('Q2', QX, Q2Y, 270, anchor='o')
@@ -156,10 +158,12 @@ def build():
     # only inside the window where both battery supports are flat behind the board (x 16.5-27, y 15.4-25.6),
     # clear of the vias at F31's input
     for ref, x, y in (('R1', 17.3, 16.95), ('R2', 19.3, 16.95), ('D40', 24.0, 16.95), ('D41', 26.0, 16.95),
-                      ('TP3', 18.6, 20.2), ('TP4', 25.6, 20.4),
-                      ('R7', 17.3, 23.9), ('D42', 19.3, 23.9), ('TP1', 21.7, 23.9), ('TP2', 24.1, 23.9)):
+                      ('R7', 17.3, 23.9), ('D42', 19.3, 23.9)):
         P(ref, x, y, 90, side='B')
-    P('U61', 21.0, 26.9, 0, side='B'); P('R63', 23.8, 26.9, 90, side='B'); P('C61', 25.0, 26.9, 90, side='B')   # link enable
+    P('U61', 22.2, 22.4, 0, side='B'); P('R63', 25.1, 21.0, 90, side='B'); P('C61', 26.3, 21.0, 90, side='B')   # link enable
+    # test pads are flat: they go below the window
+    for ref, x in (('TP1', 17.5), ('TP2', 20.0), ('TP3', 22.5), ('TP4', 25.0)):
+        P(ref, x, 28.6, 0, side='B')
     return b
 
 

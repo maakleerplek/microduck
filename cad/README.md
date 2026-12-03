@@ -26,7 +26,7 @@ their results are described in [docs/mechanical.md](../docs/mechanical.md).
 | `gen/mjcf_asm.py` | Turns the robot's MuJoCo model into a SolidCraft assembly of its meshes |
 | `gen/slice.py` | Draws cross-sections of STL parts |
 
-The battery support is the only printed part that changes. See section 5 of [the design notes](../docs/design.md).
+The battery support changes in both variants; on the XL330 variant the trunk base gets a longer cable slot (`xl330/trunk_base_opening`, made by `gen/trunk_base_xl330.py`). See section 5 of [the design notes](../docs/design.md).
 
 ## Re-running the checks and pictures
 
@@ -78,12 +78,12 @@ missing from the renders and from the checks.
 
 ## Licence and sources
 
-The `power_support_pcb` parts and the trimmed head shell are derived from other people's CAD and are licensed **CC BY-NC-SA 4.0**:
+The `power_support_pcb` parts, the XL330 `trunk_base_opening` and the trimmed head shell are derived from other people's CAD and are licensed **CC BY-NC-SA 4.0**:
 
-- `xl330/`: derived from the MicroDuck `power_support` by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl) (meshes CC BY-NC-SA 4.0), via the STEP conversion by [tianjin66](https://github.com/tianjin66/microduck-step-3d-models-ai-stl) (CC BY-NC-SA 4.0).
+- `xl330/`: derived from the MicroDuck `power_support` and `trunk_base` by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl) (meshes CC BY-NC-SA 4.0), via the STEP conversion by [tianjin66](https://github.com/tianjin66/microduck-step-3d-models-ai-stl) (CC BY-NC-SA 4.0).
 - `hd1910/`: derived from the `power_support` and `top_head_shell` of [kryakva](https://github.com/AleksWolf/kryakva) by AleksWolf (CAD CC BY-NC-SA 4.0).
 
-Changes made: on `power_support`, four insert bosses and four pin pockets added on the front face; on `top_head_shell`, two cylindrical recesses (Ø7 mm, 2.6 mm long) cut into the inside surface at the head board's top corners.
+Changes made: on `power_support`, four insert bosses and four pin pockets added on the front face; on the XL330 `trunk_base`, the cable slot extended from x −6 to x −10; on `top_head_shell`, two cylindrical recesses (Ø7 mm, 2.6 mm long) cut into the inside surface at the head board's top corners.
 
 The full robot assemblies are not redistributed here. To re-run the scripts, fetch them yourself:
 

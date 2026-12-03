@@ -1,7 +1,10 @@
 ** Drc report for microduck_head.kicad_pcb **
-** Created on 2026-12-03T02:38:25+0100 **
+** Created on 2026-12-03T08:41:52+0100 **
 
-** Found 0 DRC violations **
+** Found 1 DRC violations **
+[lib_footprint_mismatch]: Footprint 'ESP32-S3-WROOM-1' does not match copy in library 'RF_Module'.
+    Local override; warning
+    @(112.9000 mm, 75.0000 mm): Footprint U1
 
 ** Found 0 unconnected pads **
 

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MicroDuck")(type "KiCad")(uri "${KIPRJMOD}/../gen/lib/MicroDuck.kicad_sym")(options "")(descr "MicroDuck project symbols"))
+)

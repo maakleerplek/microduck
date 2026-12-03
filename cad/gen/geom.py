@@ -106,6 +106,9 @@ class Robot:
         return c[::-1]
 
 
+TRUNK_MOD = os.path.join(fit.B, 'trunk_base_xl330.stl')
+
+
 def xl330_parts():
     """[(link, mesh name, triangles in the link frame, mm)] for every visual mesh of the original robot."""
     rob = Robot()
@@ -114,6 +117,12 @@ def xl330_parts():
     A = os.path.join(os.path.dirname(fit.MJCF), 'assets')
     out, cache = [], {}
     for body, mesh, f, T in parts:
+        if mesh == 'trunk_base' and os.path.exists(TRUNK_MOD):
+            # the modified trunk base with the longer cable slot (trunk_base_xl330.py), in the trunk frame, mm
+            Fi = np.linalg.inv(F0[body])
+            tri = (load_stl(TRUNK_MOD) / 1000.0) @ Fi[:3, :3].T + Fi[:3, 3]
+            out.append((body, mesh, tri * 1000.0))
+            continue
         if f not in cache:
             cache[f] = load_stl(os.path.join(A, f))
         L = np.linalg.inv(F0[body]) @ T            # mesh -> link frame

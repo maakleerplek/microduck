@@ -138,6 +138,11 @@ Options, for decision (none applied):
 | C | Cut a notch in the support shelf and the trunk base behind the pads and use thinner wire (≤ 1.6 mm outside) in the 2.5 mm gap behind the hip yaw servo | No, but the servo rubs on the leads |
 | D | Enlarge the XL330 trunk-base opening rearwards to x −10, as kryakva did (also helps section 4) | Only from below, between the legs |
 
+**Decision (3 December 2026, project owner):** B + D. The pads stay at the top edge directly beside J8, which is as
+close to the centre as they can go without moving the neck connector; the leads run sideways under the trunk base
+to the cable slot and up through it. On the XL330 the slot is extended to x −10 (`cad/gen/trunk_base_xl330.py`,
+`cad/xl330/trunk_base_opening`).
+
 ## 6. HD-1910: how the clone contacts its battery
 
 From the kryakva documentation (`hardware/power_board/README.md`, `cad/parts.md`) and the STEP model:
@@ -175,6 +180,9 @@ Two ways out (for decision):
   (left) and 1.0 mm (right). 12.5 mm³ removed; the outside is unchanged. The exact check then gives 0.50 mm.
   Internal, but it leaves a thin spot in the wall.
 
+**Decision (3 December 2026):** the head board's top corners get a 5.25 mm radius (head_pcb.py); the trimmed shell
+is kept only as an unused option. Re-checked after the change: see `cad/results/` from the latest `run_all.sh`.
+
 ## 8. Face openings for the sensors
 
 | | XL330 (face from `microduck_rl`) | HD-1910 (kryakva face) |
@@ -193,6 +201,8 @@ Two ways out (for decision):
   measure the sound quality; (b) a Ø1–1.5 mm hole in the face at y −1.3, z 140.7 (XL330) / 144.7 (HD-1910),
   straight in front of the microphone — a **visible change**; (c) board change: move the microphone; not possible at
   y −23 because the ESP32 module is there.
+
+  **Decision (3 December 2026):** (a). The face stays original; the microphone's sound quality is to be measured.
 
 ## 9. Component heights
 

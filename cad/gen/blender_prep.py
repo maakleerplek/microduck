@@ -16,7 +16,12 @@ out = {'body': Mb,
        'xl330_parts': []}
 parts, _ = mjcf_asm.collect(fit.MJCF, 'trunk_base', 99)
 assets = os.path.join(os.path.dirname(fit.MJCF), 'assets')
+TRUNK_MOD = os.path.join(fit.B, 'trunk_base_xl330.stl')     # longer cable slot, trunk frame, mm (trunk_base_xl330.py)
 for body, mesh, f, T in parts:
+    if mesh == 'trunk_base' and os.path.exists(TRUNK_MOD):
+        out['xl330_parts'].append({'name': mesh, 'stl': os.path.abspath(TRUNK_MOD),
+                                   'matrix': [[0.001, 0, 0, 0], [0, 0.001, 0, 0], [0, 0, 0.001, 0], [0, 0, 0, 1]]})
+        continue
     out['xl330_parts'].append({'name': mesh, 'stl': os.path.abspath(os.path.join(assets, f)),
                                'matrix': [[float(v) for v in row] for row in T]})
 os.makedirs(os.path.join(fit.B, 'bl'), exist_ok=True)

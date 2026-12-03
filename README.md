@@ -25,7 +25,7 @@ One locking 10-pin cable through the neck connects them. As on the original Micr
 | ![Head board behind the face, HD-1910 variant](docs/img/render_hd1910_head.jpg) | ![Body board on the battery support, HD-1910 variant, legs left out](docs/img/render_hd1910_body.jpg) |
 | ![Head board behind the face, XL330 variant](docs/img/render_xl330_head.jpg) | ![Body board on the battery support, XL330 variant, legs left out](docs/img/render_xl330_body.jpg) |
 
-The pictures are Blender renders of the CAD models, not photographs; colours are a choice of the render. The only printed part that changes is the battery support (four screw bosses and four pin pockets on its front, for the body board). The outside of the robot stays as it is.
+The pictures are Blender renders of the CAD models, not photographs; colours are a choice of the render. The battery support is the only printed part that changes on the HD-1910 variant (four screw bosses and four pin pockets on its front, for the body board). The XL330 variant also gets a trunk base with a longer cable slot, visible only from below, between the legs. The outside of the robot stays as it is.
 
 ## Contents
 

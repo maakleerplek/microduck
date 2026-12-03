@@ -11,7 +11,7 @@ MID = ['V5', 'V5_SYS', '+3V3', 'VBUS', 'SPK_P', 'SPK_N']
 
 
 def build():
-    b = Board(os.path.join(OUT, 'microduck_head.net.json'), W, H, radius=3.0)
+    b = Board(os.path.join(OUT, 'microduck_head.net.json'), W, H, radius=(5.25, 3.0))   # top corners 5.25 mm: clear of the HD-1910 head shell (docs/mechanical.md)
     P = b.put
     b.module_body_courtyard('U1', -8.5, -12.9, 8.5, 12.9)
     P('U1', 12.9, 15.0, 90, anchor='o')            # antenna towards the left short edge

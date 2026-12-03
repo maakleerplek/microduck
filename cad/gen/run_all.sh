@@ -21,6 +21,7 @@ mkdir -p "$RES"
 cd "$GEN"
 
 echo "== fit the boards, modify the battery supports"
+python3 trunk_base_xl330.py >/dev/null      # XL330: longer cable slot in the trunk base (user decision)
 python3 fit.py xl330 >/dev/null
 python3 fit.py hd1910 >/dev/null
 echo "== board vs robot (SolidCraft, solids)"

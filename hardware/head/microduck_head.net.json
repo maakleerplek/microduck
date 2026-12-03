@@ -322,23 +322,23 @@
   },
   {
    "ref": "R3",
-   "value": "100k",
+   "value": "10k",
    "fp": "Resistor_SMD:R_0603_1608Metric",
    "uuid": "9957741f-41df-5f45-b82a-fc0ac03cdfb0",
    "nets": {
     "1": "B_IMU_INT",
-    "2": "GND"
+    "2": "+3V3"
    },
    "pinnames": {
     "1": "~",
     "2": "~"
    },
    "dnp": false,
-   "lcsc": "C14675",
-   "note": "",
+   "lcsc": "C98220",
+   "note": "torso IMU interrupt is active LOW on the cable (open-drain 74LVC1G06 on the body)",
    "block": "link",
    "mfr": "Yageo",
-   "mpn": "RC0603FR-07100KL",
+   "mpn": "RC0603FR-0710KL",
    "opt": ""
   },
   {

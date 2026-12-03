@@ -6172,6 +6172,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "BM10B-GHS-TBT(LF)(SN)"
+      (at 41.91 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C495732"
       (at 41.91 50.8 0)
       (effects
@@ -6535,6 +6544,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "B5819W-TP"
+      (at 60.96 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C84354"
       (at 60.96 35.56 0)
       (effects
@@ -6682,6 +6700,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "B5819W-TP"
+      (at 91.44 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C84354"
       (at 91.44 35.56 0)
       (effects
@@ -6821,6 +6848,15 @@
       )
     )
     (property "Description" ""
+      (at 127 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "TLV62569DBVR"
       (at 127 43.18 0)
       (effects
         (font
@@ -7048,6 +7084,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "74438324022"
+      (at 152.4 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "Note" "Isat(10%) >= 1.5 A, DCR <= 150 mR, max 1.2 mm high; WE-MAPI 2512: Isat(10%) 1.85 A, RDC 141 mR max"
       (at 152.4 48.26 0)
       (effects
@@ -7178,6 +7223,15 @@
       )
     )
     (property "Description" ""
+      (at 168.91 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
       (at 168.91 49.53 0)
       (effects
         (font
@@ -7333,6 +7387,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-07226KL"
+      (at 187.96 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C165744"
       (at 187.96 48.26 0)
       (effects
@@ -7480,6 +7543,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0749K9L"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C114624"
       (at 208.28 48.26 0)
       (effects
@@ -7610,6 +7682,15 @@
       )
     )
     (property "Description" ""
+      (at 228.6 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
       (at 228.6 49.53 0)
       (effects
         (font
@@ -7765,6 +7846,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "T520D107M010ATE055"
+      (at 248.92 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C116741"
       (at 248.92 49.53 0)
       (effects
@@ -7904,6 +7994,15 @@
       )
     )
     (property "Description" ""
+      (at 297.18 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61A226ME44L"
       (at 297.18 48.26 0)
       (effects
         (font
@@ -8059,6 +8158,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "ESD5Z5.0T1G"
+      (at 318.77 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C82044"
       (at 318.77 35.56 0)
       (effects
@@ -8189,6 +8297,15 @@
       )
     )
     (property "Description" ""
+      (at 342.9 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-072K2L"
       (at 342.9 48.26 0)
       (effects
         (font
@@ -8335,6 +8452,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 359.41 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C114662"
       (at 359.41 48.26 0)
       (effects
@@ -8437,7 +8563,7 @@
         (justify left)
       )
     )
-    (property "Value" "100k"
+    (property "Value" "10k"
       (at 378.12 54.74 0)
       (effects
         (font
@@ -8473,7 +8599,25 @@
         (hide yes)
       )
     )
-    (property "LCSC" "C14675"
+    (property "MPN" "RC0603FR-0710KL"
+      (at 375.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "LCSC" "C98220"
+      (at 375.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Note" "torso IMU interrupt is active LOW on the cable (open-drain 74LVC1G06 on the body)"
       (at 375.92 53.34 0)
       (effects
         (font
@@ -8491,7 +8635,7 @@
         (hide yes)
       )
     )
-    (property "MPN" "RC0603FR-07100KL"
+    (property "MPN" "RC0603FR-0710KL"
       (at 375.92 53.34 0)
       (effects
         (font
@@ -8547,7 +8691,7 @@
     )
     (uuid "d8a4d685-73cc-5063-98e3-5b799646ecd8")
   )
-  (label "GND"
+  (label "+3V3"
     (at 375.92 59.69 270)
     (effects
       (font
@@ -8615,6 +8759,15 @@
       )
     )
     (property "Description" ""
+      (at 52.07 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "ESP32-S3-WROOM-1-N16R8"
       (at 52.07 139.7 0)
       (effects
         (font
@@ -9511,6 +9664,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GRM21BR61A226ME44L"
+      (at 88.9 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C441864"
       (at 88.9 110.49 0)
       (effects
@@ -9650,6 +9812,15 @@
       )
     )
     (property "Description" ""
+      (at 104.14 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
       (at 104.14 110.49 0)
       (effects
         (font
@@ -9805,6 +9976,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 120.65 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C98220"
       (at 120.65 114.3 0)
       (effects
@@ -9935,6 +10115,15 @@
       )
     )
     (property "Description" ""
+      (at 135.89 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71C105KA64D"
       (at 135.89 114.3 0)
       (effects
         (font
@@ -10090,6 +10279,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "B3U-1000P"
+      (at 165.1 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C231329"
       (at 165.1 99.06 0)
       (effects
@@ -10229,6 +10427,15 @@
       )
     )
     (property "Description" ""
+      (at 195.58 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "B3U-1000P"
       (at 195.58 99.06 0)
       (effects
         (font
@@ -10384,6 +10591,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-071KL"
+      (at 217.17 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C22548"
       (at 217.17 114.3 0)
       (effects
@@ -10522,6 +10738,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "150060BS75000"
+      (at 240.03 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "Note" "Vf 3.2 V typ at 20 mA: dim from 3.3 V through 1k"
       (at 240.03 99.06 0)
       (effects
@@ -10652,6 +10877,15 @@
       )
     )
     (property "Description" ""
+      (at 269.24 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "TYPE-C-31-M-12"
       (at 269.24 119.38 0)
       (effects
         (font
@@ -11007,6 +11241,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-075K1L"
+      (at 304.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C105580"
       (at 304.8 109.22 0)
       (effects
@@ -11145,6 +11388,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-075K1L"
+      (at 321.31 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C105580"
       (at 321.31 109.22 0)
       (effects
@@ -11275,6 +11527,15 @@
       )
     )
     (property "Description" ""
+      (at 351.79 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "USBLC6-2SC6"
       (at 351.79 116.84 0)
       (effects
         (font
@@ -11509,6 +11770,15 @@
       )
     )
     (property "Description" ""
+      (at 375.92 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
       (at 375.92 110.49 0)
       (effects
         (font
@@ -11850,6 +12120,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 48.26 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 48.26 219.71 0)
       (effects
@@ -12019,6 +12298,15 @@
       )
     )
     (property "Description" ""
+      (at 92.71 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 92.71 219.71 0)
       (effects
         (font
@@ -12204,6 +12492,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 120.65 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 120.65 220.98 0)
       (effects
@@ -12360,6 +12657,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 130.81 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 130.81 209.55 0)
       (effects
@@ -12507,6 +12813,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 146.05 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C108661"
       (at 146.05 213.36 0)
       (effects
@@ -12637,6 +12952,15 @@
       )
     )
     (property "Description" ""
+      (at 162.56 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 162.56 210.82 0)
       (effects
         (font
@@ -12783,6 +13107,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 177.8 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C98220"
       (at 177.8 210.82 0)
       (effects
@@ -12913,6 +13246,15 @@
       )
     )
     (property "Description" ""
+      (at 214.63 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 214.63 219.71 0)
       (effects
         (font
@@ -13098,6 +13440,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 259.08 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 259.08 219.71 0)
       (effects
@@ -13275,6 +13626,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 288.29 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 288.29 220.98 0)
       (effects
@@ -13431,6 +13791,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 297.18 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 297.18 209.55 0)
       (effects
@@ -13578,6 +13947,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 313.69 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C108661"
       (at 313.69 213.36 0)
       (effects
@@ -13708,6 +14086,15 @@
       )
     )
     (property "Description" ""
+      (at 328.93 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 328.93 210.82 0)
       (effects
         (font
@@ -13854,6 +14241,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 344.17 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C98220"
       (at 344.17 210.82 0)
       (effects
@@ -13984,6 +14380,15 @@
       )
     )
     (property "Description" ""
+      (at 381 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SN74LVC2G241DCUR"
       (at 381 219.71 0)
       (effects
         (font
@@ -14169,6 +14574,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 425.45 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 425.45 219.71 0)
       (effects
@@ -14346,6 +14760,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SN74LVC2G241DCUR"
+      (at 454.66 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C10430"
       (at 454.66 220.98 0)
       (effects
@@ -14502,6 +14925,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 463.55 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 463.55 209.55 0)
       (effects
@@ -14649,6 +15081,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 480.06 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C108661"
       (at 480.06 213.36 0)
       (effects
@@ -14787,6 +15228,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 495.3 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C98220"
       (at 495.3 210.82 0)
       (effects
@@ -14917,6 +15367,15 @@
       )
     )
     (property "Description" ""
+      (at 510.54 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 510.54 210.82 0)
       (effects
         (font
@@ -15067,6 +15526,15 @@
       )
     )
     (property "Description" ""
+      (at 46.99 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "LSM6DSV16XTR"
       (at 46.99 288.29 0)
       (effects
         (font
@@ -15438,6 +15906,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 83.82 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 83.82 271.78 0)
       (effects
@@ -15577,6 +16054,15 @@
       )
     )
     (property "Description" ""
+      (at 100.33 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
       (at 100.33 271.78 0)
       (effects
         (font
@@ -15732,6 +16218,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 116.84 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C114662"
       (at 116.84 273.05 0)
       (effects
@@ -15870,6 +16365,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-072K2L"
+      (at 133.35 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C114662"
       (at 133.35 273.05 0)
       (effects
@@ -16000,6 +16504,15 @@
       )
     )
     (property "Description" ""
+      (at 170.18 288.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "VL53L1CXV0FY/1"
       (at 170.18 288.29 0)
       (effects
         (font
@@ -16324,6 +16837,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 181.61 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 181.61 271.78 0)
       (effects
@@ -16472,6 +16994,15 @@
       )
     )
     (property "Description" ""
+      (at 198.12 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM188R61E475KE11D"
       (at 198.12 271.78 0)
       (effects
         (font
@@ -16636,6 +17167,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0710KL"
+      (at 214.63 278.13 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C98220"
       (at 214.63 278.13 0)
       (effects
@@ -16775,6 +17315,15 @@
       )
     )
     (property "Description" ""
+      (at 229.87 275.59 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "RC0603FR-0710KL"
       (at 229.87 275.59 0)
       (effects
         (font
@@ -16934,6 +17483,15 @@
       )
     )
     (property "Description" ""
+      (at 39.37 354.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "ICS-43434"
       (at 39.37 354.33 0)
       (effects
         (font
@@ -17194,6 +17752,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 71.12 345.44 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 71.12 345.44 0)
       (effects
@@ -17350,6 +17917,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 87.63 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C108661"
       (at 87.63 347.98 0)
       (effects
@@ -17489,6 +18065,15 @@
       )
     )
     (property "Description" ""
+      (at 125.73 361.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "MAX98357AETE+T"
       (at 125.73 361.95 0)
       (effects
         (font
@@ -17856,6 +18441,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-07100KL"
+      (at 156.21 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C14675"
       (at 156.21 347.98 0)
       (effects
@@ -17995,6 +18589,15 @@
       )
     )
     (property "Description" ""
+      (at 172.72 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GRM21BR61E106KA73L"
       (at 172.72 347.98 0)
       (effects
         (font
@@ -18159,6 +18762,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 191.77 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 191.77 347.98 0)
       (effects
@@ -18307,6 +18919,15 @@
       )
     )
     (property "Description" ""
+      (at 219.71 334.01 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "S2B-PH-K-S(LF)(SN)"
       (at 219.71 334.01 0)
       (effects
         (font
@@ -18471,6 +19092,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "RC0603FR-0733RL"
+      (at 245.11 350.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C108661"
       (at 245.11 350.52 0)
       (effects
@@ -18610,6 +19240,15 @@
       )
     )
     (property "Description" ""
+      (at 275.59 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "SK6812MINI (variant unverified)"
       (at 275.59 356.87 0)
       (effects
         (font
@@ -18813,6 +19452,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "SK6812MINI (variant unverified)"
+      (at 317.5 356.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "Note" "pick a variant whose pinout matches the footprint"
       (at 317.5 356.87 0)
       (effects
@@ -18991,6 +19639,15 @@
         (hide yes)
       )
     )
+    (property "MPN" "GCM188R71H104KA57D"
+      (at 337.82 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
     (property "LCSC" "C85864"
       (at 337.82 347.98 0)
       (effects
@@ -19139,6 +19796,15 @@
       )
     )
     (property "Description" ""
+      (at 354.33 347.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "MPN" "GCM188R71H104KA57D"
       (at 354.33 347.98 0)
       (effects
         (font

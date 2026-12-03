@@ -85,11 +85,13 @@ class Board:
             s.SetArcGeometry(V(*a), V(*m), V(*b))
             s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(FromMM(0.1))
             self.b.Add(s)
-        k = r * (1 - 0.70710678)
-        seg((r, 0), (w - r, 0)); arc((w - r, 0), (w - k, k), (w, r))
-        seg((w, r), (w, h - r)); arc((w, h - r), (w - k, h - k), (w - r, h))
-        seg((w - r, h), (r, h)); arc((r, h), (k, h - k), (0, h - r))
-        seg((0, h - r), (0, r)); arc((0, r), (k, k), (r, 0))
+        # r: one corner radius, or (top, bottom) where top is the y = 0 edge
+        t, u = (r, r) if not isinstance(r, (tuple, list)) else r
+        kt, ku = t * (1 - 0.70710678), u * (1 - 0.70710678)
+        seg((t, 0), (w - t, 0)); arc((w - t, 0), (w - kt, kt), (w, t))
+        seg((w, t), (w, h - u)); arc((w, h - u), (w - ku, h - ku), (w - u, h))
+        seg((w - u, h), (u, h)); arc((u, h), (ku, h - ku), (0, h - u))
+        seg((0, h - u), (0, t)); arc((0, t), (kt, kt), (t, 0))
 
     # ---- placement -------------------------------------------------------
     def bbox(self, ref):

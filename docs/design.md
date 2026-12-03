@@ -35,7 +35,7 @@ The ESP32-S3 sits in the head, where the original robot has its computer. The bo
 | Body board is the master with the ESP32 | Head board is the master | A 40 × 80 mm body master does not fit in the original trunk; it needed a 20 mm box behind the battery. Decided with the project owner |
 | Regulated 5.0 V servo rail (PWR-01), BEC (PWR-02) | Servos on the switched battery voltage, 6.4–8.4 V | Decided with the project owner: do as the original does, to keep the body board small. This is above the XL330's 6.0 V rating; see open items |
 | Two connectors per bus | One connector per bus | Board size |
-| Fuse per bus | No fuses | Board size; the battery pack's own protection is the only current limit |
+| Fuse per bus | One 5 A fast fuse per servo chain (F11, F21, F31), against short circuits | Overload during normal walking peaks is limited only by firmware ([power.md](power.md)) |
 | Servo enable per bus, hardware servo cut | None: the power switch turns the whole robot on and off | Simplicity; servo torque is switched over the bus |
 | Battery voltage and current measurement | None on the board | Both servo types report their supply voltage over the bus |
 
@@ -43,7 +43,7 @@ The three independent buses, the torso and head IMUs and the two-board split are
 
 ## 2. Head board (master)
 
-65 × 30 mm, 4 layers, 1.6 mm, 78 parts on both sides. Supply, decoupling, USB layout, parts and assembly variants: [head-power.md](head-power.md). Same outline and hole pattern as a Pi Zero (58 × 23 mm, M2.5), so it mounts on the existing standoffs behind the face.
+65 × 30 mm (top corners R5.25, bottom corners R3), 4 layers, 1.6 mm, 78 parts on both sides. Supply, decoupling, USB layout, parts and assembly variants: [head-power.md](head-power.md). Same outline and hole pattern as a Pi Zero (58 × 23 mm, M2.5), so it mounts on the existing standoffs behind the face.
 
 | Block | Part | Notes |
 |---|---|---|
@@ -64,7 +64,7 @@ The three independent buses, the torso and head IMUs and the two-board split are
 The board centre lies on the eye centre in both robot variants (the camera lens axis of the original).
 
 - **Eye LEDs:** 3 mm either side of the centre, behind the eye opening where the camera lens was. They need a diffuser or blank in place of the lens.
-- **ToF:** behind the ToF slot of the HD-1910 (kryakva) face, 22 mm from the eye centre. The original alpha face mesh has no ToF opening; on that variant the sensor is blind unless a slot is cut.
+- **ToF:** 22 mm from the eye centre, behind an existing opening in both modelled faces (the XL330 face from `microduck_rl`: 10.5 × 5.5 mm; the kryakva face: 6 × 10.5 mm). An earlier note that the original face has no ToF opening was wrong ([mechanical.md](mechanical.md), section 7).
 - **Microphone:** the face's microphone hole is 23 mm to the robot's right of the eye centre, which is where the ESP32 module sits. The microphone is instead near the board centre and hears through the cavity between face and board.
 - **Recess:** the board sits about 12 mm behind the face. A ToF sensor that far back sees the edges of a 6 mm slot at its full 27° field of view; configure a narrower region of interest (15°) in firmware.
 
@@ -127,9 +127,9 @@ The cable is a plain 1:1 cable (pin 1 to pin 1) and needs no twist:
 - **Body board (J8):** top-entry, on the front of the board at the top centre, pin row horizontal, pin 1 towards the robot's right. The cable leaves forward through the gap between the two hip servos, then turns up through the opening in the middle of the trunk base and follows the neck.
 - **Head board (J1):** top-entry, on the **back** of the board, pin row horizontal, pin 1 towards the robot's right. The cable arrives in the cavity behind the board (where the original computer's stack was) and plugs in from behind.
 
-Both pin rows run left–right, so a flat cable only bends across its width along the whole path.
+Both pin rows run left–right. The cable cannot stay flat, though: the opening in the trunk base is only 6 mm across, so the ten wires are laced into a round bundle of about Ø4.5 mm between the two connectors ([mechanical.md](mechanical.md), section 4).
 
-The opening in the trunk base and the cavity behind the head board were measured on a section of the XL330 robot. On the HD-1910 variant the cavity is at least 13 mm deep; its trunk-base opening was not measured. Plugs and cables are not in the CAD model, so the collision check does not cover them.
+The cavity behind the head board is 15.0 mm deep on the XL330 and 13.4 mm on the HD-1910. The trunk-base opening is 20 × 6 mm on the HD-1910; on the XL330 it is extended from 12 × 6 to 16 × 6 mm (section 5). Plugs and cable bundles are modelled in the CAD checks.
 
 The head servo chain's power and data connector is on the body board (J31, directly below J8, same orientation), so the servo cable runs up the neck as in the original. ESD diodes for the data lines are on the body board.
 
@@ -137,7 +137,7 @@ The head servo chain's power and data connector is on the body board (J31, direc
 
 The head can run from USB with the body off, so the link must be safe with either board unpowered. The cable-side I²C pull-ups (2.2 kΩ) are on the head board. On the body board the torso IMU sits behind a TCA4307 hot-swap I²C buffer (U60), whose pins are high-impedance while the body is unpowered. An MCP120 supervisor (U61) enables the buffer only 150–700 ms after the body 5 V is above 4.25–4.50 V, and disables it on the way down before the head 3.3 V can sag. The IMU interrupt goes through an open-drain inverter (U62, 74LVC1G06) with power-off protection, so the cable line is active low with a 10 kΩ pull-up on the head. USB still never feeds the body, so the 5 V buck and the servo rail cannot be back-powered. The buffer also frees a stuck torso-IMU bus by itself.
 
-Cable: about 250 mm (confirm on a dry fit), fine-stranded AWG 28 (AWG 26 on pins 1–4 if crimpable), laid flat in pin order, strain-relieved 20–30 mm from each connector. Body I²C at 400 kHz, 100 kHz fallback.
+Cable: about 250 mm (confirm on a dry fit), fine-stranded AWG 28 (AWG 26 on pins 1–4 if crimpable), laced into a round bundle, strain-relieved 20–30 mm from each connector. Body I²C at 400 kHz, 100 kHz fallback.
 
 The power-state table, harness specification, firmware fault-handling requirements and the stress-test procedure are in [link.md](link.md).
 
@@ -150,20 +150,22 @@ All CAD work was done in SolidCraft; the scripts are in `cad/gen`. Two robot var
 | Geometry used | Pollen's meshes placed from the robot model; battery support as a STEP conversion | The clone's STEP assembly |
 | Body board | On the battery support, board top edge 6.5 mm below the trunk base | Same position |
 | Head board | In place of the Pi Zero | In place of the Radxa Zero 3W |
-| Printed part to replace | `cad/xl330/power_support_pcb` | `cad/hd1910/power_support_pcb` |
+| Printed parts to replace | `cad/xl330/power_support_pcb`, `cad/xl330/trunk_base_opening` | `cad/hd1910/power_support_pcb` |
 
-**The one printed part that changes** is the battery support. The board is narrower than its 43 mm plate, so the outline of the support stays as it is. The modified support has, on its front face:
+**Printed parts that change.** The battery support, in both variants. The board is narrower than its 43 mm plate, so the outline of the support stays as it is. The modified support has, on its front face:
 
 - four bosses with holes for M2 heat-set inserts (Ø3.2 × 3.8 mm) at the board's corner holes;
 - four pockets for the through-hole pins and solder joints on the back of the board.
 
+On the XL330 variant also the trunk base: its cable slot is extended rearwards from x −6 to x −10 (16 × 6 mm instead of 12 × 6 mm, as on the kryakva clone), so the neck and head-servo bundles and the two battery leads pass where the hip links leave room. This change is only visible from below, between the legs; it was decided by the project owner on 3 December 2026 (`cad/gen/trunk_base_xl330.py`).
+
 Plugs, cable bundles, battery leads and solder protrusions are modelled from the board files, and the legs were swept over the joint ranges of the robot model. Details, numbers and assumptions are in [mechanical.md](mechanical.md); everything is model-based, nothing was built. In short:
 
-- **Boards at rest:** the body board, its components and its solder tails clear the battery support and the robot in both variants (nearest 0.53 mm on the HD-1910 and 0.89 mm on the XL330, both to the support, exact solids; the rest of the XL330 robot is meshes and was checked on them). On the HD-1910 the head board's top corners touch the inside of the top head shell (1.5 mm³); a larger board corner radius or an internally trimmed shell (`cad/hd1910/top_head_shell_trimmed`, not adopted) would clear it.
+- **Boards at rest:** the body board, its components and its solder tails clear the battery support and the robot in both variants (nearest 0.53 mm on the HD-1910 and 0.89 mm on the XL330, both to the support, exact solids; the rest of the XL330 robot is meshes and was checked on them). On the HD-1910 the head board's original 3 mm top corners touched the inside of the top head shell (1.5 mm³); the top corners now have a 5.25 mm radius, which the model gives 0.5 mm clearance (the internally trimmed shell `cad/hd1910/top_head_shell_trimmed` stays an unused option).
 - **Plugs:** the plugs on J8, J31, J11 and J21 clear the robot at rest.
 - **Neck and head-servo cables:** they pass the 6 mm wide opening in the trunk base only as round bundles (about Ø4.5 and Ø3 mm), not as a flat 10-way cable. At the hip yaw limits the hip links close the channel below the opening from 12 mm to 1.9 mm (XL330) / 4.2 mm (HD-1910) in its middle, so the bundles must rise at the rear end of the opening (behind x −7) and be tied there. The kryakva opening reaches that far back; the XL330 one (x −6…+6) does not, and the modelled bundles are pinched by up to 2.2 mm.
 - **Leg joints:** hip roll, hip pitch and knee alone never come within 2.5 mm of the body board; hip yaw at its limit reaches the cable bundles (above); the plugs themselves stay ≥ 1.75 mm from the legs. A fully folded leg (hip pitch and knee near ±90°) reaches the side leg plugs and the bottom of the board, in poses where the leg already touches the battery or a servo.
-- **Battery leads:** no path yet from the pads at the top edge to the contacts above: the support shelf, the trunk base and the right hip yaw servo (2.5 mm in front of the support) are in the way. Options are listed in mechanical.md, section 5.
+- **Battery leads:** they cannot go straight up from the pads (support shelf, trunk base and the right hip-yaw servo are in the way). Chosen route: from the pads, which sit at the top edge directly beside J8, sideways under the trunk base to the cable slot, up through it next to the bundles, between the two hip-yaw servos (15 mm gap) and over the top of the support to the contacts. On the XL330 this needs the extended slot (above). The route is modelled as a decision, not yet re-checked in the CAD after the slot change; see mechanical.md, section 5.
 
 **Not covered:** the fit of real parts, strain relief and access, the leg cables beyond their plugs, the neck cable through the moving neck, and parts without a 3D model (USB-C, LEDs, amplifier, switch connector).
 
@@ -196,7 +198,7 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 6. **Neck cable signals and power states.** Three 1 Mbit/s data lines and I²C share one unshielded cable next to the servo wiring. Harness, I²C clock, firmware recovery and controlled states are specified in [link.md](link.md), but signal levels, rise times and error rates under servo traffic, Wi-Fi, load transients and neck movement, cable flex life and connector retention are untested (test procedure in link.md section 6). The I²C bus and the IMU interrupt are designed for independent power states (section 4); the servo data lines are not: in the USB-only state the head's 10 kΩ data pull-ups face unpowered servos (≤ 0.3 mA per line, servo input ratings unpublished), so firmware must keep the drivers receiving while the body is off, and the neck cable must only be plugged with everything off.
 7. **Face openings.** The ToF sits behind an existing opening in both modelled faces (the XL330 face from `microduck_rl`, the kryakva face). The microphone hears through the eye opening and the cavity behind the face; the face stays original by decision (no extra hole), so microphone sensitivity is untested ([mechanical.md](mechanical.md), section 8).
 8. **Part sourcing.** Head board: every BOM line has a manufacturer part number, checked on 3 December 2026, except the eye LEDs, whose SK6812MINI variant and pinout are still to be chosen ([head-power.md](head-power.md), section 5). Body board: power parts have exact manufacturer part numbers and constrained alternatives in [power.md](power.md) section 4; availability is not checked. AON7407 is not a substitute for the DMP3013SFV (gate rating ±8 V); AONR21357 is, subject to a land-pattern check.
-9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed; the HD-1910 clone uses two bent contact strips on self-tapping screws in windows of its support's top cap. In the model the two leads from the contacts to the pads at the top edge of the body board have no clear path in either variant; a route has to be chosen ([mechanical.md](mechanical.md), sections 5 and 6).
+9. **Battery wiring.** The battery contact board of the original robot (banana pins on top of the battery support) is still needed; the HD-1910 clone uses two bent contact strips on self-tapping screws in windows of its support's top cap. The leads run through the trunk-base cable slot (section 5); lead length, strain relief and the fit of real wire are to be checked on a dry fit ([mechanical.md](mechanical.md), sections 5 and 6).
 10. **Policy mass model.** The electronics now weigh and sit differently from the original; update the simulation model before retraining or deploying a policy.
 11. **Head supply and USB not measured.** The 3.3 V buck, the decoupling at the module and the USB pair are calculated, not tested; [head-power.md](head-power.md) has the bench procedures (3.3 V at the module during boot and sustained Wi-Fi, temperatures in the closed head, USB enumeration and flashing).
 
@@ -212,4 +214,4 @@ This rewrites the schematics, places and autoroutes both boards, runs ERC/DRC an
 - This router version ignores its pass limit. `route.py` stops it with `router.job_timeout` (`JOB_TIMEOUT` seconds, default 240) and imports the best result so far.
 - Edit the generator, not the KiCad files, or changes are lost on the next run. For small changes it is quicker to edit the KiCad boards by hand.
 
-The CAD fit is `cd cad/gen && python3 fit.py hd1910` (or `xl330`); see `cad/README.md` for what it needs.
+The CAD fit, all mechanical checks and the renders are re-run with `cad/gen/run_all.sh` (about 50 minutes; `--quick`, `--no-render`); see `cad/README.md` for what it needs.

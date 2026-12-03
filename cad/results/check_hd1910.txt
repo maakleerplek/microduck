@@ -1,0 +1,16 @@
+{'microduck_head_PCB': [[66.9, -32.5, 120.0], [68.4, 32.5, 150.0]], 'microduck_body_PCB': [[-19.4, -21.0, -38.5], [-18.5, 21.0, -6.5]]}
+== body 32 board bodies; nearby robot bodies: ['power_support', 'hd1910_servo_simplified (assembly:1/hd1910_servo_simplified:14)', 'np-f550', 'hd1910_servo_simplified (assembly:1/hd1910_servo_simplified:13)', 'yaw2roll (assembly:1/yaw2roll:2)', 'yaw2roll', 'hd1910_servo_simplified (assembly:1/hd1910_servo_simplified:8)', 'hd1910_servo_simplified (assembly:1/hd1910_servo_simplified:12)']
+  near    microduck_body_PCB                         - power_support                0.00 mm
+  near    D_SOD-523                                  - power_support                0.53 mm
+  near    D_SOD-523 (body_pcb:1/D_SOD-523:2)         - power_support                0.54 mm
+  near    D_SOD-523 (body_pcb:1/D_SOD-523:3)         - power_support                0.54 mm
+  near    R_0603_1608Metric                          - power_support                0.71 mm
+  near    R_0603_1608Metric (body_pcb:1/R_0603_1608M - power_support                0.71 mm
+  near    R_0603_1608Metric (body_pcb:1/R_0603_1608M - power_support                0.71 mm
+  pairs checked 32 unchecked 0
+== head 129 board bodies; nearby robot bodies: ['face_part', 'top_head_shell', 'jaw', 'bottom_head_shell']
+  OVERLAP microduck_head_PCB                         x top_head_shell               1.5 mm3 at [67.6, 21.6, 149.0]
+  near    JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal    - face_part                    0.62 mm
+  near    ESP32-S3-WROOM-1                           - face_part                    0.69 mm
+  near    ESP32-S3-WROOM-1 (2)                       - face_part                    0.78 mm
+  pairs checked 259 unchecked 0

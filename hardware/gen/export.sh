@@ -5,6 +5,7 @@ N=$1
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 D="$(cd "$(dirname "$0")/.." && pwd)/$N"
 P=microduck_$N
+G="$(cd "$(dirname "$0")" && pwd)"
 cd "$D"
 rm -rf fab && mkdir -p fab/gerbers
 $K sch erc --severity-all --format report -o fab/erc.rpt $P.kicad_sch >/dev/null 2>&1 || true
@@ -12,6 +13,8 @@ $K pcb drc --severity-all --schematic-parity --format report -o fab/drc.rpt $P.k
 $K sch export pdf -o fab/${P}_schematic.pdf $P.kicad_sch >/dev/null 2>&1
 $K pcb export gerbers -o fab/gerbers/ -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts $P.kicad_pcb >/dev/null 2>&1
 $K pcb export drill -o fab/gerbers/ --format excellon --excellon-separate-th --generate-map --map-format gerberx2 $P.kicad_pcb >/dev/null 2>&1
+# job file: copy the copper layer numbers from the Gerber headers (KiCad 9.0.4 bug) and check all declarations
+python3 "$G/gbrjob_check.py" fab/gerbers
 $K pcb export pos -o fab/${P}_pos.csv --format csv --units mm --side both --exclude-dnp $P.kicad_pcb >/dev/null 2>&1
 $K pcb export step -o fab/$P.step --subst-models --force $P.kicad_pcb >/dev/null 2>&1 || echo "STEP export failed"
 $K pcb export pdf -o fab/${P}_assembly_top.pdf -l F.Fab,F.SilkS,Edge.Cuts --include-border-title $P.kicad_pcb >/dev/null 2>&1

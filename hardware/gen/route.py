@@ -60,5 +60,10 @@ for lay in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     b.Add(z)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+# router leftovers: track stubs that end nowhere (DRC track_dangling); a dead-end chain carries no current
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbgen import remove_dangling
+if remove_dangling(b):
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard(path, b)
 print('routed:', len(b.GetTracks()), 'track segments/vias')

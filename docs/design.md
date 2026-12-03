@@ -102,7 +102,11 @@ The table mirrors the `GPIO` dictionary in `hardware/gen/head.py`, which is the 
 What the firmware has to do now that the board does not:
 
 - read the battery voltage from the servos and stop walking before the pack is empty (the pack's own protection is the last resort);
-- for XL330 servos, raise the servo's voltage shutdown limit, as the original MicroDuck firmware does.
+- for XL330 servos, configure the servo so that a charged 2S pack does not switch its torque off, as the original MicroDuck runtime does.
+
+**XL330 settings (intentional trade-off).** The XL330 is rated 3.7–6.0 V (ROBOTIS e-manual); a 2S pack gives 6.4–8.4 V. Its Max Voltage Limit (address 32) is 70 = 7.0 V by default and cannot be set higher (range 31–70), so a charged pack is always above it. What Pollen's runtime does ([robotd-design.md](https://github.com/pollen-robotics/microduck/blob/main/docs/design/robotd-design.md), section 2.1) is to write **Shutdown (address 63) = 52** (0b110100: overload, electrical shock, overheating) instead of the factory 53. That clears bit 0, the input-voltage error, so the servo no longer drops torque when the supply exceeds Max Voltage Limit. Max Voltage Limit itself is not written and stays at 7.0 V. The same startup check writes Current Limit (38) = 1000 mA instead of 1750, Return Delay Time = 0, Baud Rate = 3 (1 Mbit/s) and PWM Slope = 255; EEPROM writes need torque off. Our firmware should do the same, check the values at every start, and read Present Input Voltage (144) for the battery monitor. This runs the servo above its rating on purpose, as the original robot does; it is not a manufacturer-approved operating point and may shorten servo life.
+
+For HD-1910 servos see [hd1910.md](hd1910.md): their rating covers 8.4 V, and their own over-voltage protection is off by factory default.
 
 ## 4. Neck cable: JST GH 10-pin, locking, 1:1
 
@@ -169,8 +173,8 @@ Not done: no simulation, no thermal or signal-integrity analysis, nothing built 
 
 ## 7. Open items before ordering
 
-1. **XL330 on battery voltage.** A full 2S pack is 8.4 V; the XL330 is rated 3.7–6.0 V. The original MicroDuck runs them this way with raised firmware limits, but it is outside the manufacturer's rating and may shorten servo life. The HD-1910 is rated to 8.4 V.
-2. **Feetech HD-1910 interface.** Connector pitch, pin order and logic level are unpublished. Measure a servo, then make the adapter cable.
+1. **XL330 on battery voltage.** A full 2S pack is 8.4 V; the XL330 is rated 3.7–6.0 V. The original MicroDuck runs them this way, with the input-voltage shutdown bit cleared (Shutdown = 52, section 3), but it is outside the manufacturer's rating and may shorten servo life. The HD-1910-C001 is rated 4–8.4 V.
+2. **Feetech HD-1910 interface.** Feetech's HD-1910-C001 specification gives the supply range, signal levels, "AMP2.0-3P" connector and pin order 1 Signal, 2 Vcc, 3 GND; the adapter cable is drafted in [hd1910.md](hd1910.md). Still to check on a real servo: which end of the socket is pin 1, the mating housing, the servo's reply level. Test one servo of each variant on a current-limited supply before connecting a chain (procedure in hd1910.md).
 3. **Battery current.** The battery FETs, the planes and each 3 A connector contact see the full servo current, with peaks of about 8 A in total. Nothing on the board limits it, and it has not been checked for heating.
 4. **Brown-outs.** Clones report the servo voltage sagging when the robot stands up. The board has 200 µF of bulk capacitance; whether that is enough needs measuring.
 5. **No battery monitor on the board.** A low battery is only seen through the voltage the servos report.

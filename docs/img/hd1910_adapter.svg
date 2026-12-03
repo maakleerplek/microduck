@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Draft: adapter cable, body board (JST EH, XL330 pinout) to Feetech HD-1910 (AMP 2.0 3-pin)</title>
+  <rect x="0" y="0" width="800" height="420" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold">DRAFT, not verified on a servo: adapter cable, body board to HD-1910</text>
+  <text x="20" y="48" fill="#555">Both housings drawn looking into their mating face (the side that plugs in), latch up. Not to scale.</text>
+
+  <!-- board end: JST EHR-3 -->
+  <text x="40" y="92" font-weight="bold">A: board end</text>
+  <text x="40" y="110" fill="#555">JST EHR-3 housing, SEH-001T-P0.6 terminals</text>
+  <text x="40" y="126" fill="#555">mates with B3B-EH-A / S3B-EH on J11, J21, J31</text>
+  <rect x="60" y="150" width="210" height="70" rx="4" fill="#f2f2f2" stroke="#000"/>
+  <rect x="135" y="140" width="60" height="10" fill="#d0d0d0" stroke="#000"/>
+  <text x="165" y="136" text-anchor="middle" fill="#555" font-size="11">latch</text>
+  <g stroke="#000" fill="#fff">
+    <rect x="85" y="170" width="30" height="30"/><rect x="150" y="170" width="30" height="30"/><rect x="215" y="170" width="30" height="30"/>
+  </g>
+  <text x="100" y="190" text-anchor="middle">1</text><text x="165" y="190" text-anchor="middle">2</text><text x="230" y="190" text-anchor="middle">3</text>
+  <text x="100" y="240" text-anchor="middle">GND</text><text x="165" y="240" text-anchor="middle">VDD</text><text x="230" y="240" text-anchor="middle">DATA</text>
+  <text x="165" y="258" text-anchor="middle" fill="#555" font-size="11">pitch 2.5 mm</text>
+
+  <!-- servo end: AMP 2.0 3P -->
+  <text x="470" y="92" font-weight="bold">B: servo end</text>
+  <text x="470" y="110" fill="#555">"AMP2.0-3P" housing (Feetech spec 6-7);</text>
+  <text x="470" y="126" fill="#555">clones: CJT A2007H-3P (unconfirmed)</text>
+  <rect x="490" y="150" width="180" height="70" rx="4" fill="#f2f2f2" stroke="#000"/>
+  <rect x="550" y="140" width="60" height="10" fill="#d0d0d0" stroke="#000"/>
+  <text x="580" y="136" text-anchor="middle" fill="#555" font-size="11">latch</text>
+  <g stroke="#000" fill="#fff">
+    <rect x="512" y="170" width="26" height="30"/><rect x="567" y="170" width="26" height="30"/><rect x="622" y="170" width="26" height="30"/>
+  </g>
+  <text x="525" y="190" text-anchor="middle">1</text><text x="580" y="190" text-anchor="middle">2</text><text x="635" y="190" text-anchor="middle">3</text>
+  <text x="525" y="240" text-anchor="middle">SIGNAL</text><text x="580" y="240" text-anchor="middle">Vcc</text><text x="635" y="240" text-anchor="middle">GND</text>
+  <text x="580" y="258" text-anchor="middle" fill="#555" font-size="11">pitch 2.0 mm</text>
+
+  <!-- wires -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M100 262 C100 330, 635 300, 635 262" stroke="#000"/>
+    <path d="M165 262 C165 345, 580 345, 580 262" stroke="#c00000"/>
+    <path d="M230 262 C230 300, 525 330, 525 262" stroke="#1f5fbf"/>
+  </g>
+
+  <text x="20" y="372">A1 GND to B3 GND, A2 VDD to B2 Vcc, A3 DATA to B1 SIGNAL. AWG 22, length to suit.</text>
+  <text x="20" y="392" fill="#555">Which end of the servo socket is pin 1, and the B housing part number,</text>
+  <text x="20" y="410" fill="#555">must be checked on a real HD-1910-C001 before making cables (docs/hd1910.md).</text>
+</svg>

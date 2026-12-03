@@ -10,7 +10,7 @@ Survey date: 1 December 2026. Sources are the public repositories themselves (cl
 | Compute | Linux SBC **in the head**: Radxa Zero 3W (RK3566) + "Robot HAT" on prototypes; a Seeed-built RK3566 main board + power board + face board on the product version |
 | Servos | 15 × Dynamixel XL330-M288-T. IDs 10–14 right leg, 20–24 left leg (hip_yaw, hip_roll, hip_pitch, knee, ankle), 30–34 head (neck_pitch, head_pitch, head_yaw, head_roll, mouth) |
 | Servo bus | **One** half-duplex TTL bus, 1 Mbit/s, Dynamixel 2.0, 15 servos + the IMU node |
-| Servo supply | Raw 2S pack (NP-F550, 6.6–8.2 V) straight onto the XL330 rail, i.e. above the servo's 6.0 V rating; firmware raises the shutdown limits to tolerate it |
+| Servo supply | Raw 2S pack (NP-F550, 6.6–8.2 V) straight onto the XL330 rail, i.e. above the servo's 6.0 V rating; the runtime writes Shutdown = 52, clearing the input-voltage shutdown bit, so the servos keep torque (Max Voltage Limit stays at its 7.0 V default) |
 | Trunk IMU | LSM6DSV16X on an `imu_to_dxl` board that sits on the servo bus as ID 200 (gyro + SFLP quaternion read in the same sync-read as the servos) |
 | Head sensors | LSM6DSV16X (I²C 0x6A, 60 Hz), ToF VL53L5CX / VL53L8CX, camera, codec + speaker + PDM mics, 12 LEDs, NFC |
 | Control | 50 Hz loop, policy runs on board (ONNX Runtime). Observation = 61 floats (gyro, projected gravity, 14 joint positions, 14 velocities, 14 previous actions, 13 command values); action = 14 joint offsets. No foot contact sensors |
@@ -56,11 +56,11 @@ Remote control today is command-level only (WebRTC, BLE GATT, UDP gamepad at 30 
 
 | | XL330-M288-T | HD-1910-C001 |
 |---|---|---|
-| Supply | 3.7–6.0 V (5.0 V recommended) | 4–8.4 V (wiki key specs say 5–8.4 V) |
+| Supply | 3.7–6.0 V (5.0 V recommended) | 4–8.4 V (Feetech spec 2026-09-07; wiki key specs say 5–8.4 V) |
 | Stall | 1.47 A @ 5 V | 1.2 A @ 4.8 V |
 | Bus | TTL half-duplex, "3.3 V logic, 5 V compatible", up to 4 Mbit/s | Half-duplex TTL, 38.4 k–1 Mbit/s |
 | Protocol | Dynamixel 2.0 | Feetech FT-SCS packets; memory table "HLS-like, reference only" per the Feetech wiki |
-| Connector | JST EH 3-pin (B3B-EH-A), 1 GND, 2 VDD, 3 DATA | **not verified**: pitch, pin order and logic level are not published; clones use 2.0 mm 3-pin headers |
+| Connector | JST EH 3-pin (B3B-EH-A), 1 GND, 2 VDD, 3 DATA | "AMP2.0-3P", 1 Signal, 2 Vcc, 3 GND; signal high 2–5 V (Feetech HD-1910-C001 spec, 2026-09-07). Physical pin-1 position and mating housing still to check on a servo; see [hd1910.md](hd1910.md) |
 
 A 5.0 V rail sits at the bottom edge of the HD-1910 range, so torque with Feetech servos at 5 V must be measured (requirement PWR-01).
 
